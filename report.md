@@ -4,7 +4,7 @@
 
 Project: MarketPulse — Live Market Workstation
 * Repository: [FetrowSchool/Marketpulse](https://github.com/FetrowSchool/Marketpulse)
-* Submitted Commit: [ae3f7422dfd63587040945438f9ef65aaeda4275](https://github.com/FetrowSchool/Marketpulse/commit/ae3f7422dfd63587040945438f9ef65aaeda4275)
+* Submitted Commit: [05c1d2d1f7626e5e435b5d8bf7210608c21f65ab](https://github.com/FetrowSchool/Marketpulse/commit/05c1d2d1f7626e5e435b5d8bf7210608c21f65ab)
 
 
 ## Configuration
