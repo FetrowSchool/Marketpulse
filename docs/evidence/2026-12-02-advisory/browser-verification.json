@@ -1,0 +1,18 @@
+{
+  "data": "actual recorded Yahoo observations; mocked vision and decision responses",
+  "sequence": [
+    "stale/missing context accepted BUY",
+    "model timeout rejected; application HOLD",
+    "decision-only retry accepted model HOLD"
+  ],
+  "image_requests": 2,
+  "decision_requests": 3,
+  "distinct_decision_ids": 3,
+  "temporary_account_cash": "10000.000000",
+  "temporary_account_counts": {
+    "paper_orders": 0,
+    "paper_fills": 0,
+    "paper_positions": 0
+  },
+  "console_errors_observed": []
+}

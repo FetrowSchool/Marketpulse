@@ -1,0 +1,18 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "image_content_part": true,
+  "bytes": 59233,
+  "sha256": "3cfc10ddad630d45a7ea26d26dbe8b6c176cc32796aeb795586b315bf31e0145",
+  "metadata": {
+    "captured_at": "2026-11-30T17:54:56.464000Z",
+    "data_age_seconds": 28346456.945,
+    "feed_status": "unavailable",
+    "interval": "1m",
+    "labels": "SMA 20/50: shown where available \u00b7 crossover markers: shown where available \u00b7 volume: reliable bars where available",
+    "mode": "live",
+    "range_end": "2026-01-06T15:53:00Z",
+    "range_start": "2026-01-06T15:00:00Z",
+    "source": "yahoo_finance",
+    "symbol": "MSFT"
+  }
+}

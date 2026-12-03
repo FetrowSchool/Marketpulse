@@ -96,7 +96,7 @@
   preserve distinct fill vs completed-trade counts. Run trades only in disposable DBs.
 - jsdom and mocked chart tests are not browser verification. Record blocked UI access,
   local YAML checks and actual GitHub-hosted runs separately; never invent a green CI run.
-- This stage authorizes verification/CI only; do not begin Part4.3 or push/commit unless asked.
+- Current Part4.3 scope is authorized below. Verification does not authorize a commit/push.
 
 ## Final Part4.2 audit evidence
 - docs/part-4.2-review.md is the current requirements matrix. Preserve the distinction
@@ -106,7 +106,7 @@
 - When auditing recorded data, use a SQLite-aware backup and execute orders/backtests
   in disposable copies. Verify the full observation/candle/signal/order/fill/account trace.
 - A current HEAD is not a submitted Part4.2 commit when implementation is uncommitted.
-  Do not commit/push or start Part4.3 without explicit instruction.
+  Do not commit/push without explicit instruction. Part4.3 is authorized below.
 
 ## Current browser verification evidence
 - The November16 fixture browser pass is documented in docs/testing-2026-11-16.md and
@@ -115,3 +115,100 @@
   visible synthetic-data banner, never the user's persistent main account.
 - Preserve actual failed/revised driver approaches and untested controls; do not convert
   them to false passes. Report preparation and GitHub commit/push still require instruction.
+
+
+## Authorized Part 4.3 decision support — November 29, 2026
+- Explicit AI decision requests and their UI are authorized on codex/experimental.
+- OpenRouter credentials stay in ignored backend/.env/process environment, never frontend,
+  logs, fixtures or committed files. Do not echo keys. No default live model is assumed.
+- The decision API alone cannot execute trades. The explicitly authorized agreement bot
+  below may submit simulated orders through the existing engine. Read-only chatbot is
+  authorized below; chart vision is authorized below and live audio is authorized below.
+- Use existing completed-candle indicators, actual immutable context and strict validation.
+  Preserve pending and rejected attempts; retry the same request identity after uncertainty.
+- Model tests mock all network traffic and use disposable DBs. Report real-model verification
+  independently; configured status is not evidence of a successful provider request.
+- No commit/push or report edits without explicit instructions for this stage.
+
+
+## Authorized Part 4.3 automatic simulated AI agreement strategy
+- Automatic AI trading defaults OFF and requires an explicit enable action. Keep the
+  independently configurable SMA-only strategy available; never fall back to it on AI failure.
+- Require the same persisted completed-candle crossover and validated AI direction to agree.
+  Scope ownership and signal identities by strategy, symbol, interval and crossover timestamp.
+- Reuse the paper engine and integer accounting; no direct model writes to balances or fills.
+- Reject changed account/context, stale feed, revised signals and expired approval. Execution
+  requires a fresh quote with source and receipt times strictly after AI approval.
+- Preserve reviews and decision/order/fill lineage. Restart cancels uncertain pending work;
+  never reissue an old crossover. Replay never enters this pipeline.
+- Mock model requests and trade only in disposable databases during verification.
+
+## Authorized Part 4.3 grounded chatbot
+- Read-only chat and conversation persistence are authorized. Chart vision is authorized below; live audio is authorized below.
+- Reuse OpenRouter transport; never provide trading tools or route chat into execution.
+- Retrieve actual saved context, show IDs/timestamps/missing records and preserve conversation
+  isolation by symbol/interval/mode. Replay chat is saved state, not a replay-cursor account.
+- Keep provider credentials out of prompts/history. Test with disposable accounts and mocks;
+  distinguish real-provider probes from synthetic input and browser verification.
+- Do not claim section-reference validation establishes natural-language factual accuracy.
+
+## Authorized Part 4.3 chart vision
+- Chart screenshot interpretation is authorized; live audio is authorized below.
+- Capture current rendered chart pixels with the supported screenshot API. Preserve visible
+  overlay settings and label replay/synthetic/stale context; never replace the image with text.
+- Reuse backend credentials, check actual image modality, validate bytes/dimensions/body size,
+  and keep vision entirely separate from order/strategy/account execution.
+- Record actual image-model transmissions and failures separately from mocked verification.
+  A capability catalog entry is not proof of a successful visual interpretation.
+
+## Authorized Part 4.3 live audio
+- Native bidirectional audio is now authorized. Use documented OpenAI Realtime WebRTC calls,
+  not an STT/text/TTS substitute. Credentials remain in ignored backend configuration.
+- Voice offers only the validated read-only workstation context tool; no trading actions.
+- Release microphone/peer/data/audio resources on termination and interruptions. Maintain
+  server expiry/heartbeat/hangup recovery and never claim cleanup succeeded if provider fails.
+- Use disposable accounts and mocks for tests. Model access or mocked audio is not proof of
+  a real microphone-to-model and model-to-browser conversation. Keep that evidence separate.
+- Do not begin final submission preparation or commit/push without explicit instruction.
+
+## Integrated audit — November 30, 2026
+- `docs/part-4.3-review.md` is the current cross-part verification matrix. Preserve earlier
+  evidence as dated history; do not present a Part 4.2 hosted run as proof of local Part 4.3.
+- Chart screenshots must include stored provenance. Live workspace selection alone does
+  not make synthetic/recorded candles live; replay remains separately labeled.
+- Chat uses the shared transport with a separate 6,000-token output budget; decision requests
+  remain 1,500. Both retain bounded timeouts/response sizes. Preserve failures, not just replies.
+- Backtest errors belong to the request selection; switching symbols clears old errors.
+  A saved successful result/chart keeps its explicitly labeled original configuration.
+- Test with fresh locked dependencies, disposable DBs and source-hash comparisons. Distinguish
+  clean committed checkout startup from an uncommitted source snapshot. Current audit:
+  309 backend/87 frontend tests passed; no Part 4.3 hosted run or end-to-end real-model trade claim.
+
+## Authorized presentation demo — December 2, 2026
+- An explicitly labeled synthetic/scripted AI bot walkthrough is authorized. Keep demo
+  market rows, orders, fills and account state in a temporary database, never the user's DB.
+- Reuse shared calculations/validation/accounting. Demo-only internal provenance policies
+  must not weaken default live services or be selectable through live configuration.
+- Do not call a real provider from the deterministic demo or claim scripted responses
+  establish live-model success. Preserve the main chart, account and automation settings.
+- Verify deterministic results, full main-database isolation and browser playback controls.
+
+## Combined chart analysis and decision UI — December 2, 2026
+- One Analyze Chart action may automatically request decision support after successful
+  image interpretation. Preserve independent backend validation and no-execution behavior.
+- Disclose that the image is frozen while the recommendation reads a later backend
+  snapshot. Vision prose must not become trusted indicator data or bot input.
+- Keep selection/epoch cancellation, no recommendation for replay/synthetic captures,
+  and same-ID decision-only retries without resending the image.
+
+## Manual advisory recommendations — December 2, 2026
+- The user's request authorizes manual chart advice despite stale/missing indicators and
+  changing market context. Use explicit advisory policy and a frozen backend snapshot;
+  display age/provenance/missing-data warnings. Never fabricate references or market values.
+- Validate model JSON, action, symbol, timestamp and indicator references, permitting null
+  only when genuinely unavailable. If no valid model answer exists, label fallback HOLD
+  as application-generated, never as an AI answer. Preserve failures in the audit record.
+- Automatic AI strategy remains strict and must reject advisory results. Do not weaken
+  freshness/crossover/later-price gates or execute manual chart recommendations.
+- Preserve policy-scoped idempotency, old strict fingerprints and immutable prior attempts.
+  Advisory replay means saved backend state, not replay-cursor account state.

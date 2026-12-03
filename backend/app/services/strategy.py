@@ -45,6 +45,14 @@ def next_historical_open(available_at, confirming_end, candles):
 
 
 class StrategyService:
+    strategy = STRATEGY
+    config_table = 'strategy_config'
+    # Private policy seam for isolated demonstrations; never set from HTTP/config.
+    accepted_data_modes = ('live', 'delayed')
+
+    def scope_key(self, symbol, interval):
+        return f'{self.strategy}:{symbol}:{interval}'
+
     def __init__(self,database,settings,clock=lambda:datetime.now(timezone.utc)):
         self.database,self.settings,self.clock=database,settings,clock
         self.runtime_error=None
@@ -54,7 +62,7 @@ class StrategyService:
             raise ValueError('enabled must be a boolean')
         now=utc_timestamp(self.clock())
         with self.database.transaction() as conn:
-            current=conn.execute('SELECT * FROM strategy_config WHERE id=1').fetchone()
+            current=conn.execute(f'SELECT * FROM {self.config_table} WHERE id=1').fetchone()
             symbol=symbol or current['symbol'];interval=interval or current['interval']
             if symbol not in SUPPORTED_SYMBOLS or interval not in INTERVALS:
                 raise ValueError('Unsupported strategy symbol or interval')
@@ -69,10 +77,10 @@ class StrategyService:
                 conn.execute('''INSERT INTO strategy_scopes(scope,symbol,interval,enabled_at,activation_after_id,last_completed_open)
                     VALUES(?,?,?,?,?,?) ON CONFLICT(scope) DO UPDATE SET enabled_at=excluded.enabled_at,
                     activation_after_id=excluded.activation_after_id,last_completed_open=excluded.last_completed_open''',
-                    (scope_key(symbol,interval),symbol,interval,now,maximum,latest))
+                    (self.scope_key(symbol,interval),symbol,interval,now,maximum,latest))
             if not enabled:
-                conn.execute("UPDATE strategy_decisions SET status='canceled',reason='strategy_disabled',updated_timestamp=? WHERE status='waiting'",(now,))
-            conn.execute('UPDATE strategy_config SET enabled=?,symbol=?,interval=?,updated_timestamp=? WHERE id=1',
+                conn.execute("UPDATE strategy_decisions SET status='canceled',reason='strategy_disabled',updated_timestamp=? WHERE status='waiting' AND scope LIKE ?",(now,self.strategy+':%'))
+            conn.execute(f'UPDATE {self.config_table} SET enabled=?,symbol=?,interval=?,updated_timestamp=? WHERE id=1',
                          (int(enabled),symbol,interval,now))
         self.runtime_error=None
         return self.status()
@@ -84,13 +92,13 @@ class StrategyService:
             return
         try:
             with closing(self.database.read_connection()) as connection:
-                selected=connection.execute('SELECT * FROM strategy_config WHERE id=1').fetchone()
+                selected=connection.execute(f'SELECT * FROM {self.config_table} WHERE id=1').fetchone()
             if not selected['enabled']:
                 return
             for record in records:
                 if record.get('symbol')!=selected['symbol'] or (record.get('observation_type')!='raw_provider' and record.get('candle_interval')!=selected['interval']):
                     continue
-                if record.get('snapshot') or record.get('data_mode') not in ('live','delayed') or record.get('data_source')!='yahoo_finance':
+                if record.get('snapshot') or record.get('data_mode') not in self.accepted_data_modes or record.get('data_source')!='yahoo_finance':
                     continue
                 self._record(record)
         except Exception as exc:
@@ -104,12 +112,12 @@ class StrategyService:
             if stored is None:
                 return
             record=serialize(stored)
-            if record['data_source']!='yahoo_finance' or record['data_mode'] not in ('live','delayed'):
+            if record['data_source']!='yahoo_finance' or record['data_mode'] not in self.accepted_data_modes:
                 return
-            config=conn.execute('SELECT * FROM strategy_config WHERE id=1').fetchone()
+            config=conn.execute(f'SELECT * FROM {self.config_table} WHERE id=1').fetchone()
             if not config['enabled'] or record['symbol']!=config['symbol']:
                 return
-            scope=scope_key(config['symbol'],config['interval'])
+            scope=self.scope_key(config['symbol'],config['interval'])
             state=conn.execute('SELECT * FROM strategy_scopes WHERE scope=?',(scope,)).fetchone()
             if state is None or record['id']<=state['activation_after_id']:
                 return
@@ -139,7 +147,7 @@ class StrategyService:
                 reason=point['reason'] if point else 'no_completed_indicator_pair'
                 self._decision(conn,key,scope,record['id'],None,'hold',reason,timestamp)
                 return
-            signal_id=hashlib.sha256(json.dumps([STRATEGY,config['symbol'],config['interval'],opening,point['signal']]).encode()).hexdigest()
+            signal_id=hashlib.sha256(json.dumps([self.strategy,config['symbol'],config['interval'],opening,point['signal']]).encode()).hexdigest()
             # Slot uniqueness is stronger than direction identity: revised opposite signals
             # at the same opening may not create another order.
             exists=conn.execute('SELECT signal_id FROM strategy_signals WHERE scope=? AND candle_open_timestamp=?',(scope,opening)).fetchone()
@@ -151,7 +159,7 @@ class StrategyService:
             inputs=[{'id':p['id'],'revision':p['revision'],'candle_open_timestamp':p['candle_open_timestamp']}
                     for p in data['points'] if p['candle_complete'] and p['candle_open_timestamp']<=opening][-51:]
             conn.execute('''INSERT INTO strategy_signals VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
-                (signal_id,scope,STRATEGY,config['symbol'],config['interval'],opening,end,record['id'],
+                (signal_id,scope,self.strategy,config['symbol'],config['interval'],opening,end,record['id'],
                  point['signal'],timestamp,maximum,str(point['sma20']),str(point['sma50']),json.dumps(inputs)))
             conn.execute("UPDATE strategy_decisions SET status='canceled',reason='superseded_by_new_crossover',updated_timestamp=? WHERE scope=? AND status='waiting'",(timestamp,scope))
             self._decision(conn,key,scope,record['id'],signal_id,'waiting','awaiting_later_executable_observation',timestamp)
@@ -213,13 +221,13 @@ class StrategyService:
     def status(self):
         with closing(self.database.read_connection()) as conn:
             conn.execute('BEGIN')
-            config=dict(conn.execute('SELECT * FROM strategy_config WHERE id=1').fetchone())
-            scope=scope_key(config['symbol'],config['interval'])
+            config=dict(conn.execute(f'SELECT * FROM {self.config_table} WHERE id=1').fetchone())
+            scope=self.scope_key(config['symbol'],config['interval'])
             signal=conn.execute('SELECT * FROM strategy_signals WHERE scope=? ORDER BY rowid DESC LIMIT 1',(scope,)).fetchone()
             last=conn.execute('SELECT * FROM strategy_decisions WHERE scope=? ORDER BY id DESC LIMIT 1',(scope,)).fetchone()
             action=conn.execute("SELECT * FROM strategy_decisions WHERE scope=? AND status IN ('executed','skipped','canceled') ORDER BY id DESC LIMIT 1",(scope,)).fetchone()
-            managed=[dict(r) for r in conn.execute('SELECT * FROM strategy_positions WHERE quantity>0')]
-        return {'mode':'SIMULATED','strategy':STRATEGY,'enabled':bool(config['enabled']),
+            managed=[dict(r) for r in conn.execute('SELECT * FROM strategy_positions WHERE quantity>0 AND scope LIKE ?',(self.strategy+':%',))]
+        return {'mode':'SIMULATED','strategy':self.strategy,'enabled':bool(config['enabled']),
             'configuration':{**config,'allocation_percent':20,'fast_period':20,'slow_period':50},
             'state':'suspended' if self.runtime_error else ('enabled' if config['enabled'] else 'disabled'),
             'reason':self.runtime_error or (last['reason'] if config['enabled'] and last else ('awaiting_next_confirmed_crossover' if config['enabled'] else 'automatic_simulation_off')),
@@ -244,4 +252,4 @@ class StrategyService:
                 o.id AS observation_id FROM paper_fills f JOIN strategy_order_links l ON l.order_id=f.order_id
                 JOIN strategy_signals s ON s.signal_id=(SELECT strategy_signal_id FROM paper_orders WHERE id=f.order_id)
                 JOIN observations o ON o.id=l.observation_id WHERE s.scope=? ORDER BY f.id DESC LIMIT 1000''',
-                (scope_key(symbol,interval),))]
+                (self.scope_key(symbol,interval),))]

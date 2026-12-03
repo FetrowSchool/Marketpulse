@@ -1,0 +1,13 @@
+{
+  "report_sha256": "be6ab4f0d6665a42fabcf3db9a16e4b07b78864c06b1fec5ef0151430fe5cc79",
+  "configured_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "timeout_seconds": 20,
+  "prior_timeout_attempt_ids": [
+    1,
+    2,
+    3
+  ],
+  "reasoning_default_from_provider_catalog": "high; optional; disable supported",
+  "source_copy": "/private/tmp/marketpulse-timeout-20261202",
+  "dependencies": "Reused November30 locked audit dependencies; no fresh installation"
+}

@@ -1,0 +1,19 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "content_type": "image_url",
+  "image_bytes": 61744,
+  "sha256": "498e3e4a4a8a142fc6f579f25edc36352edcd72cb37edebcaaa592b22dc6c44c",
+  "metadata": {
+    "captured_at": "2026-11-30T01:21:04.157000Z",
+    "data_age_seconds": null,
+    "feed_status": "not live",
+    "interval": "1m",
+    "labels": "SMA 20/50: shown where available \u00b7 crossover markers: shown where available \u00b7 volume: reliable bars where available",
+    "mode": "simulated",
+    "range_end": "2026-01-06T16:04:00Z",
+    "range_start": "2026-01-06T15:06:00Z",
+    "source": "synthetic fixture",
+    "symbol": "AAPL"
+  },
+  "scope": "Visible synthetic chart captured through actual Lightweight Charts screenshot API; no real market data or account."
+}

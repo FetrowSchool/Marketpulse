@@ -1455,3 +1455,713 @@ Fixture servers first failed to bind under sandbox; authorized local-listener es
 No new live-provider or hosted-CI success claimed. No main-account test trades, report edit,
 commit/push or Part4.3. [Detailed results and files](chart-signals.md),
 [actual screenshot](evidence/2026-11-18-markers/backtest-markers.jpg).
+
+
+## November 29, 2026 — Part 4.3 explicit AI decision API
+
+Prompt: add configurable OpenRouter recommendations from actual workstation context, strict
+validation, persistent attempts and a frontend panel; no AI execution/chat/vision/audio.
+Created codex/experimental from main9d1d3d3. Reviewed repository instructions, market,
+indicator, strategy, accounting, backtest and frontend architecture. Added ai_decisions.py,
+routes/ai.py, ai_schema.sql, configuration/factory/initializer wiring, AIDecisionPanel and
+mocked tests. Updated README/AGENTS/design/architecture/database/AI-USE and AI contract.
+No report change, commit or push.
+
+Final source matched83 app/test files between workspace and isolated source copy
+/private/tmp/marketpulse-ai-20261129. Python3.13 fresh locked dependencies in
+/private/tmp/marketpulse-ai-20261129-venv; frontend npm ci from existing package lock.
+Commands: backend `python -m pytest`; frontend `npm test && npm run build`.
+Results: **241 backend passed**, one existing Starlette/httpx deprecation warning,7.63s;
+**61 frontend passed /15files**,1.23s; Vite production build **passed**,32modules,491ms.
+All model calls in tests are mocked (including HTTP wire test). Existing market/replay,
+indicator/strategy/account/backtest suites passed. No orders touched the user's account.
+
+Actual revised approaches/failures: previous temporary runtime was absent and workspace
+Python dependency read stalled, so a fresh isolated runtime was used. An initial concurrent
+retry test expected exactly one pending response; fast completion validly returned two
+accepted cached results with only one provider call. Assertion now allows either pending
+or cached terminal state while enforcing a single call. A log-capture attempt ran before
+its output directory existed and failed before tests started; the directory was created
+explicitly and final logs captured successfully. npm ci reported4moderate dependency
+advisories and deprecated transitive packages; lockfile was retained, no unreviewed upgrade.
+
+No OpenRouter key/model configured at inspection, so no live request or schema capability
+was verified. User was asked about local configuration without requesting secrets in chat.
+No new browser visual pass or hosted CI run claimed. Current limitations include conservative
+context-change rejection, interrupted pending requests requiring investigation/new identity,
+unverified model compatibility and prose truth beyond structured-reference validation.
+
+Evidence: [backend log](evidence/2026-11-29-ai/backend-tests.txt),
+[frontend log](evidence/2026-11-29-ai/frontend-tests.txt),
+[build log](evidence/2026-11-29-ai/frontend-build.txt),
+[source hashes](evidence/2026-11-29-ai/source-hashes.json),
+[AI contract](ai-decisions.md).
+
+
+## November29 follow-up — remaining browser verification
+
+User requested completion of unfinished first-prompt work. OpenRouter key/model presence
+was checked without reading them into output; both remain unconfigured. Asked user to
+configure locally, never paste a secret. Created disposable fixture app on8001/5174 using
+the deterministic test service with fixed clock and mocked provider. Visible banner identifies
+synthetic data; main persistent account not used. CUA verified accepted BUY/indicator and
+timestamp references, no-execution label, symbol-switch clearing, missing-data no-action,
+replay request disable and return to live. Found panel padding missing and 'Unavailables'
+age suffix; corrected AIDecisionPanel and visually rechecked. Full regression suites/build
+rerun; see completion results. Source hash updated for the tested panel.
+[Browser checks](evidence/2026-11-29-ai/browser-checks.json),
+[accepted before spacing fix](evidence/2026-11-29-ai/browser-ai-accepted.jpg),
+[corrected rejection panel](evidence/2026-11-29-ai/browser-ai-rejected.jpg).
+Real model request remains blocked by missing local key/model; no live capability claim.
+No automatic AI execution, commit, push or report edit.
+
+Follow-up results:241backend tests passed/one existing warning (8.08s);61frontend tests passed/15files (1.57s); production build passed/32modules (666ms).
+
+
+## November29 — actual OpenRouter connection attempts
+
+User supplied local key/model and authorized testing. Values had been entered into tracked
+backend/.env.example; moved into ignored backend/.env with mode0600 and restored blank
+key/model template values before any publication. Key was never printed. Configured model:
+nvidia/nemotron-3-ultra-550b-a55b:free. Two bounded real completion attempts used an explicitly
+labeled synthetic fixture, not actual market prices or the user's account. Both failed;
+diagnostic retry returned HTTP401, provider message "User not found." Read-only model list
+and auth/key checks returned200, and selected model was listed. No model response or schema
+validation success, no orders. Endpoint-specific authentication rejection remains unresolved.
+[Sanitized result](evidence/2026-11-29-ai/live-provider-probe.json). No commit/push/report edit.
+
+
+November29 — successful retry after user updated local credentials: one real OpenRouter
+request to nvidia/nemotron-3-ultra-550b-a55b:free returned HTTP200 and a HOLD response.
+The response passed the required structured JSON validation, with matching symbol,
+market timestamp and SMA values. Input was an explicitly labeled synthetic fixture;
+this verifies provider access and prompt-requested JSON for this request, not live-market
+recommendation quality or native JSON-schema support. No orders executed, secrets printed,
+commits/pushes or report changes. Latest sanitized result: docs/evidence/2026-11-29-ai/live-provider-probe.json
+(path relative to repository root). Previous401 failures remain documented above.
+
+
+## November 29, 2026 — automatic AI agreement trading
+
+Request: connect validated AI decisions to opt-in SMA-confirmed simulated execution while
+preserving the original SMA-only mode, accounting, replay and backtests.
+
+Changes: new ai_strategy service/router/schema and Vue AITradingPanel; shared strategy
+scope/config hooks; application lifecycle/background worker; decision context includes AI
+configuration; new backend/frontend tests; README/AGENTS/design/architecture/database,
+AI disclosure and [policy documentation](ai-trading.md). No report or commit/push changes.
+
+Decisions: default OFF; exact confirmed SMA/AI agreement; persistent one-time review;
+strictly later quote after approval; expiry/context/account/revision safeguards; reuse
+transactional paper accounting; cancel pending work on restart; no SMA fallback. Source
+and receipt times both constrain execution. All test trades used disposable databases.
+
+Actual failed/revised approach: initial SELL fixtures incorrectly expected 120 then80 after
+constant100 closes to create a bearish crossover. That sequence yields equal moving
+averages and HOLD. Added a subsequent80 candle to produce the genuine bearish crossing;
+kept production equality rules unchanged. Targeted tests then passed.
+
+Verification commands (isolated copy `/private/tmp/marketpulse-ai-20261129`, locked runtime
+`/private/tmp/marketpulse-ai-20261129-venv`, required because workspace dependency reads had
+stalled): backend `python -m pytest` →257passed,1Starlette/httpx deprecation warning in21.63s;
+frontend `npm test` →63passed; `npm run build` →passed (34modules,502ms). Raw logs and source
+comparison: [evidence directory](evidence/2026-11-29-ai-trading/). This includes all prior
+functionality suites. No indicator formula changed, so no separate reference rerun.
+
+End-to-end mocked test: application postcommit processing → completion → SMA BUY → validated
+mocked AI BUY → next eligible125quote →16shares/$8,000cash. Repeated quote and replay leave
+one fill. Separate SELL fixture at90 closes16shares →$9,440cash/−$560realized. Independent
+arithmetic and observation availability are documented in ai-trading.md. These are synthetic
+fixtures, not live provider data or profitability evidence.
+
+New panel verification is jsdom, not a browser pass. No new live model or Yahoo probe was
+run, and no hosted GitHub Actions run is claimed. Existing successful real OpenRouter
+synthetic-context decision probe does not verify automatic trading. Main account untouched.
+
+## November29,2026 — grounded workstation chatbot
+
+Request: add read-only AI chat grounded in market/indicator/account/trade/backtest records,
+with context transparency, saved conversations, failure handling and deterministic tests.
+
+Implementation: chat service/router/schema; additive database initialization; shared OpenRouter
+complete() transport; app factory wiring; Vue ChatPanel and17backend/3frontend tests.
+Documentation: README/AGENTS/design/architecture/database/AI-USE and docs/chat.md.
+No report edits or git commit/push. No trading state mutation or model action tools.
+
+Decisions: one read snapshot; bounded retrieved histories; account/orders/latest backtest
+are explicitly global; market/strategy and conversation history are selection-scoped.
+Strict JSON answer plus valid section references, with factual-accuracy limitation visible.
+Stable request IDs prevent repeat provider calls; one pending request per conversation.
+Replay chat uses current saved database/account with explicit cursor limitation.
+
+Actual failures/revisions: initial collection caught a Python SQL-string quoting error in
+json_extract; corrected the quoting. Two initial fixture assertions failed: a quote older
+than the generated candle quotes could not be the latest source-time quote, and PaperAccount
+submit requires keyword arguments. Corrected fixture timing/API invocation; production quote
+ordering and account behavior were preserved. Targeted tests then passed17/17 and3/3.
+
+Full regression commands in isolated copy `/private/tmp/marketpulse-ai-20261129` with
+`/private/tmp/marketpulse-ai-20261129-venv`: backend `python -m pytest` →274passed,1dependency
+warning in22.40s; frontend `npm test` →66passed; `npm run build` →passed in490ms.
+[Logs and source comparison](evidence/2026-11-29-chat/). Source copy is used because workspace
+runtime reads had stalled previously; no secrets were copied. Frontend evidence is jsdom,
+not browser verification. No hosted-CI run is claimed.
+
+Real-provider attempt: first sandboxed request returned provider_unavailable. Network-enabled
+retry with configured OpenRouter/nvidia/nemotron-3-ultra-550b-a55b:free succeeded, returning
+$10,000 simulated cash and unavailable current AAPL price. Input was a new disposable
+simulated account with no observations, not the user's account or live Yahoo data. No trades.
+[Sanitized answer/context](evidence/2026-11-29-chat/live-provider.json). This demonstrates
+one successful grounded response, not all-question factual reliability.
+
+## November29,2026 — chart-image interpretation
+
+Request: add image-capable model integration, actual current-chart capture, bounded API,
+preview/interpretation, strict trading separation, mocked tests and real image verification.
+
+Files: vision service/router, config/env example, Pillow requirements/lock, application factory;
+renderer screenshot/MarketChart capture, chartScreenshot helper, VisionPanel/App; backend and
+frontend tests; README/AGENTS/design/architecture/vision documentation and AI disclosure.
+No report, commit/push or audio changes. No user-account trading or real market test fixtures.
+
+Verification: full backend `python -m pytest` →291passed,1dependency warning in22.39s;
+frontend `npm test` →70passed; `npm run build` →passed in489ms. Source-matched isolated copy
+`/private/tmp/marketpulse-ai-20261129` and interpreter `/private/tmp/marketpulse-ai-20261129-venv`.
+[Logs/hashes/image/provider evidence](evidence/2026-11-29-vision/).
+
+Actual revised approaches: current text model catalog entry advertises text only, so added
+separate vision configuration. NVIDIA and Particle image models initially returned incomplete
+responses under the shared1500-token budget; Gemma returned unavailable. Increased only vision's
+output budget to6000; retained text defaults. Particle retry returned actual HTTP429. All failed
+results remain saved. The service never silently substitutes text-only analysis. Initial Vite
+localhost launch was blocked by sandbox EPERM; approved localhost launch worked. Workspace pip
+stalled while importing existing files and was interrupted; the working isolated installer
+successfully installed Pillow13.0.0 into the project environment. The isolated tests use that
+same pinned version. These are actual failures/revisions, not fabricated evidence.
+
+Browser verification used a clearly labeled synthetic fixture at localhost5175 and disposable
+backend on8002. Observed chart/volume/SMAs/BUY marker, Analyze Chart, frozen preview, loading,
+and actual provider error states. Image SHA256/size and metadata were recorded by an isolated
+transport observer, without keys. Application code itself does not persist submitted images.
+
+Final real-provider result: OpenRouter `nvidia/nemotron-3.5-super-vl:free` completed successfully
+with HTTP200/finish_reason stop using the6000-token vision budget. It described rising candles,
+blue SMA20 above orange SMA50, a BUY marker, rising volume, legible113.30price label and
+synthetic/not-live caveats. The metadata did not contain these prices or OHLC arrays; the
+actual PNG was sent in the image content part. The retained PNG, transmitted image and result
+share the same SHA256. This was real model inference on an explicitly synthetic browser chart,
+not live Yahoo data, mathematical indicator verification or a profitability demonstration.
+The successful model and60second timeout were added to ignored local backend/.env; existing
+text-model settings and keys were preserved. Restart the backend to load them.
+
+Browser verification observed the returned interpretation in the real VisionPanel after
+capture/preview/loading/error states. This was an isolated fixture, not a full main-dashboard
+browser regression. [Actual captured image](evidence/2026-11-29-vision/synthetic-chart.png),
+[transmission metadata](evidence/2026-11-29-vision/transmission.json),
+[provider result](evidence/2026-11-29-vision/live-provider.json), and
+[transport status](evidence/2026-11-29-vision/provider-transport.json) retain the evidence.
+Earlier unsuccessful models/requests remain separately recorded. Provider availability,
+free-tier limits and model accuracy remain limitations.
+
+## November29,2026 — native Live Voice
+
+Request: genuine bidirectional audio API, WebRTC preferred, backend credential/session
+management, scoped read-only workstation context, microphone controls, cleanup and tests.
+User subsequently supplied/replaced an OpenAI key and authorized using the new local value.
+
+Changes: voice service/router/lifecycle schema; Settings/env example; database/app lifespan;
+reusable browser liveVoice transport and VoicePanel; App integration; backend/frontend tests;
+README/AGENTS/design/architecture/database/voice documentation and AI disclosure.
+No report changes, commits/pushes or final submission work.
+
+Actual failure and fix: initial full backend run had304passes/2failures. Existing tests inject
+SQLite read failures; voice shutdown propagated those failures and interrupted app teardown.
+Added an in-memory remote-call map and database-independent hangup fallback, plus regression
+coverage. Also added malformed-provider-SDP cleanup and explicit creation timeout. Earlier
+failure log is retained. Final full run passed308tests with one dependency deprecation
+warning in22.62s. Frontend passed80tests; build passed in521ms.
+Commands: backend `python -m pytest`, frontend `npm test`, `npm run build` in isolated copy
+`/private/tmp/marketpulse-ai-20261129` using the locked test runtime and source comparison.
+[Logs and source hashes](evidence/2026-11-29-voice/). No hosted CI run is claimed.
+
+Real-provider evidence: actual new key → GET model gpt-realtime-2.1 →HTTP200. Browser fixture
+at localhost5176/8003 used a disposable simulated account. Start reached microphone permission
+requesting, but no media stream was obtained. Native Codex app access is unavailable to
+automation; user was asked to allow permission and speak. A frontend source refresh reset the
+pending state during verification. No provider call or actual incoming/outgoing audio was
+verified. This is explicitly incomplete live verification, separate from all mocked tests.
+The fixture never placed orders. [Access result and browser limitation](evidence/2026-11-29-voice/).
+
+## November29,2026 — microphone permission follow-up
+
+User reported that no microphone permission prompt appeared in the embedded browser.
+Added a20second permission timeout with regular-browser/site-permission guidance, an explicit
+unavailable-media-API error, and cleanup of tracks granted after timeout or cancellation.
+Modified liveVoice service/test and README/voice/evidence/AI-use documentation.
+
+Actual revised approach: the first targeted run had8passes/1failure because an existing
+late-permission test asserted before the new cancellation path's cleanup microtask ran.
+Awaited pending promise callbacks in that test; the final full suite below passed.
+Two CUA native-browser navigation attempts were interrupted by user activity, so automation
+did not open the test page there. User opened localhost5176 directly and confirmed that a
+microphone prompt appeared. The disposable backend recorded successful native audio SDP
+offer/answer signaling and a confirmed provider hangup. This proves actual provider signaling
+and cleanup. After being asked to allow microphone access, speak “How much simulated cash
+do I have?” and report connectivity/audible output, the user replied “Connected and heard
+a reply.” This is user-confirmed real-browser voice evidence, not an automated audio-content
+assertion. No exact spoken answer or RTP diagnostics were retained; physical mute/unmute
+remains unverified. [User verification record](evidence/2026-11-29-voice-permission/user-verification.json).
+
+Commands in source copy `/private/tmp/marketpulse-ai-20261129` using the isolated locked
+runtime: backend `python -m pytest` →308passed,1existing deprecation warning in25.18s;
+frontend `npm test` →81passed; `npm run build` →passed in575ms. SHA256 comparison confirms
+all111tested source/configuration files equal the workspace. [Logs and hashes](evidence/2026-11-29-voice-permission/).
+No hosted CI run, user-account trades, report edits, commits or pushes occurred.
+
+## November 30, 2026 — final integrated implementation audit
+
+**Prompt/scope.** The user requested verification across Parts 4.1–4.3, actual provider
+and browser evidence, full automated checks, clean setup, security review and current
+documentation. Preserve existing functionality; do not create a report, commit, push or
+submission video. The current result is qualified, not an unconditional completion claim.
+[Requirement matrix and detailed results](part-4.3-review.md).
+
+**Changes and generated files.** Updated `MarketChart.vue` and its tests to label screenshot
+provenance; `chat.py`/`test_chat.py` for an independent output budget; `BacktestPanel.vue`
+and its tests for selection-scoped errors; `App.vue` for the Part 4.3 footer; `.env.example`
+for configuration guidance. Updated README, AGENTS, design, architecture, database, chat,
+vision and AI-USE documentation. Added the review and dated evidence directory, including
+disposable audit harness/trace scripts, logs, screenshots, source hashes and sanitized JSON.
+The larger existing Part 4.3 working tree was preserved. No database migration was needed.
+
+**Actual failures → evidence → decision.** The full-app screenshot labeled synthetic
+candles LIVE; both the captured PNG and real model description exposed the error. Capture
+now derives simulated/recorded labeling from stored candle provenance, with replay taking
+precedence. Relevant generated code in `frontend/src/components/MarketChart.vue`:
+
+```js
+const provenance=[...new Set(props.candles.map(row=>row.data_mode))]
+const mode=metadata.mode==='replay'?'replay':provenance.includes('simulated')?'simulated':provenance.includes('recorded')?'recorded':metadata.mode
+```
+
+Five regression cases and a second real image request verified the corrected label.
+Pre-fix image/response evidence remains saved. The model also misread a timestamp: successful
+vision transport does not prove exact visual interpretation. Chat's broad request exceeded
+the original 1,500-token output budget; a dedicated 6,000-token budget fixed that capacity
+limit without changing decision requests. The next broad request timed out; later concise
+questions succeeded. Both failures remain recorded. A SPY backtest error stayed visible
+after switching to MSFT; clearing selection errors and ignoring old in-flight failures
+fixed it, verified by regression tests and a real browser recheck.
+
+**Automated verification.** Fresh locked dependencies in
+`/private/tmp/marketpulse-final-20261130` (Python 3.13.15, Node 24.20.0, npm 11.19.0):
+
+- `cd backend && MARKETPULSE_FEED_ENABLED=false ../.venv/bin/python -m pytest`:
+  **309 passed**, zero failures, one existing Starlette/httpx warning, 23.41 seconds.
+- `cd frontend && npm test`: **87 passed in 20 files**, 1.38 seconds.
+- `cd frontend && npm run build`: **passed**, 42 modules, 555 ms.
+- `cd backend && ../.venv/bin/python scripts/verify_references.py`: 360 reference points,
+  max absolute error 2.3283064365386963e-10 USD, below 1e-9 tolerance; Fraction and pandas
+  references agree with batch/incremental calculations. Exact Decimal equality remains
+  the crossover rule. `pip check`: no broken requirements.
+
+[Raw output and artifacts](evidence/2026-11-30-final/),
+[tested-source comparison](evidence/2026-11-30-final/source-hashes.json).
+Only documentation/configuration comments changed after the passing final runs.
+
+**Actual provider versus recorded versus mocked.** A 35-second real yfinance probe received
+35 AAPL observations and produced two one-minute candles. Recorded reprocessing preserved
+source/receipt timestamps, duplicate identities and immutable ordering. At the decision
+request the saved input was stale and lacked SMA history, so the API persisted a rejected
+NO_ACTION with no model call/order and unchanged $10,000 cash. A separate synthetic full
+agreement trace used mocked BUY/SELL responses: 16 shares bought at the later $125 quote,
+sold at a later $90 quote, ending $9,440 with realized loss $560. This demonstrates engine
+accounting/timing, not a real-market model-driven trade or profitability.
+
+Real OpenRouter chat correctly answered six facts from saved disposable records and
+restored conversation history. Real OpenRouter vision received the actual chart PNG and
+returned an interpretation; transmitted hash, image and response are saved. Native voice
+evidence remains the November 29 real SDP/hangup plus the user's “Connected and heard a
+reply” report. No new microphone session or independent audio-content/packet measurement
+was performed today. These evidence categories remain separate.
+
+**Browser observations.** The complete application ran on isolated ports 5177/8004 with
+a visible synthetic-data/disposable-account banner. Verified candles, SMA lines and
+markers/toggles, volume availability/bars, feed status, account/manual orders/partial sale,
+AI enable/disable/rejection, real chat and vision, idle voice controls, backtest equity and
+trade history, replay play/pause/resume/restart/stop/live return, backend reconnect, and a
+390-pixel layout without horizontal overflow. Browser manual accounting ended at cash
+$9,440, six shares with $600 basis, realized $40; a synthetic $90 mark gives unrealized
+−$60 and equity $9,980. The backtest ended $9,440 with two fills/one round trip and 7.2%
+maximum drawdown. An initial exact-result comparison failed only because a valuation
+quote changed snapshot ID 61→62; repeated runs at snapshot 62 matched exactly. Empty SPY
+history produced a clear error. Replay/model questions/backtests did not add account fills.
+Native `<summary>` controls required AX/text targeting rather than Playwright button roles;
+that automation mismatch was not classified as an application failure.
+[Browser checklist](evidence/2026-11-30-final/browser-checks.json).
+
+**Setup, integrity and CI.** Fresh current-source startup passed health/WebSocket/automatic
+SQLite initialization with optional providers absent. A full local clone initially stalled
+and was interrupted; a clean shared-object full checkout succeeded and started the committed
+Part 4.2 application. There is no Part 4.3 commit to check out yet. All 22 tables in a
+SQLite-aware disposable backup retained hashes after two initializations; integrity and
+foreign-key checks passed. Current-file scans found no tracked local database, .env,
+dependency directory or configured secret. This is not an exhaustive historical secret audit.
+GitHub run [44446611658](https://github.com/FetrowSchool/Marketpulse/actions/runs/44446611658)
+actually succeeded for Part 4.2 HEAD `9d1d3d381062e1f74aa79706c82f3821ea9fdc28`.
+The local push/PR workflow matches that version. No hosted Part 4.3 run is claimed.
+
+**Uncertainty/outstanding work.** No complete real-market crossover → real AI agreement →
+automatic fill has been demonstrated. Audio semantic accuracy and physical mute behavior
+were not independently measured. Four moderate npm development dependency advisories
+remain: compatible `npm audit fix` changed no lock entries and no forced override was
+applied. Provider latency/availability, imperfect visual/natural-language interpretation,
+quote-only volume and simplified simulated fills remain limitations. Publishing current
+code/hosted CI and report/video preparation await explicit instruction. Report hash and
+Git HEAD remain unchanged.
+
+## December 2, 2026 — active bot presentation walkthrough
+
+**Request and decision.** The user wanted a more active AI bot to show off after diagnosis
+showed the live bot correctly waiting for a new completed-candle crossover. Added an
+on-demand, explicitly labeled demo rather than altering the live confirmation/freshness
+policy. It uses synthetic observations, scripted model replies and a separate temporary
+$10,000 account. No real-model inference or live-market trading success is claimed.
+
+**Generated changes.** Added `backend/app/services/ai_demo.py`, its six tests, and
+`POST /api/ai-strategy/demo` in the existing router. Narrow class policies in strategy,
+AI decision and AI agreement services let private demo subclasses accept simulated/demo
+context; their production defaults remain unchanged and cannot be selected by API input.
+The service reuses actual normalization, constructed candles, SMA calculations, structured
+response validation, agreement checks and the paper ledger. Added `AITradingDemo.vue`, five
+component tests, and integration/waiting guidance plus one panel test. Documentation updated
+in README, AGENTS, design, architecture, database, AI trading rules and AI-USE.
+
+The demo rejects unknown input fields, uses no application DB reference, injects a scripted
+provider and removes its temporary database after generating twelve deterministic frames.
+Generated code expresses the boundary in `ai_demo.py`:
+
+```python
+class _DemoDecisions(AIDecisions):
+    accepted_context_modes = ('demo',)
+    accepted_data_modes = ('simulated',)
+    accepted_feed_states = ('demo',)
+```
+
+The ordinary `AIDecisions` defaults still allow only live context and live/delayed source
+provenance. Tests verify those defaults and rejection of simulated/demo context in the live
+service. Invalid scripted responses fail closed instead of being displayed as successful
+decisions. Normalization retains `data_mode=simulated`, fixture payload metadata and an
+explicit synthetic source label despite reusing the Yahoo-shaped message schema.
+
+**Actual tests.** Full suites ran in `/private/tmp/marketpulse-demo-20261202`, using the
+locked audit Python/node dependencies installed November 30. No new dependency installation
+or version change was made. A workspace targeted command stalled during imports; the source
+copy avoided those dependency/filesystem stalls. All **124** compared runtime/test/config
+files matched workspace SHA256 values.
+
+- Backend `MARKETPULSE_FEED_ENABLED=false ../.venv/bin/python -m pytest`: **315 passed**,
+  one existing Starlette/httpx deprecation warning, **24.18 seconds**.
+- Frontend `npm test`: **93 passed in 21 files**, **1.63 seconds**.
+- Frontend `npm run build`: **passed**, 44 modules, **552 ms**.
+- The six new backend tests cover known arithmetic/crossovers/later quotes, provenance,
+  deterministic repeated output and cleanup, unchanged main DB, no provider calls,
+  preserved production gates and invalid-response failure.
+- Browser-instance database hashes for all **22** tables matched before/after demo playback,
+  restart and another run. No main-account rows were created by the demo.
+
+[Logs, source comparison and traces](evidence/2026-12-02-bot-demo/).
+
+**Browser observations.** Complete app on isolated ports 5178/8005, feed disabled and no
+AI credentials: Run bot demo, progress, pause/resume, twelve-step completion, chart/SMA
+arrows/fill markers, restart resetting to $10,000, history and close all worked. BUY/HOLD
+and SELL/BUY examples skip. Matching BUY opens 16 shares at a later $125 quote, cash $8,000;
+matching SELL closes at a later $90 quote, cash/equity $9,440 and realized loss $560.
+Playback also worked in Replay mode with live trading controls disabled. The 390px layout
+had document width 390 and readable stacked decision cards; the viewport was reset. No
+browser console errors appeared in the focused check. Screenshots are retained.
+
+**Deployment and revised verification approach.** Reloaded the running normal backend
+after checking there was no pending AI review, and updated its source-matched frontend.
+The existing enabled AAPL/1m bot configuration and saved account were preserved; no demo
+orders were placed in that account. The actual localhost5173 app completed the twelve-step
+demo while its live Yahoo feed/chart continued separately. The first browser completion
+wait reached the driver's roughly 15-second deadline before the 22-second animation ended;
+a fresh state showed normal step-10 progress and a subsequent check observed completion.
+This was a driver wait limit, not an application failure.
+
+**Limits.** This deterministic presentation does not make real AI trading more frequent,
+validate provider availability, or demonstrate investment performance. Real automation
+remains independently opt-in and waits for valid new crossovers. Demo volume is omitted,
+the scenario is fixed AAPL/1m, and its temporary audit records do not persist after the
+response. Report, Git commit and push were left untouched.
+
+## December 2, 2026 — combined chart analysis and decision workflow
+
+**Request and implementation.** The user asked to combine AI Decision Support with Chart
+Analysis so a decision follows image analysis automatically. The dashboard now has one
+Chart Analysis & Decision panel. One explicit Analyze Chart click captures the displayed
+image, requests vision interpretation, and then requests a validated BUY/SELL/HOLD
+recommendation for the captured symbol and interval. The existing backend APIs and strict
+validation/execution boundaries remain unchanged; this is a sequential frontend workflow.
+
+Updated `VisionPanel.vue`, `App.vue`, the combined component tests and responsive layout
+CSS. Removed the separate `AIDecisionPanel.vue` and migrated its meaningful tests into the
+combined panel suite. The panel shows both provider configurations, the frozen image,
+interpretation, recommendation/NO ACTION, referenced market timestamps and validation reason.
+Vision failure prevents the second request. Replay, recorded and simulated captures keep
+image interpretation available but do not request a live recommendation. Missing decision
+configuration preserves the interpretation and explains why the next stage is unavailable.
+
+**Safeguards and generated code.** Selection changes and unmount cancel requests and ignore
+late responses. Each request owns its timeout/controller. Provider-status requests are
+bounded and independently displayed. Decision retries preserve the original request UUID
+and do not capture or submit another image. Pending responses may legitimately omit scope
+metadata; accepted responses must match the captured symbol and interval. A relevant
+generated check in `frontend/src/components/VisionPanel.vue` is:
+
+```js
+if(data.status==='accepted'&&(data.symbol!==metadata.symbol||data.interval!==metadata.interval))throw Error('Decision response is missing selection metadata. Retry with the same identity.')
+```
+
+The visual interpretation is not passed into the trading engine or treated as a verified
+signal. Neither stage enables automation or submits orders. The image is frozen at capture;
+the decision service reads the latest saved backend snapshot after vision completes, so
+its timestamps and covered range can differ. The interface explains that distinction.
+
+**Actual automated checks.** Tests ran in `/private/tmp/marketpulse-combined-20261202`,
+reusing the locked audit dependencies installed November 30, with deterministic mocked
+provider traffic and disposable databases:
+
+- Backend `MARKETPULSE_FEED_ENABLED=false ../.venv/bin/python -m pytest`: **315 passed**,
+  one existing Starlette/httpx deprecation warning, **24.84 seconds**.
+- Frontend `npm test`: **117 passed across 20 files**, **1.56 seconds**.
+- Frontend `npm run build`: **passed**, 42 modules, **526 ms**.
+
+[Backend output](evidence/2026-12-02-combined-analysis/backend-tests.txt),
+[frontend output](evidence/2026-12-02-combined-analysis/frontend-tests.txt),
+[build output](evidence/2026-12-02-combined-analysis/frontend-build.txt).
+
+**Actual failed/revised approaches.** An initial targeted frontend run had 25 passes and
+one failure: the cleanup assertion counted a native jsdom `<details>` toggle timer. Flushing
+that toggle before asserting application timer cleanup corrected the test; it was not an
+application cancellation defect. Browser inspection also exposed a real layout problem:
+an expanded observation identity containing a long hash widened a 390px page to 461px.
+Using constrained `minmax(0, ...)` grid tracks fixed the layout; the recheck measured both
+viewport and document width at 390px. Before/after screenshots are retained.
+
+**Actual browser checks.** The complete app ran on isolated ports 5179/8006 using 35
+previously recorded Yahoo observations and two constructed candles, with mocked vision
+responses. Successful image interpretation automatically initiated the decision request.
+An injected first-attempt HTTP 503 displayed a decision error while preserving the image;
+Retry decision reused the same request ID and made no second image request. The actual
+backend freshness check then rejected the old recorded input as stale and displayed
+NO ACTION. A second Analyze Chart attempt injected a vision timeout and made no decision
+request. Replay loaded 71 events at 100×; its image interpretation completed without a
+live decision request. Changing symbols cleared the previous result. Mobile controls and
+the corrected grid were inspected, and the focused console check contained no errors.
+[Request trace](evidence/2026-12-02-combined-analysis/browser-request-trace.json),
+[combined result](evidence/2026-12-02-combined-analysis/browser-result.jpg),
+[mobile before](evidence/2026-12-02-combined-analysis/browser-mobile.jpg),
+[mobile corrected](evidence/2026-12-02-combined-analysis/browser-mobile-fixed.jpg).
+
+**Source and persistence checks.** All 122 compared runtime/test/configuration files in
+that tested source copy matched the workspace. The isolated browser database retained
+identical hashes for observations, simulated account, positions, orders, fills and both
+strategy configurations. One expected AI attempt persisted as rejected for stale data.
+The initial comparison script used dictionary rows against a tuple-row baseline and an
+incorrect column name; matching the baseline serialization and actual schema confirmed
+unchanged records. [Source comparison](evidence/2026-12-02-combined-analysis/source-hashes.json)
+and [browser verification](evidence/2026-12-02-combined-analysis/browser-verification.json).
+
+**Running app.** Updated the existing localhost5173 frontend source snapshot and reloaded
+it in the browser. The combined panel, both configured providers and single Analyze Chart
+action were visible; the standalone decision panel was absent. No backend restart or
+automation setting change was needed. No inference was requested from this normal instance
+for the deployment check. [Running app screenshot](evidence/2026-12-02-combined-analysis/running-app.jpg).
+
+**Evidence boundaries.** Browser observations used recorded market input, mocked vision
+and an intentional transport failure; they do not establish a new successful real-model
+request or a live-market recommendation. No orders or user-account changes were made by
+this verification. Existing model latency, strict context-change rejection, missing/stale
+data and visual-interpretation uncertainty remain. Report, Git commit and push were left
+untouched.
+
+
+## December 2, 2026 — decision provider timeout recovery
+
+**Request and diagnosis.** The user reported provider timeouts in the combined panel.
+Read-only inspection found three existing terminal `provider_timeout` attempts (IDs 1–3).
+The error originates from the backend's bounded model request, while the browser allows
+that deadline plus 15 seconds. The configured model was OpenRouter's
+`nvidia/nemotron-3-ultra-550b-a55b:free`; its current catalog describes optional reasoning
+with a high default and support for disabling it. A timeout does not establish whether
+provider queueing or inference dominated the wait.
+
+**Changes and decisions.** Added `MARKETPULSE_AI_DECISION_REASONING=auto|off` (default `auto`)
+and the safe example variable. Local configuration uses `off` after the capability check.
+Only structured decision requests send `reasoning: {enabled: false}`; chat and vision keep
+their prior behavior. The selected model, 1,500-token output budget and 20-second local deadline
+remain unchanged. Completed candles use a compact `columns`/`rows` representation in the
+model prompt; all normalized values are preserved, while the full original context remains
+persisted and hashed. The prompt asks for a concise two-sentence explanation.
+[Official reasoning configuration](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens).
+
+The frontend now offers **Try decision again** for terminal transient provider failures.
+That explicit request uses a new UUID and a new backend snapshot, preserves the screenshot
+and interpretation, and leaves the old rejected attempt immutable. Uncertain browser errors
+and pending results continue with the same UUID. No automatic requests or extra image
+analysis are introduced. Timeout text explains the configured limit and lack of a valid
+decision; the decision loading state shows its deadline. Stale-data rejection still blocks
+recommendations rather than offering a bypass. Relevant generated identity handling:
+
+```js
+if(transientFailure.value){requestId.value=null;recommendation.value=null}
+```
+
+Changed configuration/example, OpenRouter decision transport/prompt, backend tests,
+`VisionPanel.vue`/tests, README, AI-use disclosure and decision documentation. No schema or
+accounting change was needed. Shared transport compatibility with chat is tested.
+
+**Actual failed and revised approach.** The prior combined panel only allowed same-ID
+recovery for uncertain/pending outcomes. A completed provider-timeout rejection therefore
+forced users to repeat image analysis. The new explicit fresh decision attempt fixes that
+interaction while preserving idempotent uncertain-response recovery. Raising the timeout
+alone was not used as the solution: the original quote must still pass freshness and full
+context validation after the model responds.
+
+**Actual provider diagnostic.** A request using previously saved real workstation context
+compacted its JSON from **29,571 to 17,556 characters**. The same model, with reasoning off,
+returned complete HOLD JSON in **3.627 seconds**, passing schema and exact timestamp/SMA
+reference checks. It used a 20-second timeout. No orders were submitted. This is a successful
+real-provider diagnostic, not an accepted fresh recommendation: the source context was old,
+and no current-data freshness or automated-trade claim is made.
+[Recorded diagnostic](evidence/2026-12-02-decision-timeout/live-provider-probe.json).
+
+**Actual automated checks.** Full suites ran in `/private/tmp/marketpulse-timeout-20261202`
+using the locked November 30 dependency runtime; no dependency/model package changes:
+
+- Backend: **320 passed**, one existing Starlette/httpx warning, **29.06 seconds**.
+- Frontend: **122 passed across 20 files**, **2.80 seconds**.
+- Production frontend build: **passed**, 42 modules, **937ms**.
+- Earlier targeted combined-panel check: **35 passed**, 1 file, **761ms**, in the prior
+  isolated combined-analysis copy. New cases verify each transient failure, new UUIDs,
+  preserved screenshot/no repeated vision, no automatic retry, deadline display and
+  same-ID recovery after uncertain delivery of a fresh attempt.
+
+[Backend output](evidence/2026-12-02-decision-timeout/backend-tests.txt),
+[frontend output](evidence/2026-12-02-decision-timeout/frontend-tests.txt),
+[build output](evidence/2026-12-02-decision-timeout/frontend-build.txt).
+
+**Live API and browser verification.** After a graceful backend reload with no AI review
+in flight, `/api/ai/status` reported decision reasoning off and the same model/20-second
+limit. One recommendation-only request through the running API returned parsed provider
+JSON in **3.465 seconds**, then correctly rejected `market_or_account_context_changed` as
+new observations arrived. It did not time out or place an order. Existing enabled strategy
+configuration was preserved. [Live API result](evidence/2026-12-02-decision-timeout/live-api-check.json).
+
+A separate browser on localhost5180/8007 used actual recorded Yahoo chart data, mocked
+vision and an injected terminal provider timeout. It displayed the 20-second message,
+NO ACTION and Try decision again. Clicking once retained the image/interpretation and sent
+a different decision UUID without another vision request; the real stale-data guard then
+rejected the recorded context. The trace contains one image request and two distinct decision
+identities. The temporary account remained $10,000 with no positions, orders or fills;
+no console errors were observed. [Browser trace](evidence/2026-12-02-decision-timeout/browser-request-trace.json),
+[timeout screenshot](evidence/2026-12-02-decision-timeout/browser-timeout.jpg),
+[retry result](evidence/2026-12-02-decision-timeout/browser-retry-result.jpg).
+All 122 compared runtime/test/config files matched workspace and tested-source hashes;
+report.md retained its prior hash. [Source comparison](evidence/2026-12-02-decision-timeout/source-hashes.json).
+
+The first public capability lookup with system Python failed certificate verification;
+the app's certificate-verified httpx client succeeded without disabling TLS checks. An
+initial test launch preceded completion of the isolated source/dependency setup and could
+not find its interpreter; it was rerun after setup, then both full suites passed as recorded.
+
+**Limits.** Provider delays remain possible; response speed from one probe is not a
+latency guarantee. Optional reasoning support is model-specific. Source freshness,
+indicator consistency, context identity, no-execution boundaries and replay isolation
+remain enforced. Report, Git commit and push were left untouched.
+
+## December 2, 2026 — manual advisory decisions with stale or missing indicators
+
+**Request.** After repeated stale-indicator rejections, the user asked the manual panel to
+give a decision regardless. The new explicit `policy=advisory` path evaluates the latest
+saved snapshot even when quotes/indicators are old, incomplete, replayed or the feed is
+offline. Data quality becomes visible warnings. Default `strict` behavior remains in place
+for the automatic AI strategy; an additional bot guard rejects any advisory result.
+
+**Changes.** Updated backend `ai_decisions.py`, `routes/ai.py`, `ai_strategy.py`, their tests,
+frontend `VisionPanel.vue` and tests. Updated README, AGENTS, design, architecture, database,
+AI decision/vision documentation and AI-use disclosure. No schema migration, provider/model
+configuration change, dependency change, report edit, commit or push was made.
+
+Valid model output still needs a supported action, explanation, correct symbol and exact
+snapshot references. Truly missing SMA/timestamp values are explicit nulls. A valid advisory
+result is accepted for display, with model origin and `trading_eligible=false`. If a provider
+or validation failure occurs, the rejected attempt is preserved and the display shows HOLD
+with `recommendation_origin=application_fallback`; it does not fabricate an AI response.
+Uncertain browser delivery shows the same honest local fallback and retries the same key.
+Explicit retries of terminal failures create a new key without another image request.
+Advisory fingerprints include policy while old strict identities remain compatible.
+
+Relevant generated bot guard:
+
+```python
+elif result.get('policy','strict')!='strict':reason='advisory_result_not_executable'
+```
+
+**Automated verification.** Full suites used `/private/tmp/marketpulse-advisory-20261202`
+and the locked November30 dependency runtime. All122 compared runtime/test/config files
+matched workspace/tested/deployed source hashes. No fresh dependency install was claimed.
+
+- Backend: **344 passed**, one existing Starlette/httpx warning, **26.41 seconds**.
+- Frontend: **130 passed across20files**, **1.77 seconds**.
+- Production build: **passed**, 42 modules, **527ms**.
+- New tests cover stale-indicator advice with fresh quotes, fully stale context, nullable
+  missing references, offline/replay context, immutable snapshots while data advances,
+  actual warning labels, provider/invalid-response fallback, policy identity separation,
+  unchanged strict gates, no account mutations and bot refusal of advisory results.
+
+[Backend tests](evidence/2026-12-02-advisory/backend-tests.txt),
+[frontend tests](evidence/2026-12-02-advisory/frontend-tests.txt),
+[build](evidence/2026-12-02-advisory/frontend-build.txt),
+[source comparison](evidence/2026-12-02-advisory/source-hashes.json).
+
+**Mocked browser verification.** Ports5181/8008 used35actual recorded Yahoo observations,
+a separate $10,000 account and visibly mocked AI. One Analyze Chart click showed accepted
+BUY alongside stale quote/feed/missing SMA/stale indicator warnings. Another attempt injected
+a model timeout and showed HOLD explicitly labeled Application fallback · no AI recommendation.
+Try decision again returned model HOLD while retaining the image. The trace contained two
+image requests and three distinct decision requests. No console errors, orders, fills or
+positions were observed in the disposable account.
+[Trace](evidence/2026-12-02-advisory/browser-request-trace.json),
+[verification](evidence/2026-12-02-advisory/browser-verification.json),
+[stale advice](evidence/2026-12-02-advisory/browser-stale-advice.jpg),
+[fallback](evidence/2026-12-02-advisory/browser-fallback.jpg).
+
+**Actual real-provider/browser result.** In the normal localhost5173 app, Analyze Chart sent
+an actual current chart screenshot to OpenRouter's configured image model, then called the
+configured text model. Vision returned an interpretation of candles, SMA lines and markers.
+The real text model returned **HOLD**, accepted as advisory with exact saved timestamp/SMA
+references despite source age41.034198seconds and unavailable-feed warnings. The decision
+was persisted as attempt10 with model origin; it was not an application fallback and had no
+associated automatic-strategy review. No recommendation-only browser action placed an order.
+The configured models were `nvidia/nemotron-3.5-super-vl:free` for vision and
+`nvidia/nemotron-3-ultra-550b-a55b:free` for decisions. This establishes actual provider/UI
+functionality on old data; it does not establish trading performance or execution approval.
+[Recorded real result](evidence/2026-12-02-advisory/live-browser-result.json),
+[actual app screenshot](evidence/2026-12-02-advisory/live-browser-advice.jpg).
+
+**Actual revised deployment approach.** A backend reload stalled during workspace imports,
+leaving the browser temporarily disconnected. The process was stopped and replaced with
+the tested source copy on port8000. That launcher reads the existing ignored AI configuration
+into process memory and points to the same workspace database; secrets were neither copied
+nor printed. Startup succeeded, saved history/account reloaded, and the bot configuration
+matched before/after. Frontend source was synchronized to its existing Vite runtime snapshot.
+Both isolated verification servers were stopped after checks; the normal app remains running.
+
+**Limits.** Manual advisory signals can use old/incomplete information and are not automatic
+trading eligibility. Replay advice describes saved backend state, not the playback cursor.
+Vision still needs a successful image interpretation before its automatic decision stage;
+unmatched recorded/simulated captures remain interpretation-only. Provider failure cannot
+be turned into a genuine AI answer, so its visible HOLD is deliberately application-origin.

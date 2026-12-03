@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "metadata": {
+    "symbol": "AAPL",
+    "interval": "1m",
+    "mode": "simulated",
+    "source": "synthetic fixture",
+    "feed_status": "not live",
+    "data_age_seconds": null,
+    "captured_at": "2026-11-30T01:21:04.157000Z",
+    "range_start": "2026-01-06T15:06:00Z",
+    "range_end": "2026-01-06T16:04:00Z",
+    "labels": "SMA 20/50: shown where available \u00b7 crossover markers: shown where available \u00b7 volume: reliable bars where available"
+  },
+  "image": {
+    "sha256": "498e3e4a4a8a142fc6f579f25edc36352edcd72cb37edebcaaa592b22dc6c44c",
+    "width": 1132,
+    "height": 1016,
+    "bytes": 61744,
+    "format": "PNG"
+  },
+  "interpretation": "The chart shows a simulated 1-minute AAPL price panel with a generally upward price movement across the visible session. Candlesticks are predominantly green/teal and climb from the lower-left portion of the chart toward the upper-right, ending near a labeled level of 113.30 on the right side. The visible y-axis labels span roughly 98.00 to 116.00, and the x-axis shows time labels from approximately 15:10 to 16:00.\n\nThe apparent trend is bullish: higher highs and higher lows are visible across most of the displayed range, with price action staying largely above both moving average lines toward the right side of the chart.\n\nTwo smoothed moving average lines are plotted: a blue line labeled SMA 20 and an orange line labeled SMA 50. The SMA 20 line sits above the SMA 50 line across the visible portion where both are shown, indicating a bullish spacing between the two averages. Neither line appears flat; both slope upward in alignment with price.\n\nOne visible BUY marker appears in the middle-right section of the chart, shown as green/teal text with an upward-pointing indicator near the price action and moving averages. No SELL arrows or markers are visible in the image.\n\nVolume is displayed in a lower panel as a series of green/teal bars. The bars appear to gradually increase in height from left to right, roughly paralleling the upward price drift. The volume axis shows labels including 0 and 2K, though the exact upper scale and individual bar values are not precisely legible.\n\nLimitations: exact candle-by-candle prices and timestamps cannot be confirmed from the image alone. Some small text, including capture timestamps and source disclaimers, is partially small or potentially illegible. The chart carries on-screen disclaimers stating it is simulated, synthetic, not live, and not a verified trading signal. No guarantee of future performance is implied or visible.",
+  "error": null,
+  "execution_enabled": false
+}

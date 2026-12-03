@@ -1,6 +1,8 @@
 # SQLite database
 
 ## Schema and relationships
+The current full application has 22 non-internal tables. The sections below describe
+additive stages; older table-count statements describe their dated stage, not today's schema.
 Canonical executable schema: [`backend/app/schema.sql`](../backend/app/schema.sql).
 The original market schema has two tables, with no foreign-key relationship: `schema_version` records the
 schema version (currently 1), and `observations` holds immutable observations.
@@ -48,7 +50,8 @@ and revisions may reference the same candle. A provider candle and a constructed
 remain distinct. Choosing the canonical candle from multiple identities requires a
 future source-specific policy; revision numbers cannot be compared across identities.
 Constructed metadata should include algorithm version and contributing database IDs.
-There is no lineage join table or candle materialization table yet.
+There is no candle materialization table. Candle payloads retain raw observation IDs;
+the later strategy/order tables below extend that lineage through execution.
 
 ## Constraints, indexes, and transactions
 - Nonempty symbol, source, and source observation identity.
@@ -288,3 +291,84 @@ Two initializations plus two saved-provider-data runs retained exact hashes/coun
 all11 pre-existing market/account/strategy tables (108,941 observations); only backtest
 results were inserted. Integrity/FK/revision audits passed. See
 [evidence/backtest-verification.json](evidence/backtest-verification.json).
+
+
+## Part 4.3 explicit AI recommendations
+
+Additive app/ai_schema.sql creates ai_decisions with unique request_key, request_fingerprint, symbol, provider/model, requested_at, context_identity/context_json, status, redacted raw_response and result_json. Results preserve parsed decision, explanation and rejection reason. Index(symbol,id), JSON/status checks, no-delete and terminal-no-update triggers preserve audit evidence. Pending→terminal is the only application update. Initialization is repeatable; market/account rows remain intact.
+See [AI decision contract](ai-decisions.md).
+
+
+## AI agreement migration
+
+Initialization executes `backend/app/ai_strategy_schema.sql` after the AI-attempt schema.
+`ai_strategy_config` is a singleton with enabled default0, symbol, interval and update time.
+`ai_strategy_reviews.signal_id` is a primary/foreign key to `strategy_signals`; unique
+`ai_decision_id` references `ai_decisions`. Status is requesting/approved/rejected/canceled;
+combined_decision is BUY/SELL/HOLD. Reason, created/resolved times, eligible_after_id and
+account_fingerprint retain the agreement gate evidence. Triggers prohibit deletion and
+updates to terminal reviews. PK/unique constraints provide claim and attempt indexes.
+Existing `strategy_decisions`, `strategy_positions`, paper orders/fills and account snapshots
+hold execution records under a distinct AI strategy scope. No market observation is updated.
+[Timing, recovery and audit relationships](ai-trading.md).
+
+## Chat persistence
+
+Additive `chat_schema.sql` creates `chat_conversations` (UUID, symbol, interval, live/replay
+mode, created_at) and `chat_messages` (integer ID, conversation FK, request ID/fingerprint,
+user/assistant role, redacted content, timestamp, provider/model, context JSON, status/error).
+Unique request/role pairs prevent duplicate delivery; a partial unique conversation index
+permits only one pending assistant request per conversation. Conversation/ID index supports
+ordered history. Terminal message updates and all message deletion are blocked by triggers.
+Provider failure finalizes a failed assistant message; crashes retain pending evidence.
+Repeated initialization preserves existing observations, accounts and conversations.
+Reset in the browser creates a new conversation without deleting the previous one.
+
+## Voice lifecycle registry
+
+Additive `voice_schema.sql` creates `voice_sessions`: opaque session ID primary key, unique
+request_id, request fingerprint, symbol/interval/mode, provider call_id, lifecycle state,
+created/expires/last_seen timestamps, reason and context-read count. Index(state,expires_at)
+supports cleanup. States are creating/active/cleanup_pending/ended/failed. No audio, SDP,
+transcripts or credentials are stored. Rows survive restart for abandoned-call cleanup;
+market observations, account balances and trading tables are not modified by voice.
+
+## Integrated integrity check — November 30, 2026
+
+The current tables, grouped by responsibility, are:
+
+| Responsibility | Tables |
+| --- | --- |
+| Market | `schema_version`, `observations` |
+| Simulated accounting | `accounting_schema_version`, `simulated_accounts`, `paper_orders`, `paper_fills`, `paper_positions` |
+| Strategy | `strategy_schema_version`, `strategy_config`, `strategy_scopes`, `strategy_signals`, `strategy_decisions`, `strategy_positions`, `strategy_order_links` |
+| Backtesting | `backtest_schema_version`, `backtest_runs` |
+| AI decisions/agreement | `ai_decisions`, `ai_strategy_config`, `ai_strategy_reviews` |
+| Chat | `chat_conversations`, `chat_messages` |
+| Voice | `voice_sessions` |
+
+No DDL or migration changes were needed during this audit. A SQLite-aware backup of the
+disposable full-app verification database passed `integrity_check`, had zero foreign-key
+violations, and retained identical hashes for all 22 tables after two initializations.
+The captured Yahoo messages also survived duplicate reinsertion and read-only replay
+without row changes. These checks used isolated databases, not the user's persistent account.
+[Integrity hashes](evidence/2026-11-30-final/database-integrity.json),
+[recorded-provider ordering/deduplication trace](evidence/2026-11-30-final/recorded-pipeline.json).
+
+## Presentation demo isolation — December 2, 2026
+
+The on-demand bot demo requires no schema migration or new persistent tables. Every run
+initializes the existing schema in a temporary SQLite database, stores explicitly simulated
+observations and its own account/strategy/AI decisions, then returns a finite timeline and
+removes the temporary database. It never writes to the workstation's main database. Demo
+timeline IDs belong only to that run and must not be looked up as main-account record IDs.
+
+## Manual advisory decision policy — December 2, 2026
+
+Existing `ai_decisions` JSON columns now also preserve advisory policy, snapshot warnings,
+recommendation origin and execution ineligibility. The schema/status constraints are unchanged.
+Valid advisory model output is accepted for display, not trading; provider/validation failure
+stays rejected with a clearly identified application HOLD fallback in result JSON. Strict
+legacy fingerprints retain their format; advisory fingerprints include the policy so an
+identity cannot cross from manual advisory to strict execution review. Earlier attempts
+remain immutable. No observation/account record is rewritten or reset.

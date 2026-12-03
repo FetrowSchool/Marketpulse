@@ -137,6 +137,7 @@ export function createChartRenderer(container, factory = createChart, {onSignalS
       if (focusCount) focusLatest()
       else if (rendered.size) chart.timeScale().fitContent()
     },
+    capture() { return {canvas:chart.takeScreenshot(true,false),range:chart.timeScale().getVisibleRange()} },
     fit() { chart.timeScale().fitContent() },
     remove() { chart.unsubscribeClick?.(selectClicked);chart.unsubscribeCrosshairMove?.(selectHovered);markers.detach?.();chart.remove() },
   }

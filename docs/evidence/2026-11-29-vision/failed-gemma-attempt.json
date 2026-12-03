@@ -1,0 +1,27 @@
+{
+  "status": "failed",
+  "provider": "openrouter",
+  "model": "google/gemma-4-31b-it:free",
+  "metadata": {
+    "symbol": "AAPL",
+    "interval": "1m",
+    "mode": "simulated",
+    "source": "synthetic fixture",
+    "feed_status": "not live",
+    "data_age_seconds": null,
+    "captured_at": "2026-11-30T01:17:02.535000Z",
+    "range_start": "2026-01-06T15:06:00Z",
+    "range_end": "2026-01-06T16:04:00Z",
+    "labels": "SMA 20/50: shown where available \u00b7 crossover markers: shown where available \u00b7 volume: reliable bars where available"
+  },
+  "image": {
+    "sha256": "8ae7350207c641a659b454461d7e8d50055e256af3d0479ad176458a91d3e5c3",
+    "width": 1132,
+    "height": 1016,
+    "bytes": 61798,
+    "format": "PNG"
+  },
+  "interpretation": null,
+  "error": "provider_unavailable",
+  "execution_enabled": false
+}

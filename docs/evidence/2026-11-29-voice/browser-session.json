@@ -1,0 +1,9 @@
+{
+  "model": "gpt-realtime-2.1",
+  "native_webrtc_signaling": "succeeded",
+  "audio_sdp_offer": true,
+  "audio_sdp_answer": true,
+  "context_scope": "Disposable simulated account; no saved observations",
+  "microphone_to_model_verified": false,
+  "model_audio_to_browser_verified": false
+}

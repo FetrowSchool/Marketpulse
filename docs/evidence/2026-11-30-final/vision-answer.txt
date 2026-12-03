@@ -1,0 +1,11 @@
+The image shows a simulated 1-minute chart for MSFT on a dark background. The right price axis displays labeled levels from 70.00 to 140.00, with a highlighted 90.00 line and right-side boxes identifying SMA 50 in orange and SMA 20 in blue near the 100.00 area.
+
+Price movement appears mostly flat and consolidated around the 100.00 level for most of the visible session, marked by many small teal plus-sign markers along that band. Near the 15:50 area on the x-axis, there is a sharp vertical spike: a tall pink candlestick rises quickly toward the 120.00-plus region, followed by a steep decline back toward the 80.00 area before returning near the 100.00 zone.
+
+SMA relationships show the SMA 20 and SMA 50 lines running nearly flat and overlapping close to 100.00 during the consolidation. Around the spike, the lines show slight separation and curvature but remain clustered near that level.
+
+Visible markers include a teal "BUY" label with an upward arrow positioned near the top of the spike, and a red "SELL" label with a downward arrow positioned near the lower part of the subsequent drop.
+
+Volume bars at the bottom show a gradual increase from left to right, with a distinct red volume bar aligned with the sharp price spike near 15:50.
+
+Hidden or uncertain elements include exact price and timestamp values, which are not printed on individual candles or bars. The header indicates the feed is disconnected and the chart is simulated, not a verified trading signal. Some axis labels are partially cut off at the edges.

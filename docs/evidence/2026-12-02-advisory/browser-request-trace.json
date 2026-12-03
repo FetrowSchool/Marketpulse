@@ -1,0 +1,70 @@
+[
+  {
+    "type": "vision",
+    "actual_image_part": true
+  },
+  {
+    "type": "decision",
+    "request_id": "d1341bd1-0ffa-41a9-80bb-8693bc1e5852",
+    "symbol": "AAPL",
+    "interval": "1m",
+    "mode": "live",
+    "policy": "advisory"
+  },
+  {
+    "type": "model",
+    "call": 1,
+    "policy": "advisory",
+    "warnings": [
+      "advisory_saved_snapshot",
+      "stale_or_delayed_market_data",
+      "feed_unavailable",
+      "missing_indicators",
+      "stale_indicators"
+    ]
+  },
+  {
+    "type": "vision",
+    "actual_image_part": true
+  },
+  {
+    "type": "decision",
+    "request_id": "5fde40db-889b-4bea-b405-d03708d7d77e",
+    "symbol": "AAPL",
+    "interval": "1m",
+    "mode": "live",
+    "policy": "advisory"
+  },
+  {
+    "type": "model",
+    "call": 2,
+    "policy": "advisory",
+    "warnings": [
+      "advisory_saved_snapshot",
+      "stale_or_delayed_market_data",
+      "feed_unavailable",
+      "missing_indicators",
+      "stale_indicators"
+    ]
+  },
+  {
+    "type": "decision",
+    "request_id": "8689fffd-d851-4568-8b9e-85420c6d2124",
+    "symbol": "AAPL",
+    "interval": "1m",
+    "mode": "live",
+    "policy": "advisory"
+  },
+  {
+    "type": "model",
+    "call": 3,
+    "policy": "advisory",
+    "warnings": [
+      "advisory_saved_snapshot",
+      "stale_or_delayed_market_data",
+      "feed_unavailable",
+      "missing_indicators",
+      "stale_indicators"
+    ]
+  }
+]

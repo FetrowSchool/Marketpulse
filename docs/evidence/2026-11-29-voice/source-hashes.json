@@ -1,0 +1,927 @@
+{
+  "source_copy": "/private/tmp/marketpulse-ai-20261129",
+  "files": [
+    {
+      "file": "backend/app/__init__.py",
+      "workspace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "file": "backend/app/ai_schema.sql",
+      "workspace_sha256": "1e99a9975bf7dd251bd0120c348658fa71b98dc5b04a6f84fbee335fb7d87cb9",
+      "tested_sha256": "1e99a9975bf7dd251bd0120c348658fa71b98dc5b04a6f84fbee335fb7d87cb9",
+      "match": true
+    },
+    {
+      "file": "backend/app/ai_strategy_schema.sql",
+      "workspace_sha256": "bd86c361f83efc8d7aa103a5cc6e4dbc8a1d3a0f7fe3b8d3ea467ddc8854333e",
+      "tested_sha256": "bd86c361f83efc8d7aa103a5cc6e4dbc8a1d3a0f7fe3b8d3ea467ddc8854333e",
+      "match": true
+    },
+    {
+      "file": "backend/app/backtest_schema.sql",
+      "workspace_sha256": "e6c56737199a0d6374fefc887589392914264ee23699c8601e87057801882262",
+      "tested_sha256": "e6c56737199a0d6374fefc887589392914264ee23699c8601e87057801882262",
+      "match": true
+    },
+    {
+      "file": "backend/app/chat_schema.sql",
+      "workspace_sha256": "bdcd7f101061293b604a1d258d31cb230cfd374398383f8dcaf9a72803fede25",
+      "tested_sha256": "bdcd7f101061293b604a1d258d31cb230cfd374398383f8dcaf9a72803fede25",
+      "match": true
+    },
+    {
+      "file": "backend/app/config.py",
+      "workspace_sha256": "81fefb3d9f01d2b994101407b6967664b33ee22873b79cb6e708c90ba0bda52a",
+      "tested_sha256": "81fefb3d9f01d2b994101407b6967664b33ee22873b79cb6e708c90ba0bda52a",
+      "match": true
+    },
+    {
+      "file": "backend/app/main.py",
+      "workspace_sha256": "7cc53abfb1ef6af77a8aa8e606b4307d8abd5124b3b7c000351770c257763718",
+      "tested_sha256": "7cc53abfb1ef6af77a8aa8e606b4307d8abd5124b3b7c000351770c257763718",
+      "match": true
+    },
+    {
+      "file": "backend/app/paper_schema.sql",
+      "workspace_sha256": "3a1d9c525a1ce63b70e7bf1965ca4538a4bdb931cb30468bed53c2653fb06372",
+      "tested_sha256": "3a1d9c525a1ce63b70e7bf1965ca4538a4bdb931cb30468bed53c2653fb06372",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/__init__.py",
+      "workspace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/ai.py",
+      "workspace_sha256": "580de37e6f8604ca624e5ce174b06c7e4fe40f57660240b861c1b4f4786167f9",
+      "tested_sha256": "580de37e6f8604ca624e5ce174b06c7e4fe40f57660240b861c1b4f4786167f9",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/ai_strategy.py",
+      "workspace_sha256": "c35f3684a0810039898f179859c20045314e33c4ad844bd5d686e08166b85a38",
+      "tested_sha256": "c35f3684a0810039898f179859c20045314e33c4ad844bd5d686e08166b85a38",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/backtests.py",
+      "workspace_sha256": "910a8b647b3fd2ab15d71f8705104c710859abc8c1f5256d968c0e12a7564bdb",
+      "tested_sha256": "910a8b647b3fd2ab15d71f8705104c710859abc8c1f5256d968c0e12a7564bdb",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/chat.py",
+      "workspace_sha256": "222c86e873b3fb2d34ab230db054c89cf8d3d3f8645d82279d7d82b8497c12a7",
+      "tested_sha256": "222c86e873b3fb2d34ab230db054c89cf8d3d3f8645d82279d7d82b8497c12a7",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/health.py",
+      "workspace_sha256": "e513aea334e5d164dfcf927bead82e6270311e3cca711d066d876b0ae4a7ed22",
+      "tested_sha256": "e513aea334e5d164dfcf927bead82e6270311e3cca711d066d876b0ae4a7ed22",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/indicators.py",
+      "workspace_sha256": "a3dcb2fd916097fd6a96c5271e1f5895613b41b6f7eb34423d4358d67937a54c",
+      "tested_sha256": "a3dcb2fd916097fd6a96c5271e1f5895613b41b6f7eb34423d4358d67937a54c",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/market.py",
+      "workspace_sha256": "fe9eebc80859a46ff44b862947bd677d55ad60043eeb085b2a01275b366bebf3",
+      "tested_sha256": "fe9eebc80859a46ff44b862947bd677d55ad60043eeb085b2a01275b366bebf3",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/market_socket.py",
+      "workspace_sha256": "7a4d0c90e3260ab922d98ff858f63de240294bde599e27aee9f43098b5ad199a",
+      "tested_sha256": "7a4d0c90e3260ab922d98ff858f63de240294bde599e27aee9f43098b5ad199a",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/paper.py",
+      "workspace_sha256": "fdf04f92d0a0e37f189d69af5aa759fc5bc6384140c8b6cacc23f3471d6408c9",
+      "tested_sha256": "fdf04f92d0a0e37f189d69af5aa759fc5bc6384140c8b6cacc23f3471d6408c9",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/replay.py",
+      "workspace_sha256": "38d1468d53f688cc0e3e941e9d9384d3a478a684fd06e682eaa06d02c7a45352",
+      "tested_sha256": "38d1468d53f688cc0e3e941e9d9384d3a478a684fd06e682eaa06d02c7a45352",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/strategy.py",
+      "workspace_sha256": "114fdab633415a7a26be925eb05e5137aa3a9d43c7832e00a609261fad53c02c",
+      "tested_sha256": "114fdab633415a7a26be925eb05e5137aa3a9d43c7832e00a609261fad53c02c",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/vision.py",
+      "workspace_sha256": "ab14182226601c05b76affa3e050dfbfec3007a5c82d1daba81050709c312ea1",
+      "tested_sha256": "ab14182226601c05b76affa3e050dfbfec3007a5c82d1daba81050709c312ea1",
+      "match": true
+    },
+    {
+      "file": "backend/app/routes/voice.py",
+      "workspace_sha256": "14e251dbca778cc4528ead04b3cf701451000212a9750d63a302832188a41742",
+      "tested_sha256": "14e251dbca778cc4528ead04b3cf701451000212a9750d63a302832188a41742",
+      "match": true
+    },
+    {
+      "file": "backend/app/schema.sql",
+      "workspace_sha256": "9991b6caef40e08e42fc2768827443138b31a351203ac09c612277618dc38807",
+      "tested_sha256": "9991b6caef40e08e42fc2768827443138b31a351203ac09c612277618dc38807",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/__init__.py",
+      "workspace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/ai_decisions.py",
+      "workspace_sha256": "83de7d113938e898c81fda1b219bf90e1eed60788257f5c4c3e44bdcce6870c8",
+      "tested_sha256": "83de7d113938e898c81fda1b219bf90e1eed60788257f5c4c3e44bdcce6870c8",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/ai_strategy.py",
+      "workspace_sha256": "01ecac7689915e6dbadbb88a028475af07e7fe311f45f830fe29ddfdd9072977",
+      "tested_sha256": "01ecac7689915e6dbadbb88a028475af07e7fe311f45f830fe29ddfdd9072977",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/backtests.py",
+      "workspace_sha256": "90b0d1c7a162325bfebc31a5e5d4a9dffc3e4f03699833d3ffd4e165aa1ce0f4",
+      "tested_sha256": "90b0d1c7a162325bfebc31a5e5d4a9dffc3e4f03699833d3ffd4e165aa1ce0f4",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/candles.py",
+      "workspace_sha256": "222e5cdf82b44a0223c221e8708bf3f4a94a77a860240a3099aa239e6fbcdf5b",
+      "tested_sha256": "222e5cdf82b44a0223c221e8708bf3f4a94a77a860240a3099aa239e6fbcdf5b",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/chat.py",
+      "workspace_sha256": "43c837dcf7c4b31a439bd3485a0441fb0886cd7cbd140d4566c4fc156fd134e9",
+      "tested_sha256": "43c837dcf7c4b31a439bd3485a0441fb0886cd7cbd140d4566c4fc156fd134e9",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/database.py",
+      "workspace_sha256": "98a587a1b7d84c68665aefa40bdfa63bd3e5782af01780b7b4789eadb726a02b",
+      "tested_sha256": "98a587a1b7d84c68665aefa40bdfa63bd3e5782af01780b7b4789eadb726a02b",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/indicators.py",
+      "workspace_sha256": "08ae2792a9f00d2713c6267d80ecaf12e47679207d3858f18acba0b55b6dfc3d",
+      "tested_sha256": "08ae2792a9f00d2713c6267d80ecaf12e47679207d3858f18acba0b55b6dfc3d",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/market_data.py",
+      "workspace_sha256": "38ef9d5ad1e61c4749061f0ed42fc149ade4e3855a5356b93d21e9d9d7cce103",
+      "tested_sha256": "38ef9d5ad1e61c4749061f0ed42fc149ade4e3855a5356b93d21e9d9d7cce103",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/market_repository.py",
+      "workspace_sha256": "c270857f01e1b52d4b328f457de53ca2aa665e366bd9b3cf4c4bc58c0e410191",
+      "tested_sha256": "c270857f01e1b52d4b328f457de53ca2aa665e366bd9b3cf4c4bc58c0e410191",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/market_socket.py",
+      "workspace_sha256": "3a4bbe93ac9c148b940401ef855c5b5a1064d32d8120dbbff751c769797c5ba1",
+      "tested_sha256": "3a4bbe93ac9c148b940401ef855c5b5a1064d32d8120dbbff751c769797c5ba1",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/normalization.py",
+      "workspace_sha256": "a191d317ed6598270d0b654a1f3fb09e8e7a30beeadcb04e53d9aa645decf9f4",
+      "tested_sha256": "a191d317ed6598270d0b654a1f3fb09e8e7a30beeadcb04e53d9aa645decf9f4",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/paper_account.py",
+      "workspace_sha256": "5f0ae358f94c3030479c8ce1d29766a0b8f3470ff1b9aad1387c46f123c2cc32",
+      "tested_sha256": "5f0ae358f94c3030479c8ce1d29766a0b8f3470ff1b9aad1387c46f123c2cc32",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/replay.py",
+      "workspace_sha256": "916a5d49fbaa330065cb2501b6f6a91e83d0ac1d31b495c29198b1e2986d1615",
+      "tested_sha256": "916a5d49fbaa330065cb2501b6f6a91e83d0ac1d31b495c29198b1e2986d1615",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/strategy.py",
+      "workspace_sha256": "03f0946030f16d8a9ddaea4e40b4fa4920dbaf7f212f67d9be25b5e23867baac",
+      "tested_sha256": "03f0946030f16d8a9ddaea4e40b4fa4920dbaf7f212f67d9be25b5e23867baac",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/vision.py",
+      "workspace_sha256": "3cd90124506e6d9d7e44245a03076d1941e6accf0b5c5ce97d80e87aaefdea50",
+      "tested_sha256": "3cd90124506e6d9d7e44245a03076d1941e6accf0b5c5ce97d80e87aaefdea50",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/voice.py",
+      "workspace_sha256": "689b2872ce88fa57447f20b896915a06fe0a1bb44b8be29b20bc7396473272ab",
+      "tested_sha256": "689b2872ce88fa57447f20b896915a06fe0a1bb44b8be29b20bc7396473272ab",
+      "match": true
+    },
+    {
+      "file": "backend/app/services/yahoo_stream.py",
+      "workspace_sha256": "359d3eb92fb76b1c9fea66b26b4e3db063d4c2f2e3d5e8620c1636de01f899b6",
+      "tested_sha256": "359d3eb92fb76b1c9fea66b26b4e3db063d4c2f2e3d5e8620c1636de01f899b6",
+      "match": true
+    },
+    {
+      "file": "backend/app/strategy_schema.sql",
+      "workspace_sha256": "daae69935f7f51d262e2bee124740afa8fa4051b932f063f03cd15376b1f3747",
+      "tested_sha256": "daae69935f7f51d262e2bee124740afa8fa4051b932f063f03cd15376b1f3747",
+      "match": true
+    },
+    {
+      "file": "backend/app/voice_schema.sql",
+      "workspace_sha256": "3add12573a31a2d99b74dee79f350db07c8d563cde796f925858328689232812",
+      "tested_sha256": "3add12573a31a2d99b74dee79f350db07c8d563cde796f925858328689232812",
+      "match": true
+    },
+    {
+      "file": "backend/tests/conftest.py",
+      "workspace_sha256": "b04f627b01867442c26945ad203dd675202489149c9ea7dd08755af6f4c7730f",
+      "tested_sha256": "b04f627b01867442c26945ad203dd675202489149c9ea7dd08755af6f4c7730f",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_ai_decisions.py",
+      "workspace_sha256": "53c96f371a79305f8b2b6deadff5500329015bcb5312d1f9059621da60d1bfcd",
+      "tested_sha256": "53c96f371a79305f8b2b6deadff5500329015bcb5312d1f9059621da60d1bfcd",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_ai_strategy.py",
+      "workspace_sha256": "4316dff82d27352bf2a0d46f95dca662d5663e4e286151ce8ea2ae16c6db8955",
+      "tested_sha256": "4316dff82d27352bf2a0d46f95dca662d5663e4e286151ce8ea2ae16c6db8955",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_backtests.py",
+      "workspace_sha256": "e188d0f92a12ab85478be020296c43b3ba67eaca9fd749fefc0e942612994b6e",
+      "tested_sha256": "e188d0f92a12ab85478be020296c43b3ba67eaca9fd749fefc0e942612994b6e",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_chat.py",
+      "workspace_sha256": "6d56327914b0aefd36eec83a98ca8d048a4d6b798f10413cbdf762abf9787c9e",
+      "tested_sha256": "6d56327914b0aefd36eec83a98ca8d048a4d6b798f10413cbdf762abf9787c9e",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_database.py",
+      "workspace_sha256": "0a49ad8b8321d658dfd26ab14cc6fedf4bf6eb5eb58f22ac321b3d108877ba5e",
+      "tested_sha256": "0a49ad8b8321d658dfd26ab14cc6fedf4bf6eb5eb58f22ac321b3d108877ba5e",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_feed_reconnect.py",
+      "workspace_sha256": "00d322cc4ad2370670be8a74b6ef8d944ab5fd8264fc20749c544822c30b55e7",
+      "tested_sha256": "00d322cc4ad2370670be8a74b6ef8d944ab5fd8264fc20749c544822c30b55e7",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_health.py",
+      "workspace_sha256": "94edab7c18a1b6d46ea0a660347c594c39da07d10d340e54711ddea6ac396780",
+      "tested_sha256": "94edab7c18a1b6d46ea0a660347c594c39da07d10d340e54711ddea6ac396780",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_indicators.py",
+      "workspace_sha256": "b079d2bdf862d7cd0570c5784315fe1713b7ecadde3b90bcd8f3d992dbf15176",
+      "tested_sha256": "b079d2bdf862d7cd0570c5784315fe1713b7ecadde3b90bcd8f3d992dbf15176",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_market_api.py",
+      "workspace_sha256": "32ee822bd7dfe24d4d20515b122ff6fa2cebf33fc2e5677ed5ff2f25ee525a84",
+      "tested_sha256": "32ee822bd7dfe24d4d20515b122ff6fa2cebf33fc2e5677ed5ff2f25ee525a84",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_market_processing.py",
+      "workspace_sha256": "a515ce8728e43ac58ff1a43acd8c246ee0fb42c8b677c0bc1f5584b8ec125ce2",
+      "tested_sha256": "a515ce8728e43ac58ff1a43acd8c246ee0fb42c8b677c0bc1f5584b8ec125ce2",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_market_service.py",
+      "workspace_sha256": "33bff8f307cd77a823d297c84b49572151e921bebdfd06575a2cb5f682631918",
+      "tested_sha256": "33bff8f307cd77a823d297c84b49572151e921bebdfd06575a2cb5f682631918",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_market_socket.py",
+      "workspace_sha256": "e8abcadd783af5f0345733694818b9a0d278c3b7a072e7769a3327347e0d1db4",
+      "tested_sha256": "e8abcadd783af5f0345733694818b9a0d278c3b7a072e7769a3327347e0d1db4",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_paper_account.py",
+      "workspace_sha256": "1e1e36c1e484b4a747f77777af094f6510232c2675772600563ec704b027ca5c",
+      "tested_sha256": "1e1e36c1e484b4a747f77777af094f6510232c2675772600563ec704b027ca5c",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_reference_verification.py",
+      "workspace_sha256": "1423eeb686758fb30e6d47fccb968ee042ae947268659e33adfa1aa4e9501bdd",
+      "tested_sha256": "1423eeb686758fb30e6d47fccb968ee042ae947268659e33adfa1aa4e9501bdd",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_replay.py",
+      "workspace_sha256": "86f7d19bbdbf983ba702da75c42061c1748985f353664575a3cd1902ee3b54e7",
+      "tested_sha256": "86f7d19bbdbf983ba702da75c42061c1748985f353664575a3cd1902ee3b54e7",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_strategy.py",
+      "workspace_sha256": "17dca1663544d2c4d9f46096870d0c909728f638ac981bc9e642d38dffacb923",
+      "tested_sha256": "17dca1663544d2c4d9f46096870d0c909728f638ac981bc9e642d38dffacb923",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_verification_probe.py",
+      "workspace_sha256": "4d550cb35710e1f19572319412c85fa13251b4b8577b271cc9be3dccac7efc2a",
+      "tested_sha256": "4d550cb35710e1f19572319412c85fa13251b4b8577b271cc9be3dccac7efc2a",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_vision.py",
+      "workspace_sha256": "da6041c9858c9d45211f0b0cfb502c82e905cd2b15b415da99e08f1a9fc093e2",
+      "tested_sha256": "da6041c9858c9d45211f0b0cfb502c82e905cd2b15b415da99e08f1a9fc093e2",
+      "match": true
+    },
+    {
+      "file": "backend/tests/test_voice.py",
+      "workspace_sha256": "84455f81325c6339e827c2a820305f6ab45aae6d8b351d4131bc5faa9d2d02f6",
+      "tested_sha256": "84455f81325c6339e827c2a820305f6ab45aae6d8b351d4131bc5faa9d2d02f6",
+      "match": true
+    },
+    {
+      "file": "frontend/src/App.vue",
+      "workspace_sha256": "3db2502f41b5577f08d171bb1e8fd621f1bb507247f21ea4ee7c13c136795494",
+      "tested_sha256": "3db2502f41b5577f08d171bb1e8fd621f1bb507247f21ea4ee7c13c136795494",
+      "match": true
+    },
+    {
+      "file": "frontend/src/components/AIDecisionPanel.vue",
+      "workspace_sha256": "d39e90781b52503bfb2e4261abb57aa0aff6e65ce1e1761cdc566163bf1ffd89",
+      "tested_sha256": "d39e90781b52503bfb2e4261abb57aa0aff6e65ce1e1761cdc566163bf1ffd89",
+      "match": true
+    },
+    {
+      "file": "frontend/src/components/AITradingPanel.vue",
+      "workspace_sha256": "76ee75d31c21e5f0510f0d9690c5658582f36571ad6bfdc0653ac623bd941cf2",
+      "tested_sha256": "76ee75d31c21e5f0510f0d9690c5658582f36571ad6bfdc0653ac623bd941cf2",
+      "match": true
+    },
+    {
+      "file": "frontend/src/components/BacktestPanel.vue",
+      "workspace_sha256": "48e8e5207f1e88388b6621934757fbed85f0142fb2a9b4c3233a3d4ceff7a975",
+      "tested_sha256": "48e8e5207f1e88388b6621934757fbed85f0142fb2a9b4c3233a3d4ceff7a975",
+      "match": true
+    },
+    {
+      "file": "frontend/src/components/ChatPanel.vue",
+      "workspace_sha256": "e5e2b8d88eeaf33c7e1325c11a767268a3fe1c7ec096ca0fb71ecc106c7195fc",
+      "tested_sha256": "e5e2b8d88eeaf33c7e1325c11a767268a3fe1c7ec096ca0fb71ecc106c7195fc",
+      "match": true
+    },
+    {
+      "file": "frontend/src/components/CollapsiblePanel.vue",
+      "workspace_sha256": "76dcf4cc5fa170510c486cadc76b5d611b7f574d2409272ade592c2a07f06dd7",
+      "tested_sha256": "76dcf4cc5fa170510c486cadc76b5d611b7f574d2409272ade592c2a07f06dd7",
+      "match": true
+    },
+    {
+      "file": "frontend/src/components/MarketChart.vue",
+      "workspace_sha256": "b0ba8580d5c6d43059f53120df4b5819b4d22acf677e2aa39a5d6669063d1f1f",
+      "tested_sha256": "b0ba8580d5c6d43059f53120df4b5819b4d22acf677e2aa39a5d6669063d1f1f",
+      "match": true
+    },
+    {
+      "file": "frontend/src/components/PaperAccount.vue",
+      "workspace_sha256": "a1d21dce505fc937327cf8e73f66eab9978705345b6d1fd20e04a46ac833c0f5",
+      "tested_sha256": "a1d21dce505fc937327cf8e73f66eab9978705345b6d1fd20e04a46ac833c0f5",
+      "match": true
+    },
+    {
+      "file": "frontend/src/components/StrategyPanel.vue",
+      "workspace_sha256": "f72aba63c4841f0858336362e9f1559417c19031f07a8ac7869b1e916bb031af",
+      "tested_sha256": "f72aba63c4841f0858336362e9f1559417c19031f07a8ac7869b1e916bb031af",
+      "match": true
+    },
+    {
+      "file": "frontend/src/components/VisionPanel.vue",
+      "workspace_sha256": "55154ba73104e30e040ca840ea9c021c119e967dd2b194137e0049a901f5eb52",
+      "tested_sha256": "55154ba73104e30e040ca840ea9c021c119e967dd2b194137e0049a901f5eb52",
+      "match": true
+    },
+    {
+      "file": "frontend/src/components/VoicePanel.vue",
+      "workspace_sha256": "26c379798dbf9d0745e0ff14b833825637b0df70b7b67572b7fda22ad5eba3af",
+      "tested_sha256": "26c379798dbf9d0745e0ff14b833825637b0df70b7b67572b7fda22ad5eba3af",
+      "match": true
+    },
+    {
+      "file": "frontend/src/main.js",
+      "workspace_sha256": "0d42fb6bb74a51d647f20a0cd2bcdcc7b89b146f4cdfbf6f1f7b640e7e036119",
+      "tested_sha256": "0d42fb6bb74a51d647f20a0cd2bcdcc7b89b146f4cdfbf6f1f7b640e7e036119",
+      "match": true
+    },
+    {
+      "file": "frontend/src/services/candleBook.js",
+      "workspace_sha256": "82a86a1e559ceaccb1e765e1787432213def95c10400cba185fe9f58e6d71568",
+      "tested_sha256": "82a86a1e559ceaccb1e765e1787432213def95c10400cba185fe9f58e6d71568",
+      "match": true
+    },
+    {
+      "file": "frontend/src/services/candleHistory.js",
+      "workspace_sha256": "2d6e268dfdbb679008bef615932b3197e35c5ad5b3f4947f21153892c534223d",
+      "tested_sha256": "2d6e268dfdbb679008bef615932b3197e35c5ad5b3f4947f21153892c534223d",
+      "match": true
+    },
+    {
+      "file": "frontend/src/services/chartRenderer.js",
+      "workspace_sha256": "3442a37859a7829782a7bf72dcfc99507e1070cbda287324deea1fcba040b3f7",
+      "tested_sha256": "3442a37859a7829782a7bf72dcfc99507e1070cbda287324deea1fcba040b3f7",
+      "match": true
+    },
+    {
+      "file": "frontend/src/services/chartScreenshot.js",
+      "workspace_sha256": "092ff44d75a8f34feaf08c9aaba44ae2bb1ea05637a8d37efffdadf793e16a52",
+      "tested_sha256": "092ff44d75a8f34feaf08c9aaba44ae2bb1ea05637a8d37efffdadf793e16a52",
+      "match": true
+    },
+    {
+      "file": "frontend/src/services/chartSignals.js",
+      "workspace_sha256": "86897a205a2b50ec7f634297c8029d3fb93a91113b1b4edf3165a5bc4bbc26bc",
+      "tested_sha256": "86897a205a2b50ec7f634297c8029d3fb93a91113b1b4edf3165a5bc4bbc26bc",
+      "match": true
+    },
+    {
+      "file": "frontend/src/services/indicators.js",
+      "workspace_sha256": "2f3105ad57cede9fe3f8fac951a7a268c9905dc31b1a628de97af33c2146a46b",
+      "tested_sha256": "2f3105ad57cede9fe3f8fac951a7a268c9905dc31b1a628de97af33c2146a46b",
+      "match": true
+    },
+    {
+      "file": "frontend/src/services/liveVoice.js",
+      "workspace_sha256": "f1ac50ef2648545cc3a14907ef4c8564f05b19651eb22032dfaee10542303a0f",
+      "tested_sha256": "f1ac50ef2648545cc3a14907ef4c8564f05b19651eb22032dfaee10542303a0f",
+      "match": true
+    },
+    {
+      "file": "frontend/src/services/marketSocket.js",
+      "workspace_sha256": "dc3a8de64b5f66f99853f16662629ef3484b8e0d66f123d5e7926feb16dc7aea",
+      "tested_sha256": "dc3a8de64b5f66f99853f16662629ef3484b8e0d66f123d5e7926feb16dc7aea",
+      "match": true
+    },
+    {
+      "file": "frontend/src/services/panelPreferences.js",
+      "workspace_sha256": "041f8dc00d0daa71719998c976253953f7da14bb8624292e103cec79e2cf18d2",
+      "tested_sha256": "041f8dc00d0daa71719998c976253953f7da14bb8624292e103cec79e2cf18d2",
+      "match": true
+    },
+    {
+      "file": "frontend/src/services/replaySocket.js",
+      "workspace_sha256": "c04558b2fe3bbeb5d40fd7223bd52ffd053617f077ab9567b617840f70402b66",
+      "tested_sha256": "c04558b2fe3bbeb5d40fd7223bd52ffd053617f077ab9567b617840f70402b66",
+      "match": true
+    },
+    {
+      "file": "frontend/src/style.css",
+      "workspace_sha256": "b4aa9fa5d4c3901254831368faffbe280d51de0eb4803e43fb71bf731c0f3ec8",
+      "tested_sha256": "b4aa9fa5d4c3901254831368faffbe280d51de0eb4803e43fb71bf731c0f3ec8",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/AIDecisionPanel.test.js",
+      "workspace_sha256": "22c44c6b0663067d6ae541399239574b7643367d843b494dc08dd4f79aa3abb2",
+      "tested_sha256": "22c44c6b0663067d6ae541399239574b7643367d843b494dc08dd4f79aa3abb2",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/AITradingPanel.test.js",
+      "workspace_sha256": "fdf2e53f73955b28e31eee217158c83b63503747425696acdb04e70f94a1fddd",
+      "tested_sha256": "fdf2e53f73955b28e31eee217158c83b63503747425696acdb04e70f94a1fddd",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/App.test.js",
+      "workspace_sha256": "0cc18b43a3e8ca2b4637e2ba6566b17dc670fb57640f93540312fd2582b69076",
+      "tested_sha256": "0cc18b43a3e8ca2b4637e2ba6566b17dc670fb57640f93540312fd2582b69076",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/BacktestPanel.test.js",
+      "workspace_sha256": "adabb61ea9b2a24020b22309490566d3516302d98ca40455dcd9186ca89be2bf",
+      "tested_sha256": "adabb61ea9b2a24020b22309490566d3516302d98ca40455dcd9186ca89be2bf",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/ChatPanel.test.js",
+      "workspace_sha256": "465501a2fab513cd8a600ee49f569f51ca1c2d35a5daf9c49a66d2335ea1e119",
+      "tested_sha256": "465501a2fab513cd8a600ee49f569f51ca1c2d35a5daf9c49a66d2335ea1e119",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/CollapsiblePanel.test.js",
+      "workspace_sha256": "b0b2cd60b5403daaf7345c662e60228ca010041e794baad6348f59d13103bd0a",
+      "tested_sha256": "b0b2cd60b5403daaf7345c662e60228ca010041e794baad6348f59d13103bd0a",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/MarketChart.test.js",
+      "workspace_sha256": "13a435a829b351267c7d7d09cc9c10e4c16799a6529392a96c90fb90cd36e85f",
+      "tested_sha256": "13a435a829b351267c7d7d09cc9c10e4c16799a6529392a96c90fb90cd36e85f",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/PaperAccount.test.js",
+      "workspace_sha256": "9985f9c80849d00181d7e4b739fbff310b1045cedfd7eda345a2d7983cd643dd",
+      "tested_sha256": "9985f9c80849d00181d7e4b739fbff310b1045cedfd7eda345a2d7983cd643dd",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/ReplayApp.test.js",
+      "workspace_sha256": "50ac5490360b9b2000e8a0a2590bcd3d0efb23c272347cd10e1f87cf9bd8a299",
+      "tested_sha256": "50ac5490360b9b2000e8a0a2590bcd3d0efb23c272347cd10e1f87cf9bd8a299",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/StrategyPanel.test.js",
+      "workspace_sha256": "a67e1e345c0ead8567c0c36bb09cf9a89b5f55ede6b71681122437c00d6133b6",
+      "tested_sha256": "a67e1e345c0ead8567c0c36bb09cf9a89b5f55ede6b71681122437c00d6133b6",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/VisionPanel.test.js",
+      "workspace_sha256": "5062bbf9342f973e6b55d48d32602f458153feb08fb9fcc9a1f9bd9e9b3ef9b3",
+      "tested_sha256": "5062bbf9342f973e6b55d48d32602f458153feb08fb9fcc9a1f9bd9e9b3ef9b3",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/VoicePanel.test.js",
+      "workspace_sha256": "b713dd1bd5631f6ecd2ebef37bfebeeca656c8bef4ad61a7449f097984d6ddf8",
+      "tested_sha256": "b713dd1bd5631f6ecd2ebef37bfebeeca656c8bef4ad61a7449f097984d6ddf8",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/candleHistory.test.js",
+      "workspace_sha256": "19defa6af2c8308e1e5a7998ccc51f4a24b9c28a669894d8b3fdd567d67f3c04",
+      "tested_sha256": "19defa6af2c8308e1e5a7998ccc51f4a24b9c28a669894d8b3fdd567d67f3c04",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/chartFixture.js",
+      "workspace_sha256": "f638d5397d745eac7dfe05af3fe6582dddb049e1121a1eb39ee4c1c963a687a6",
+      "tested_sha256": "f638d5397d745eac7dfe05af3fe6582dddb049e1121a1eb39ee4c1c963a687a6",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/chartRenderer.test.js",
+      "workspace_sha256": "8da9966792d273ae4c88d850d77921cf3d77a606a7e9335a622924aee48cca09",
+      "tested_sha256": "8da9966792d273ae4c88d850d77921cf3d77a606a7e9335a622924aee48cca09",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/chartSignals.test.js",
+      "workspace_sha256": "ec22e8006f1f7adb14be7f00380eded3f6f77141466040009db1d8ff8d8e1bf8",
+      "tested_sha256": "ec22e8006f1f7adb14be7f00380eded3f6f77141466040009db1d8ff8d8e1bf8",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/indicators.test.js",
+      "workspace_sha256": "b25b19dae85b733cb12e18b523ecfe00a4703756fb1144d6213cc8f6d0e7ff63",
+      "tested_sha256": "b25b19dae85b733cb12e18b523ecfe00a4703756fb1144d6213cc8f6d0e7ff63",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/liveVoice.test.js",
+      "workspace_sha256": "699ad87ad8a41cc66080bf04140814316ee4a1a2df3b5e1a287855b7864e98b7",
+      "tested_sha256": "699ad87ad8a41cc66080bf04140814316ee4a1a2df3b5e1a287855b7864e98b7",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/marketSocket.test.js",
+      "workspace_sha256": "c0c4b3baf7ccaa4dcc3e5e807274dafaf2a5e044d395c021b860ae35836737f1",
+      "tested_sha256": "c0c4b3baf7ccaa4dcc3e5e807274dafaf2a5e044d395c021b860ae35836737f1",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/panelPreferences.test.js",
+      "workspace_sha256": "ac1553235a9d1f7bea55ec404e9699e2a4b9b97332b82e24a18d19b29492e1bd",
+      "tested_sha256": "ac1553235a9d1f7bea55ec404e9699e2a4b9b97332b82e24a18d19b29492e1bd",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/replaySocket.test.js",
+      "workspace_sha256": "190414f650ee0aa1b9575f874033e191fcdb87afebbc1b91dfbe18c83ab3f8f4",
+      "tested_sha256": "190414f650ee0aa1b9575f874033e191fcdb87afebbc1b91dfbe18c83ab3f8f4",
+      "match": true
+    },
+    {
+      "file": "frontend/tests/socketFixture.js",
+      "workspace_sha256": "a91729a9ff8b27b50edae30bf256929e439bc2bd8ca5578f884c901ecf3cb3fe",
+      "tested_sha256": "a91729a9ff8b27b50edae30bf256929e439bc2bd8ca5578f884c901ecf3cb3fe",
+      "match": true
+    },
+    {
+      "file": "frontend/package.json",
+      "workspace_sha256": "5296f884411345074937292bbfa1489a426738d3c2abe15698275726d20b9b3d",
+      "tested_sha256": "5296f884411345074937292bbfa1489a426738d3c2abe15698275726d20b9b3d",
+      "match": true
+    },
+    {
+      "file": "frontend/package-lock.json",
+      "workspace_sha256": "c6269c31101b5d10a85e9a5f4b59a5f10f521744ceaf91ee36f700f740bd876d",
+      "tested_sha256": "c6269c31101b5d10a85e9a5f4b59a5f10f521744ceaf91ee36f700f740bd876d",
+      "match": true
+    },
+    {
+      "file": "frontend/vite.config.js",
+      "workspace_sha256": "52470e40613f1da25ec67987293f1601871848a20478a8fadc67e22df446de13",
+      "tested_sha256": "52470e40613f1da25ec67987293f1601871848a20478a8fadc67e22df446de13",
+      "match": true
+    }
+  ],
+  "all_match": true,
+  "dependencies": [
+    {
+      "package": "annotated-doc",
+      "locked": "0.0.5",
+      "installed": "0.0.5",
+      "match": true
+    },
+    {
+      "package": "annotated-types",
+      "locked": "0.8.0",
+      "installed": "0.8.0",
+      "match": true
+    },
+    {
+      "package": "anyio",
+      "locked": "4.16.0",
+      "installed": "4.16.0",
+      "match": true
+    },
+    {
+      "package": "beautifulsoup4",
+      "locked": "4.15.0",
+      "installed": "4.15.0",
+      "match": true
+    },
+    {
+      "package": "certifi",
+      "locked": "2026.10.23",
+      "installed": "2026.10.23",
+      "match": true
+    },
+    {
+      "package": "cffi",
+      "locked": "2.1.1",
+      "installed": "2.1.1",
+      "match": true
+    },
+    {
+      "package": "charset-normalizer",
+      "locked": "3.5.2",
+      "installed": "3.5.2",
+      "match": true
+    },
+    {
+      "package": "click",
+      "locked": "8.5.1",
+      "installed": "8.5.1",
+      "match": true
+    },
+    {
+      "package": "curl_cffi",
+      "locked": "0.17.0",
+      "installed": "0.17.0",
+      "match": true
+    },
+    {
+      "package": "fastapi",
+      "locked": "0.162.2",
+      "installed": "0.162.2",
+      "match": true
+    },
+    {
+      "package": "h11",
+      "locked": "0.16.0",
+      "installed": "0.16.0",
+      "match": true
+    },
+    {
+      "package": "httpcore",
+      "locked": "1.0.9",
+      "installed": "1.0.9",
+      "match": true
+    },
+    {
+      "package": "httpx",
+      "locked": "0.28.1",
+      "installed": "0.28.1",
+      "match": true
+    },
+    {
+      "package": "idna",
+      "locked": "3.20",
+      "installed": "3.20",
+      "match": true
+    },
+    {
+      "package": "iniconfig",
+      "locked": "2.3.1",
+      "installed": "2.3.1",
+      "match": true
+    },
+    {
+      "package": "lxml",
+      "locked": "6.1.3",
+      "installed": "6.1.3",
+      "match": true
+    },
+    {
+      "package": "numpy",
+      "locked": "2.5.4",
+      "installed": "2.5.4",
+      "match": true
+    },
+    {
+      "package": "opentelemetry-api",
+      "locked": "1.45.2",
+      "installed": "1.45.2",
+      "match": true
+    },
+    {
+      "package": "packaging",
+      "locked": "26.3",
+      "installed": "26.3",
+      "match": true
+    },
+    {
+      "package": "pandas",
+      "locked": "3.1.1",
+      "installed": "3.1.1",
+      "match": true
+    },
+    {
+      "package": "peewee",
+      "locked": "4.5.3",
+      "installed": "4.5.3",
+      "match": true
+    },
+    {
+      "package": "platformdirs",
+      "locked": "4.14.5",
+      "installed": "4.14.5",
+      "match": true
+    },
+    {
+      "package": "pluggy",
+      "locked": "1.7.0",
+      "installed": "1.7.0",
+      "match": true
+    },
+    {
+      "package": "protobuf",
+      "locked": "7.36.2",
+      "installed": "7.36.2",
+      "match": true
+    },
+    {
+      "package": "pycparser",
+      "locked": "3.12",
+      "installed": "3.12",
+      "match": true
+    },
+    {
+      "package": "pydantic",
+      "locked": "2.14.3",
+      "installed": "2.14.3",
+      "match": true
+    },
+    {
+      "package": "pydantic_core",
+      "locked": "2.50.4",
+      "installed": "2.50.4",
+      "match": true
+    },
+    {
+      "package": "Pygments",
+      "locked": "2.21.0",
+      "installed": "2.21.0",
+      "match": true
+    },
+    {
+      "package": "pytest",
+      "locked": "9.2.0",
+      "installed": "9.2.0",
+      "match": true
+    },
+    {
+      "package": "python-dateutil",
+      "locked": "4.0.0",
+      "installed": "4.0.0",
+      "match": true
+    },
+    {
+      "package": "pytz",
+      "locked": "2026.6",
+      "installed": "2026.6",
+      "match": true
+    },
+    {
+      "package": "requests",
+      "locked": "2.34.2",
+      "installed": "2.34.2",
+      "match": true
+    },
+    {
+      "package": "soupsieve",
+      "locked": "4.0.1",
+      "installed": "4.0.1",
+      "match": true
+    },
+    {
+      "package": "starlette",
+      "locked": "1.10.0",
+      "installed": "1.10.0",
+      "match": true
+    },
+    {
+      "package": "typing-inspection",
+      "locked": "0.4.5",
+      "installed": "0.4.5",
+      "match": true
+    },
+    {
+      "package": "typing_extensions",
+      "locked": "4.16.0",
+      "installed": "4.16.0",
+      "match": true
+    },
+    {
+      "package": "tzdata",
+      "locked": "2026.6",
+      "installed": "2026.6",
+      "match": true
+    },
+    {
+      "package": "urllib3",
+      "locked": "2.8.0",
+      "installed": "2.8.0",
+      "match": true
+    },
+    {
+      "package": "uvicorn",
+      "locked": "0.54.0",
+      "installed": "0.54.0",
+      "match": true
+    },
+    {
+      "package": "websockets",
+      "locked": "17.4",
+      "installed": "17.4",
+      "match": true
+    },
+    {
+      "package": "yfinance",
+      "locked": "1.8.0",
+      "installed": "1.8.0",
+      "match": true
+    },
+    {
+      "package": "Pillow",
+      "locked": "13.0.0",
+      "installed": "13.0.0",
+      "match": true
+    }
+  ],
+  "dependencies_match_lock": true
+}

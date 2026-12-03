@@ -1,0 +1,27 @@
+{
+  "status": "failed",
+  "provider": "openrouter",
+  "model": "particle-ai/particle-1:free",
+  "metadata": {
+    "symbol": "AAPL",
+    "interval": "1m",
+    "mode": "simulated",
+    "source": "synthetic fixture",
+    "feed_status": "not live",
+    "data_age_seconds": null,
+    "captured_at": "2026-11-30T01:18:17.690000Z",
+    "range_start": "2026-01-06T15:06:00Z",
+    "range_end": "2026-01-06T16:04:00Z",
+    "labels": "SMA 20/50: shown where available \u00b7 crossover markers: shown where available \u00b7 volume: reliable bars where available"
+  },
+  "image": {
+    "sha256": "9fe0b385dfb7063445d4e499537acafd2b4db4a3be360ea947ba599439e705c0",
+    "width": 1132,
+    "height": 1016,
+    "bytes": 61777,
+    "format": "PNG"
+  },
+  "interpretation": null,
+  "error": "provider_incomplete_response",
+  "execution_enabled": false
+}

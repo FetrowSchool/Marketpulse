@@ -1,0 +1,32 @@
+{
+  "id": 10,
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "symbol": "AAPL",
+  "interval": "1m",
+  "policy": "advisory",
+  "status": "accepted",
+  "decision": "HOLD",
+  "recommendation_origin": "model",
+  "trading_eligible": false,
+  "execution_enabled": false,
+  "warnings": [
+    "advisory_saved_snapshot",
+    "stale_or_delayed_market_data",
+    "feed_unavailable"
+  ],
+  "requested_at": "2026-12-02T21:05:41.034198Z",
+  "explanation": "SMA20 remains below SMA50 with no new crossover; the most recent confirmed signal was SELL at 20:54 and data is delayed/stale. Advisory warnings indicate this is a saved snapshot with feed unavailable.",
+  "parsed_response": {
+    "confidence_description": "low",
+    "decision": "HOLD",
+    "explanation": "SMA20 remains below SMA50 with no new crossover; the most recent confirmed signal was SELL at 20:54 and data is delayed/stale. Advisory warnings indicate this is a saved snapshot with feed unavailable.",
+    "market_timestamp": "2026-12-02T21:05:00.000000Z",
+    "sma20": 351.587045,
+    "sma50": 351.748768,
+    "symbol": "AAPL"
+  },
+  "verification": "Actual browser capture -> real OpenRouter vision interpretation -> real advisory model result, with stale saved Yahoo data; not execution approval",
+  "associated_automatic_reviews": 0,
+  "source_age_at_request_seconds": 41.034198
+}

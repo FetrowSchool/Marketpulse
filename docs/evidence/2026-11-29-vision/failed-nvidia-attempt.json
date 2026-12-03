@@ -1,0 +1,27 @@
+{
+  "status": "failed",
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "metadata": {
+    "symbol": "AAPL",
+    "interval": "1m",
+    "mode": "simulated",
+    "source": "synthetic fixture",
+    "feed_status": "not live",
+    "data_age_seconds": null,
+    "captured_at": "2026-11-30T01:15:31.770000Z",
+    "range_start": "2026-01-06T15:06:00Z",
+    "range_end": "2026-01-06T16:04:00Z",
+    "labels": "SMA 20/50: shown where available \u00b7 crossover markers: shown where available \u00b7 volume: reliable bars where available"
+  },
+  "image": {
+    "sha256": "9224b579fe297150c7a9887e1fd577798a90955c3cd574e9dd5bc02dafd1f8e2",
+    "width": 1132,
+    "height": 1016,
+    "bytes": 61584,
+    "format": "PNG"
+  },
+  "interpretation": null,
+  "error": "provider_incomplete_response",
+  "execution_enabled": false
+}

@@ -1,0 +1,20 @@
+{
+  "source_files_compared": 122,
+  "protected_fixture_tables_unchanged": [
+    "observations",
+    "simulated_accounts",
+    "paper_orders",
+    "paper_fills",
+    "paper_positions",
+    "ai_strategy_config",
+    "strategy_config"
+  ],
+  "ai_attempts": 1,
+  "ai_attempt_status": "rejected",
+  "ai_attempt_reason": "stale_or_delayed_market_data",
+  "no_real_provider_request": true,
+  "browser_flow": "vision success -> automatic decision injected 503 -> same-ID retry -> real stale-data rejection; second image timeout -> no decision; replay image -> interpretation only",
+  "mobile_viewport_width": 390,
+  "mobile_document_width": 390,
+  "console_errors_observed": []
+}

@@ -1,0 +1,29 @@
+{
+  "configuration": {
+    "id": 1,
+    "enabled": 1,
+    "symbol": "AAPL",
+    "interval": "1m",
+    "updated_timestamp": "2026-12-02T19:10:19.565786Z",
+    "allocation_percent": 20,
+    "fast_period": 20,
+    "slow_period": 50
+  },
+  "state": "suspended",
+  "latest_ai_review": {
+    "signal_id": "e820ca125247df05c9fdad6149b54349cc4d23c813bcaaf3a9b91b1afa2a9d6d",
+    "ai_decision_id": 8,
+    "status": "rejected",
+    "combined_decision": "HOLD",
+    "reason": "market_or_account_context_changed",
+    "created_at": "2026-12-02T20:55:00.217773Z",
+    "resolved_at": "2026-12-02T20:55:02.603730Z",
+    "eligible_after_id": 137423,
+    "account_fingerprint": "898c32042937f18b2c73a5468ac2b5e633bd597e03518d696fbb52a7173bee7b",
+    "recommendation": null,
+    "validation_status": "rejected",
+    "explanation": "SMA20 crossed below SMA50, confirming a bearish crossover signal. Data is delayed from Yahoo Finance and not suitable for live execution.",
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+  }
+}

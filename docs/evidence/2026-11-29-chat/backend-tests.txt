@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/marketpulse-ai-20261129/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collected 274 items
+
+tests/test_ai_decisions.py .............................                 [ 10%]
+tests/test_ai_strategy.py ................                               [ 16%]
+tests/test_backtests.py .......................                          [ 24%]
+tests/test_chat.py .................                                     [ 31%]
+tests/test_database.py ...................                               [ 37%]
+tests/test_feed_reconnect.py ....                                        [ 39%]
+tests/test_health.py ....                                                [ 40%]
+tests/test_indicators.py ...........                                     [ 44%]
+tests/test_market_api.py .............                                   [ 49%]
+tests/test_market_processing.py .............................            [ 60%]
+tests/test_market_service.py ..................                          [ 66%]
+tests/test_market_socket.py ................                             [ 72%]
+tests/test_paper_account.py ............................                 [ 82%]
+tests/test_reference_verification.py .........                           [ 86%]
+tests/test_replay.py ....................                                [ 93%]
+tests/test_strategy.py ................                                  [ 99%]
+tests/test_verification_probe.py ..                                      [100%]
+
+=============================== warnings summary ===============================
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /private/tmp/marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 274 passed, 1 warning in 22.40s ========================

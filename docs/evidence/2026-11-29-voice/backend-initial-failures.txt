@@ -1,0 +1,349 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/marketpulse-ai-20261129/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collected 306 items
+
+tests/test_ai_decisions.py .............................                 [  9%]
+tests/test_ai_strategy.py ................                               [ 14%]
+tests/test_backtests.py .......................                          [ 22%]
+tests/test_chat.py .................                                     [ 27%]
+tests/test_database.py ...................                               [ 33%]
+tests/test_feed_reconnect.py ....                                        [ 35%]
+tests/test_health.py ....                                                [ 36%]
+tests/test_indicators.py .........F.                                     [ 40%]
+tests/test_market_api.py .............                                   [ 44%]
+tests/test_market_processing.py .............................            [ 53%]
+tests/test_market_service.py ..................                          [ 59%]
+tests/test_market_socket.py ................                             [ 65%]
+tests/test_paper_account.py ........................F...                 [ 74%]
+tests/test_reference_verification.py .........                           [ 77%]
+tests/test_replay.py ....................                                [ 83%]
+tests/test_strategy.py ................                                  [ 88%]
+tests/test_verification_probe.py ..                                      [ 89%]
+tests/test_vision.py .................                                   [ 95%]
+tests/test_voice.py ...............                                      [100%]
+
+=================================== FAILURES ===================================
+_________ test_api_rejects_invalid_candles_and_keeps_read_errors_clear _________
+
+db = <app.services.database.Database object at 0x10d0bfb60>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a221b00>
+
+    def test_api_rejects_invalid_candles_and_keeps_read_errors_clear(db,monkeypatch):
+        app=create_app(Settings(database_path=db.path,feed_enabled=False))
+>       with TestClient(app) as client:
+             ^^^^^^^^^^^^^^^
+
+tests/test_indicators.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/testclient.py:584: in __exit__
+    self.exit_stack.close()
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:627: in close
+    self.__exit__(None, None, None)
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:619: in __exit__
+    raise exc
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:482: in _exit_wrapper
+    callback(*args, **kwds)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/testclient.py:576: in wait_shutdown
+    portal.call(self.wait_shutdown)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/testclient.py:624: in wait_shutdown
+    await receive()
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/testclient.py:614: in receive
+    self.task.result()
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py:453: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/testclient.py:589: in lifespan
+    await self.app(scope, self.stream_receive.receive, self.stream_send.send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/applications.py:1181: in __call__
+    await lifespan(
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/telemetry/_runtime.py:238: in lifespan
+    await app(scope, wrapped_receive, wrapped_send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/middleware/errors.py:151: in __call__
+    await self.app(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+app/routes/voice.py:54: in __call__
+    if scope['type']!='http' or not scope['path'].startswith('/api/voice') or scope['method']!='POST':return await self.app(scope,receive,send)
+                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/middleware/cors.py:79: in __call__
+    await self.app(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py:49: in __call__
+    await self.app(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:2798: in app
+    await self.lifespan(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/routing.py:661: in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+app/main.py:43: in lifespan
+    await app.state.voice.stop()
+app/services/voice.py:100: in stop
+    with closing(self.database.read_connection()) as conn:ids=[r[0] for r in conn.execute("SELECT id FROM voice_sessions WHERE state IN ('active','creating','cleanup_pending')")]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   def fail():raise __import__('sqlite3').OperationalError('private path')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.OperationalError: private path
+
+tests/test_indicators.py:118: OperationalError
+_____________ test_paper_api_validation_histories_and_idempotency ______________
+
+db = <app.services.database.Database object at 0x10dad7750>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10db74050>
+
+    def test_paper_api_validation_histories_and_idempotency(db,monkeypatch):
+        app=create_app(Settings(database_path=db.path,feed_enabled=False))
+>       with TestClient(app) as client:
+             ^^^^^^^^^^^^^^^
+
+tests/test_paper_account.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/testclient.py:584: in __exit__
+    self.exit_stack.close()
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:627: in close
+    self.__exit__(None, None, None)
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:619: in __exit__
+    raise exc
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:482: in _exit_wrapper
+    callback(*args, **kwds)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/testclient.py:576: in wait_shutdown
+    portal.call(self.wait_shutdown)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/testclient.py:624: in wait_shutdown
+    await receive()
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/testclient.py:614: in receive
+    self.task.result()
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py:453: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/testclient.py:589: in lifespan
+    await self.app(scope, self.stream_receive.receive, self.stream_send.send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/applications.py:1181: in __call__
+    await lifespan(
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/telemetry/_runtime.py:238: in lifespan
+    await app(scope, wrapped_receive, wrapped_send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/middleware/errors.py:151: in __call__
+    await self.app(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+app/routes/voice.py:54: in __call__
+    if scope['type']!='http' or not scope['path'].startswith('/api/voice') or scope['method']!='POST':return await self.app(scope,receive,send)
+                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/middleware/cors.py:79: in __call__
+    await self.app(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py:49: in __call__
+    await self.app(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:2798: in app
+    await self.lifespan(scope, receive, send)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/starlette/routing.py:661: in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/routing.py:248: in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+app/main.py:43: in lifespan
+    await app.state.voice.stop()
+app/services/voice.py:100: in stop
+    with closing(self.database.read_connection()) as conn:ids=[r[0] for r in conn.execute("SELECT id FROM voice_sessions WHERE state IN ('active','creating','cleanup_pending')")]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   def fail():raise sqlite3.OperationalError('private database path')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.OperationalError: private database path
+
+tests/test_paper_account.py:166: OperationalError
+=============================== warnings summary ===============================
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /private/tmp/marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_indicators.py::test_api_rejects_invalid_candles_and_keeps_read_errors_clear
+FAILED tests/test_paper_account.py::test_paper_api_validation_histories_and_idempotency
+================== 2 failed, 304 passed, 1 warning in 23.36s ===================

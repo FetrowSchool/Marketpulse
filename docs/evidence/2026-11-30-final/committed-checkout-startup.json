@@ -1,0 +1,13 @@
+{
+  "checkout": "/private/tmp/marketpulse-head-shared-20261130",
+  "commit": "9d1d3d381062e1f74aa79706c82f3821ea9fdc28",
+  "clean_status": "",
+  "health": {
+    "status": "ok",
+    "database": "connected",
+    "version": "0.1.0"
+  },
+  "credentials_required": false,
+  "scope": "Existing committed Part4.2 HEAD; uncommitted Part4.3 tested separately in fresh source snapshot",
+  "runtime": "Freshly installed current lock dependencies; includes extra Pillow used by Part4.3"
+}

@@ -1,0 +1,20 @@
+{
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "input_kind": "explicitly synthetic fixture",
+  "real_provider_request": true,
+  "live_market_verified": false,
+  "orders_executed": false,
+  "native_json_schema_tested": false,
+  "http_status": 200,
+  "provider_response_received": true,
+  "structured_response_valid": true,
+  "decision": "HOLD",
+  "reference_values_match": true,
+  "attempt_count_after_credential_update": 1,
+  "prior_attempts": {
+    "count": 2,
+    "outcome": "HTTP401 User not found; no completion",
+    "diagnostics": "Model list and key-status GETs returned200"
+  }
+}

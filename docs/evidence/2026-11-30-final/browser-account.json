@@ -1,0 +1,130 @@
+{
+  "provenance": "Disposable browser account with explicitly synthetic stale $90 mark",
+  "account": {
+    "mode": "SIMULATED",
+    "account_id": 1,
+    "currency": "USD",
+    "starting_cash": "10000.000000",
+    "cash": "9440.000000",
+    "realized_pl": "40.000000",
+    "equity": "9980.000000",
+    "market_value": "540.000000",
+    "remaining_cost_basis": "600.000000",
+    "unrealized_pl": "-60.000000",
+    "positions": [
+      {
+        "strategy_quantity": 0,
+        "manual_quantity": 6,
+        "symbol": "MSFT",
+        "quantity": 6,
+        "average_entry_price": "100.000000",
+        "cost_basis": "600.000000",
+        "current_price": "90.000000",
+        "market_value": "540.000000",
+        "unrealized_pl": "-60.000000",
+        "mark": {
+          "observation_id": 62,
+          "data_source": "yahoo_finance",
+          "data_mode": "simulated",
+          "source_timestamp": "2026-01-06T15:53:59.000000Z",
+          "received_timestamp": "2026-01-06T15:54:00.000000Z",
+          "source_age_seconds": 28346779.006503
+        }
+      }
+    ],
+    "valuation_complete": true,
+    "unpriced_symbols": [],
+    "valued_at": "2026-11-30T18:00:18.006503Z",
+    "valuation_note": "Last saved source quotes, possibly delayed/stale; not live execution prices",
+    "assumptions": {
+      "mode": "SIMULATED",
+      "currency": "USD",
+      "long_only": true,
+      "whole_shares_only": true,
+      "leverage": false,
+      "fees": "0",
+      "slippage_bps": 0,
+      "execution_model": "manual reference price, immediate whole-order simulated fill",
+      "pending_model": "no cash/share reservation; fixed creation reference price; revalidate on manual execution",
+      "money_unit": "0.000001 USD",
+      "cost_allocation_rounding": "half-even micro-USD; final sale releases all residual basis",
+      "automatic_trading": "separate opt-in SIMULATED strategy, default OFF"
+    }
+  },
+  "orders": [
+    {
+      "id": 2,
+      "account_id": 1,
+      "client_order_id": "eb1f770f-a4f5-4dc8-aa57-8af4b6eb4e13",
+      "symbol": "MSFT",
+      "side": "SELL",
+      "quantity": 4,
+      "status": "filled",
+      "created_timestamp": "2026-11-30T17:54:41.932837Z",
+      "updated_timestamp": "2026-11-30T17:54:41.933456Z",
+      "strategy_signal_id": null,
+      "rejection_reason": null,
+      "execution_reference_price": "110.000000",
+      "mode": "SIMULATED",
+      "fill_id": 2
+    },
+    {
+      "id": 1,
+      "account_id": 1,
+      "client_order_id": "3957a27b-e8a1-4d0c-b840-725048d43a3f",
+      "symbol": "MSFT",
+      "side": "BUY",
+      "quantity": 10,
+      "status": "filled",
+      "created_timestamp": "2026-11-30T17:54:18.448324Z",
+      "updated_timestamp": "2026-11-30T17:54:18.448781Z",
+      "strategy_signal_id": null,
+      "rejection_reason": null,
+      "execution_reference_price": "100.000000",
+      "mode": "SIMULATED",
+      "fill_id": 1
+    }
+  ],
+  "fills": [
+    {
+      "id": 2,
+      "order_id": 2,
+      "account_id": 1,
+      "symbol": "MSFT",
+      "side": "SELL",
+      "quantity": 4,
+      "execution_timestamp": "2026-11-30T17:54:41.933456Z",
+      "slippage_bps": 0,
+      "price_source": "manual_reference",
+      "position_quantity_after": 6,
+      "strategy_scope": null,
+      "execution_observation_id": null,
+      "execution_price": "110.000000",
+      "fees": "0.000000",
+      "cost_basis_released": "400.000000",
+      "realized_pl": "40.000000",
+      "cash_after": "9440.000000",
+      "mode": "SIMULATED"
+    },
+    {
+      "id": 1,
+      "order_id": 1,
+      "account_id": 1,
+      "symbol": "MSFT",
+      "side": "BUY",
+      "quantity": 10,
+      "execution_timestamp": "2026-11-30T17:54:18.448781Z",
+      "slippage_bps": 0,
+      "price_source": "manual_reference",
+      "position_quantity_after": 10,
+      "strategy_scope": null,
+      "execution_observation_id": null,
+      "execution_price": "100.000000",
+      "fees": "0.000000",
+      "cost_basis_released": "0.000000",
+      "realized_pl": "0.000000",
+      "cash_after": "9000.000000",
+      "mode": "SIMULATED"
+    }
+  ]
+}

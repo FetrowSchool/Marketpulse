@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "environment": "Regular browser opened by user; isolated localhost5176 frontend and localhost8003 backend; disposable simulated account",
+  "provider": "OpenAI Realtime",
+  "model": "gpt-realtime-2.1",
+  "permission_result_source": "User report",
+  "permission_result": "A microphone prompt appeared",
+  "verification_prompt": "After allowing microphone access, say How much simulated cash do I have? Does the session connect, and do you hear a spoken reply?",
+  "result_source": "User report",
+  "result": "Connected and heard a reply",
+  "backend_observed": {
+    "native_audio_sdp_signaling_succeeded": true,
+    "provider_hangup_confirmed": true
+  },
+  "limitations": [
+    "Exact spoken answer and its correctness were not independently recorded",
+    "RTP packet counts and microphone speech events were not independently captured",
+    "Physical mute/unmute behavior was not verified",
+    "No audio recording or credentials are included"
+  ]
+}

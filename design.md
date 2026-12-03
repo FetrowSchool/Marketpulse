@@ -150,7 +150,7 @@ previous-generation frames from mixing. Return to Live discards replay state, lo
 latest history and resubscribes. Chart context includes mode/generation for reset/fit.
 Original data_mode remains unchanged; the replay envelope/UI marks presentation recorded.
 Protocol, pacing and bounds are in docs/replay.md. Indicators, trading, AI and audio
-remain out of scope; seek and durable replay-session recovery remain unimplemented.
+are implemented in the separate paths below; seek and durable replay-session recovery remain unimplemented.
 
 This is a local educational stream capture, not a complete market tape. There is no
 provider gap recovery, full session calendar, adjustment/corporate-action policy,
@@ -402,3 +402,91 @@ was needed during this run.
 
 Presentation consumes backend-confirmed completed records, validates exact candle revisions and provenance, and deduplicates IDs. Independent controls do not change trading. Backtest visualization reads saved decisions and immutable input revisions instead of recalculating.
 See [marker behavior and verification](docs/chart-signals.md).
+
+
+## Part 4.3 explicit AI recommendations
+
+AI decisions use a single read snapshot and existing indicators/account valuation. A reserved request identity precedes a bounded OpenRouter call and immutable audit completion. Manual advisory policy validates response references and discloses old/missing/changed context; strict automatic-strategy reviews also require freshness and a matching second context snapshot. The endpoint never executes orders.
+See [AI decision contract](docs/ai-decisions.md).
+
+
+## AI agreement controller
+
+`AIStrategy` specializes the existing strategy scope/configuration and gates its execution
+method; it does not implement another accounting engine. Committed observations create
+persisted signals. A background worker claims an AI review, invokes the decision service
+outside the ingest transaction, validates agreement and latches eligibility. A subsequent
+fresh quote triggers the existing transactional paper execution. Separate strategy scopes
+protect ownership and independent enable controls. Restart cancels pending AI work.
+See [implemented policy and safeguards](docs/ai-trading.md).
+
+## Read-only chatbot
+
+The chat service composes existing read services against one borrowed SQLite snapshot,
+then releases it before network I/O. A separate transaction reserves the message identity;
+pending/failed attempts remain visible and retries cannot make duplicate provider requests.
+Conversation selection is immutable across symbol/interval/mode. The reused OpenRouter
+adapter accepts chat messages as well as structured recommendation prompts. References are
+validated against supplied context sections; natural-language factual accuracy is not
+mechanically guaranteed. See [chat design and verification](docs/chat.md).
+
+## Image interpretation boundary
+
+Vision is separate from grounded structured decisions and chat. Its source is the displayed
+main chart's pixels, with bounded client metadata and a visible preview. The service verifies
+image bytes/dimensions and model image capability, but does not treat visual output as a
+confirmed SMA signal. No actions/tools or accounting paths are exposed. Images are transient.
+[Capture and verification details](docs/vision.md).
+
+## Native bidirectional voice
+
+Voice uses the provider's unified WebRTC signaling flow through FastAPI, with permanent
+credentials only on the backend. The browser supplies a microphone track and receives a
+remote audio track directly; data-channel events support scoped read-only context calls.
+A persisted lifecycle registry plus browser timers/heartbeats handles end, expiration,
+recovery and cleanup. No audio/transcripts are recorded or routed to trading engines.
+[Design, constraints and actual verification](docs/voice.md).
+
+## Integrated verification decisions — November 30, 2026
+
+The final audit found that screenshot mode followed the Live/Replay workspace instead
+of candle provenance. MarketChart now derives simulated/recorded capture labels from
+the displayed candle records and includes all stored modes in its screenshot labels;
+Replay remains an explicit presentation mode. Five regression examples cover ordinary,
+mixed and replay provenance. Vision remains an interpretation, never a signal validator.
+
+A real multi-topic chat response exhausted the original shared 1,500-token budget. Chat's
+provider specialization now permits 6,000 tokens and asks for concise answers, without changing
+decision requests or removing timeout/size/JSON/reference checks. A subsequent 60-second
+provider timeout was retained; focused fact queries succeeded. Provider reliability is
+not guaranteed by the larger budget.
+
+Backtest errors now clear on symbol/interval changes and late failures cannot appear under
+another selection. Successful saved results retain their original, visibly labeled scope.
+The audit preserves market rows across startup/replay, uses isolated account executions,
+and separates actual provider, recorded, mocked and user-confirmed audio evidence.
+[Current requirements matrix and outstanding verification](docs/part-4.3-review.md).
+
+## On-demand AI bot presentation
+
+Real crossovers are intermittent, so the live bot can correctly remain idle during a
+presentation. A separate, explicit demo now illustrates the same calculations, validation,
+agreement checks and paper accounting with synthetic observations and scripted responses.
+The demo uses a disposable SQLite account and a bounded animation, not faster or weaker
+live trading rules. Chart, cash and fills are labeled separately; live automation retains
+its explicit opt-in, freshness, confirmation and idempotency safeguards. The model is
+clearly identified as scripted in this mode. See [behavior and limits](docs/ai-trading.md#on-demand-bot-demo).
+
+## Unified chart analysis and decision interaction
+
+One Analyze Chart action now performs two clearly identified stages: screenshot
+interpretation, followed by an advisory recommendation using a new saved backend context.
+This removes a redundant panel/button while retaining separate image/text providers,
+data disclosures, timestamps and validation. The image's visual interpretation never
+becomes trusted indicator data or an execution instruction. Successful interpretation
+survives a rejected/unavailable recommendation; decision-only retries preserve identity.
+Stale/missing inputs are disclosed for advisory requests rather than blocking advice. Provider
+failure or invalid output becomes a visibly application-generated HOLD, never an invented AI
+answer. Replay advice uses labeled saved backend state, not the cursor; unmatched recorded/
+synthetic captures stay interpretation-only. The automatic agreement bot retains strict
+freshness/confirmation/context validation and explicitly rejects advisory results.

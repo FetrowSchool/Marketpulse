@@ -9,6 +9,18 @@ volume pane, alongside the selected stock's latest available price, source/recei
 times, age, candle state, and separate browser/provider connections. Read-only deterministic
 replay now includes symbol/range selection, playback controls, and live/replay isolation.
 
+Part 4.2 adds completed-candle SMA20/50, crossover markers, integer-money simulated
+accounting, independent opt-in SMA automation, and isolated event-driven backtesting.
+Part 4.3 adds validated OpenRouter recommendations, opt-in SMA/AI agreement trading,
+persisted read-only chat, actual chart-image interpretation, and native OpenAI Realtime
+WebRTC voice. There is no real brokerage integration.
+
+**Latest audit — November 30, 2026:** 309 backend tests and 87 frontend tests passed;
+production build passed. Real Yahoo receipt, grounded chat and image inference were
+verified; the November29 voice session has user-confirmed audible output. A complete
+real-market crossover → real model → automatic simulated fill remains unverified.
+[Requirements, exact evidence and limitations](docs/part-4.3-review.md).
+
 ## Install
 Use Python 3.11+ and Node 22.18+ or 24.12+ with npm. From the repository root:
 
@@ -81,7 +93,7 @@ system trust store may need no override. No global certificate settings are chan
 
 ## Configuration
 Settings read process environment variables; `backend/.env.example` documents them.
-`.env` is not automatically loaded. No API keys or credentials are needed.
+Market settings read process environment. Optional AI settings also read ignored `backend/.env`; Yahoo requires no key. AI recommendations require a locally configured OpenRouter key and model.
 
 | Variable (MARKETPULSE_ prefix) | Default | Meaning |
 | --- | --- | --- |
@@ -165,8 +177,11 @@ See [the evidence log](docs/evidence-log.md) for measured test outcomes and runt
 Provider-candle ingestion, comprehensive exchange calendars, and feed gap
 recovery remain unimplemented. Part 4.2 now includes completed-candle SMA indicators/crossover signals and a manual
 simulated account and opt-in automatic simulated crossover strategy; isolated historical backtesting is implemented.
-Part 4.3 adds AI/chat/image interpretation/audio. None of those later features are
-implemented here.
+Part 4.3 functionality is implemented as described below; verification is qualified in
+the current audit. No Part4.3 commit, hosted workflow run or submission video was created
+during that audit. Four moderate transitive development-dependency advisories remain;
+the compatible npm audit fix made no changes. This local application has no multi-user
+authentication and is not a public deployment configuration.
 
 
 ## Browser WebSocket integration
@@ -556,3 +571,108 @@ report.md was not changed. No Part4.3 implementation was added.
 
 BUY/SELL arrows and actual FILL circles have independent visibility controls and signal details. Saved backtests can display their exact recorded candle/signal/fill snapshot in a separate chart.
 See [marker behavior and verification](docs/chart-signals.md).
+
+
+## Part 4.3 AI Decision Support — November 29, 2026
+
+On `codex/experimental`, the AI panel requests a validated BUY/SELL/HOLD recommendation
+from a configurable OpenRouter model. It sends actual saved market/indicator and simulated
+account context. It never executes orders. Configure backend/.env from backend/.env.example
+and restart; model/key are intentionally blank by default. No model compatibility or live
+request success is claimed until tested with credentials. API: GET /api/ai/status and
+POST /api/ai/decision. Automatic trading uses strict validation. Manual chart analysis
+uses advisory recommendations with stale/missing-data warnings and a clearly labeled
+application HOLD fallback when no valid model answer is available. [Setup, transmitted data, validation and limitations](docs/ai-decisions.md).
+
+AI-stage verification:241 backend tests and61frontend tests passed; production build
+passed in a fresh isolated copy matching workspace source. [Evidence](docs/evidence-log.md)
+records mocked-provider scope, setup failures and remaining live-model verification.
+
+
+November29 follow-up: actual browser verification now completed in a separate, visibly
+labeled mocked-provider fixture instance. Accepted recommendation, missing-data rejection,
+symbol clearing, replay disable and live return were observed. Panel spacing and unavailable
+age formatting were corrected and rechecked. This is not live OpenRouter verification.
+
+
+## Part 4.3 automatic AI-assisted simulated trading
+
+The new AI Trading Bot defaults OFF. Explicitly enable it for the selected symbol/interval
+to require a confirmed SMA crossover and a matching validated AI recommendation before a
+simulated trade. The original SMA-only strategy remains independently available. All fills
+reuse existing long-only, whole-share, 20%-cash, zero-fee/slippage accounting and require a
+fresh observation after approval. Failures never fall back to SMA-only execution.
+See [controls, execution timing, audit trail and limitations](docs/ai-trading.md).
+For an on-demand presentation, use **Run bot demo** in the AI Trading Bot panel.
+It animates synthetic candles, explicitly scripted AI responses, agreement/skip decisions,
+and fills in a separate temporary $10,000 account. Pause, resume and restart the walkthrough
+without waiting for a live crossover or changing the live bot. No provider key is needed.
+This demonstrates application behavior, not a successful real-model/live-market trade.
+See [demo behavior and isolation](docs/ai-trading.md#on-demand-bot-demo).
+December 2 verification: 315 backend tests, 93 frontend tests and production build passed;
+actual browser playback/control checks and database-isolation hashes are in the
+[demo evidence](docs/evidence/2026-12-02-bot-demo/).
+At the November 29 automation stage: 257 backend tests, 63 frontend tests and production build passed in the
+source-matched isolated environment. [Logs](docs/evidence/2026-11-29-ai-trading/) and
+[evidence log](docs/evidence-log.md). This bot was verified with mocked models only.
+
+## Part 4.3 grounded workstation chatbot
+
+Workstation Chat answers questions using saved market/indicator records, simulated account,
+orders/fills, strategy/AI decisions and the latest backtest. It reuses the configured text
+model, saves conversations in SQLite, shows retrieved context and cannot execute trades.
+Configure the same ignored backend/.env and restart the backend; no new dependencies.
+[API, retrieved data, privacy, replay behavior and limitations](docs/chat.md).
+At the November 29 chat stage: 274 backend tests, 66 frontend tests and production build passed. A real OpenRouter
+chat request successfully identified disposable-account cash and missing market data;
+[verification evidence](docs/evidence/2026-11-29-chat/).
+
+## Part 4.3 chart-image interpretation
+
+Chart Analysis captures the currently displayed main chart and sends actual PNG pixels to
+an image-capable OpenRouter model. It includes visible SMA lines, markers and volume, adds
+chart labels, and shows a frozen preview and read-only interpretation. Configure
+`MARKETPULSE_VISION_MODEL` and optionally `MARKETPULSE_VISION_TIMEOUT_SECONDS` in ignored
+backend/.env; the existing OpenRouter key is reused. Install updated backend requirements
+(Pillow13.0.0) and restart. No trades are executed. [API, limits and verification](docs/vision.md).
+At the November 29 vision stage: 291 backend tests, 70 frontend tests and production build passed.
+Real vision verification succeeded using OpenRouter/nvidia/nemotron-3.5-super-vl:free on a
+browser-captured synthetic chart. The verified model is configured in ignored local backend/.env;
+restart to load it. Failed earlier attempts and successful image transmission are documented.
+
+The **Chart Analysis & Decision** panel now combines image interpretation and decision
+support. Click **Analyze Chart** once: after successful image analysis, it automatically
+requests an advisory BUY/SELL/HOLD recommendation for the captured symbol and interval.
+The image is frozen, while the decision uses a new backend market/account snapshot after
+analysis. Stale/missing indicators and later market changes are warnings rather than blocks
+for this manual advice. Replay advice describes the saved backend snapshot, not its cursor;
+recorded/synthetic chart captures stay interpretation-only. A failed provider/invalid answer
+shows an explicitly labeled application HOLD fallback, not an AI claim. No trades execute;
+automatic trading keeps its strict freshness and signal checks.
+Interrupted decision requests can be retried with the same request identity without
+resending the chart image. A terminal provider timeout/unavailability offers **Try decision
+again**, an explicit new decision attempt that also preserves the image. No requests retry
+automatically. The panel shows the configured decision deadline. For a model that supports
+optional reasoning, `MARKETPULSE_AI_DECISION_REASONING=off` reduces decision reasoning work;
+the default `auto` preserves provider defaults. This option affects neither chat nor vision.
+See [decision configuration and actual timeout verification](docs/ai-decisions.md).
+December2 advisory verification: **344 backend / 130 frontend tests passed**, build passed;
+real browser chart analysis returned an accepted model HOLD despite stale data.
+[Actual evidence](docs/evidence-log.md#december-2-2026--manual-advisory-decisions-with-stale-or-missing-indicators).
+
+## Part 4.3 Live Voice
+
+The separate Live Voice panel implements native OpenAI Realtime WebRTC audio using
+`gpt-realtime-2.1`. Set `OPENAI_API_KEY` in ignored backend/.env; optional audio provider,
+model, voice, duration and timeout variables are listed in backend/.env.example. Restart
+the backend. Start explicitly grants microphone use; End/mute and session timers control
+capture. The assistant has only a read-only workstation-context tool and cannot trade.
+[Setup, architecture, lifecycle and verification limits](docs/voice.md).
+
+At the November 29 voice stage: 308 backend tests, 81 frontend tests and production build passed. Actual model
+access, native WebRTC audio signaling and provider hangup were verified. The user confirmed
+a microphone prompt in a regular browser after no prompt appeared in the embedded browser.
+Unanswered microphone requests now time out with retry guidance after20seconds.
+The user then reported “Connected and heard a reply” after being prompted to ask about
+simulated cash. This is a user-confirmed real-browser voice check; the spoken answer's
+content and audio packet diagnostics were not independently captured. [Verification details](docs/voice.md).

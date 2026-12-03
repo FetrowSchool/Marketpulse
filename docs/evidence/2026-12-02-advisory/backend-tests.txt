@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/marketpulse-advisory-20261202/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collected 344 items
+
+tests/test_ai_decisions.py ............................................. [ 13%]
+............                                                             [ 16%]
+tests/test_ai_demo.py ......                                             [ 18%]
+tests/test_ai_strategy.py .................                              [ 23%]
+tests/test_backtests.py .......................                          [ 29%]
+tests/test_chat.py ..................                                    [ 35%]
+tests/test_database.py ...................                               [ 40%]
+tests/test_feed_reconnect.py ....                                        [ 41%]
+tests/test_health.py ....                                                [ 43%]
+tests/test_indicators.py ...........                                     [ 46%]
+tests/test_market_api.py .............                                   [ 50%]
+tests/test_market_processing.py .............................            [ 58%]
+tests/test_market_service.py ..................                          [ 63%]
+tests/test_market_socket.py ................                             [ 68%]
+tests/test_paper_account.py ............................                 [ 76%]
+tests/test_reference_verification.py .........                           [ 79%]
+tests/test_replay.py ....................                                [ 84%]
+tests/test_strategy.py ................                                  [ 89%]
+tests/test_verification_probe.py ..                                      [ 90%]
+tests/test_vision.py .................                                   [ 95%]
+tests/test_voice.py .................                                    [100%]
+
+=============================== warnings summary ===============================
+../../marketpulse-final-20261130/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /private/tmp/marketpulse-final-20261130/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/masonfetrow/Documents/ChatGPT/assignment 4/docs/evidence/2026-12-02-advisory/backend-junit.xml -
+======================= 344 passed, 1 warning in 26.41s ========================

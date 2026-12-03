@@ -1,0 +1,13 @@
+
+> marketpulse@0.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 44 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.29 kB
+dist/assets/index-Br4OlImF.css   28.39 kB │ gzip:   6.67 kB
+dist/assets/index-Vi5_QQk-.js   365.84 kB │ gzip: 122.17 kB
+✓ built in 552ms

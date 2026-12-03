@@ -1,0 +1,589 @@
+[
+  {
+    "id": 2,
+    "conversation_id": "c4a3a80517ed4a3d92fc1de15ce4a953",
+    "request_id": "35448c69-7c14-48ac-9e04-368ffc09811b",
+    "role": "assistant",
+    "content": "",
+    "created_at": "2026-11-30T17:54:49.158417Z",
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "status": "failed",
+    "error": "provider_incomplete_response",
+    "context_summary": {
+      "symbol": "MSFT",
+      "market": null,
+      "indicators": {
+        "candle_complete": true,
+        "candle_interval": "1m",
+        "candle_open_timestamp": "2026-01-06T15:53:00.000000Z",
+        "confirmed": true,
+        "data_mode": "simulated",
+        "data_source": "yahoo_finance",
+        "id": 61,
+        "observation_type": "constructed_candle",
+        "reason": "no_crossover",
+        "received_timestamp": "2026-01-06T15:54:00.000000Z",
+        "revision": 1,
+        "signal": "HOLD",
+        "signal_id": "b1f5e313c5bd633d1a909bbc24c26a5ece4cc64e73f8c785ba59a8f43c78642a",
+        "sma20": 98.5,
+        "sma50": 99.4,
+        "source_observation_id": "audit-synthetic-msft-53",
+        "source_timestamp": "2026-01-06T15:53:59.000000Z",
+        "symbol": "MSFT"
+      },
+      "missing": [
+        "market",
+        "strategy_decisions"
+      ],
+      "account": {
+        "account_id": 1,
+        "assumptions": {
+          "automatic_trading": "separate opt-in SIMULATED strategy, default OFF",
+          "cost_allocation_rounding": "half-even micro-USD; final sale releases all residual basis",
+          "currency": "USD",
+          "execution_model": "manual reference price, immediate whole-order simulated fill",
+          "fees": "0",
+          "leverage": false,
+          "long_only": true,
+          "mode": "SIMULATED",
+          "money_unit": "0.000001 USD",
+          "pending_model": "no cash/share reservation; fixed creation reference price; revalidate on manual execution",
+          "slippage_bps": 0,
+          "whole_shares_only": true
+        },
+        "cash": "9440.000000",
+        "currency": "USD",
+        "equity": null,
+        "market_value": null,
+        "mode": "SIMULATED",
+        "positions": [
+          {
+            "average_entry_price": "100.000000",
+            "cost_basis": "600.000000",
+            "current_price": null,
+            "manual_quantity": 6,
+            "mark": null,
+            "market_value": null,
+            "quantity": 6,
+            "strategy_quantity": 0,
+            "symbol": "MSFT",
+            "unrealized_pl": null
+          }
+        ],
+        "realized_pl": "40.000000",
+        "remaining_cost_basis": "600.000000",
+        "starting_cash": "10000.000000",
+        "unpriced_symbols": [
+          "MSFT"
+        ],
+        "unrealized_pl": null,
+        "valuation_complete": false,
+        "valuation_note": "Last saved source quotes, possibly delayed/stale; not live execution prices",
+        "valued_at": "2026-11-30T17:54:49.156824Z"
+      },
+      "last_backtest": {
+        "configuration": {
+          "candle_type": "constructed_candle",
+          "end": "2026-01-07T00:00:00.000000Z",
+          "fast_period": 20,
+          "interval": "1m",
+          "slow_period": 50,
+          "start": "2026-01-06T00:00:00.000000Z",
+          "starting_balance": "10000",
+          "symbol": "MSFT"
+        },
+        "created_timestamp": "2026-11-30T17:54:03.701860Z",
+        "id": 1,
+        "result": {
+          "assumptions": {
+            "allocation_percent": 20,
+            "availability": "max(candle end, recorded receipt timestamp)",
+            "execution": "Next eligible completed candle open after signal availability; never signal close",
+            "fees": "0",
+            "liquidity": "Whole order filled at recorded open; no spread, market impact or liquidity model",
+            "long_only": true,
+            "mode": "BACKTEST \u00b7 SIMULATED",
+            "revisions": "First completed revision only; later corrections excluded",
+            "slippage_bps": 0,
+            "whole_shares": true
+          },
+          "input_hash": "2d8ea7efcbd33d827e2fa97724fb710cd8de1d9ab8e8aa5c7bfa0252fbac8ea9",
+          "mode": "BACKTEST \u00b7 SIMULATED",
+          "quality": {
+            "completed_available_by_end": 54,
+            "incomplete_rows_excluded": 0,
+            "later_completed_versions_excluded": 0,
+            "missing_interval_slots": 0,
+            "warmup_before_start": false
+          },
+          "snapshot_max_id": 61,
+          "summary": {
+            "completed_trades": 1,
+            "ending_cash": "9440.000000",
+            "ending_equity": "9440.000000",
+            "fill_count": 2,
+            "max_drawdown_percent": "7.200",
+            "open_quantity": 0,
+            "realized_pl": "-560.000000",
+            "starting_equity": "10000.000000",
+            "total_return_percent": "-5.600",
+            "unrealized_pl": "0.000000",
+            "win_rate_percent": "0"
+          }
+        }
+      },
+      "answer_references": null
+    }
+  },
+  {
+    "id": 4,
+    "conversation_id": "c4a3a80517ed4a3d92fc1de15ce4a953",
+    "request_id": "57162431-9709-46cd-bc34-a8109f585d66",
+    "role": "assistant",
+    "content": "",
+    "created_at": "2026-11-30T17:57:16.907337Z",
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "status": "failed",
+    "error": "provider_timeout",
+    "context_summary": {
+      "symbol": "MSFT",
+      "market": null,
+      "indicators": {
+        "candle_complete": true,
+        "candle_interval": "1m",
+        "candle_open_timestamp": "2026-01-06T15:53:00.000000Z",
+        "confirmed": true,
+        "data_mode": "simulated",
+        "data_source": "yahoo_finance",
+        "id": 61,
+        "observation_type": "constructed_candle",
+        "reason": "no_crossover",
+        "received_timestamp": "2026-01-06T15:54:00.000000Z",
+        "revision": 1,
+        "signal": "HOLD",
+        "signal_id": "b1f5e313c5bd633d1a909bbc24c26a5ece4cc64e73f8c785ba59a8f43c78642a",
+        "sma20": 98.5,
+        "sma50": 99.4,
+        "source_observation_id": "audit-synthetic-msft-53",
+        "source_timestamp": "2026-01-06T15:53:59.000000Z",
+        "symbol": "MSFT"
+      },
+      "missing": [
+        "market",
+        "strategy_decisions"
+      ],
+      "account": {
+        "account_id": 1,
+        "assumptions": {
+          "automatic_trading": "separate opt-in SIMULATED strategy, default OFF",
+          "cost_allocation_rounding": "half-even micro-USD; final sale releases all residual basis",
+          "currency": "USD",
+          "execution_model": "manual reference price, immediate whole-order simulated fill",
+          "fees": "0",
+          "leverage": false,
+          "long_only": true,
+          "mode": "SIMULATED",
+          "money_unit": "0.000001 USD",
+          "pending_model": "no cash/share reservation; fixed creation reference price; revalidate on manual execution",
+          "slippage_bps": 0,
+          "whole_shares_only": true
+        },
+        "cash": "9440.000000",
+        "currency": "USD",
+        "equity": null,
+        "market_value": null,
+        "mode": "SIMULATED",
+        "positions": [
+          {
+            "average_entry_price": "100.000000",
+            "cost_basis": "600.000000",
+            "current_price": null,
+            "manual_quantity": 6,
+            "mark": null,
+            "market_value": null,
+            "quantity": 6,
+            "strategy_quantity": 0,
+            "symbol": "MSFT",
+            "unrealized_pl": null
+          }
+        ],
+        "realized_pl": "40.000000",
+        "remaining_cost_basis": "600.000000",
+        "starting_cash": "10000.000000",
+        "unpriced_symbols": [
+          "MSFT"
+        ],
+        "unrealized_pl": null,
+        "valuation_complete": false,
+        "valuation_note": "Last saved source quotes, possibly delayed/stale; not live execution prices",
+        "valued_at": "2026-11-30T17:57:16.906153Z"
+      },
+      "last_backtest": {
+        "configuration": {
+          "candle_type": "constructed_candle",
+          "end": "2026-01-07T00:00:00.000000Z",
+          "fast_period": 20,
+          "interval": "1m",
+          "slow_period": 50,
+          "start": "2026-01-06T00:00:00.000000Z",
+          "starting_balance": "10000",
+          "symbol": "MSFT"
+        },
+        "created_timestamp": "2026-11-30T17:54:03.701860Z",
+        "id": 1,
+        "result": {
+          "assumptions": {
+            "allocation_percent": 20,
+            "availability": "max(candle end, recorded receipt timestamp)",
+            "execution": "Next eligible completed candle open after signal availability; never signal close",
+            "fees": "0",
+            "liquidity": "Whole order filled at recorded open; no spread, market impact or liquidity model",
+            "long_only": true,
+            "mode": "BACKTEST \u00b7 SIMULATED",
+            "revisions": "First completed revision only; later corrections excluded",
+            "slippage_bps": 0,
+            "whole_shares": true
+          },
+          "input_hash": "2d8ea7efcbd33d827e2fa97724fb710cd8de1d9ab8e8aa5c7bfa0252fbac8ea9",
+          "mode": "BACKTEST \u00b7 SIMULATED",
+          "quality": {
+            "completed_available_by_end": 54,
+            "incomplete_rows_excluded": 0,
+            "later_completed_versions_excluded": 0,
+            "missing_interval_slots": 0,
+            "warmup_before_start": false
+          },
+          "snapshot_max_id": 61,
+          "summary": {
+            "completed_trades": 1,
+            "ending_cash": "9440.000000",
+            "ending_equity": "9440.000000",
+            "fill_count": 2,
+            "max_drawdown_percent": "7.200",
+            "open_quantity": 0,
+            "realized_pl": "-560.000000",
+            "starting_equity": "10000.000000",
+            "total_return_percent": "-5.600",
+            "unrealized_pl": "0.000000",
+            "win_rate_percent": "0"
+          }
+        }
+      },
+      "answer_references": null
+    }
+  },
+  {
+    "id": 6,
+    "conversation_id": "b3bc31828df747018f2af52e31e94bb6",
+    "request_id": "498ddb4a-9f39-44d9-a9fe-32f6599e958c",
+    "role": "assistant",
+    "content": "You have $9,440.00 in simulated cash according to the current account snapshot.",
+    "created_at": "2026-11-30T18:00:45.106142Z",
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "status": "complete",
+    "error": null,
+    "context_summary": {
+      "symbol": "MSFT",
+      "market": {
+        "data_mode": "simulated",
+        "data_source": "yahoo_finance",
+        "id": 62,
+        "price": 90,
+        "received_timestamp": "2026-01-06T15:54:00.000000Z",
+        "revision": 1,
+        "source_observation_id": "audit-synthetic-msft-mark",
+        "source_timestamp": "2026-01-06T15:53:59.000000Z"
+      },
+      "indicators": {
+        "candle_complete": true,
+        "candle_interval": "1m",
+        "candle_open_timestamp": "2026-01-06T15:53:00.000000Z",
+        "confirmed": true,
+        "data_mode": "simulated",
+        "data_source": "yahoo_finance",
+        "id": 61,
+        "observation_type": "constructed_candle",
+        "reason": "no_crossover",
+        "received_timestamp": "2026-01-06T15:54:00.000000Z",
+        "revision": 1,
+        "signal": "HOLD",
+        "signal_id": "b1f5e313c5bd633d1a909bbc24c26a5ece4cc64e73f8c785ba59a8f43c78642a",
+        "sma20": 98.5,
+        "sma50": 99.4,
+        "source_observation_id": "audit-synthetic-msft-53",
+        "source_timestamp": "2026-01-06T15:53:59.000000Z",
+        "symbol": "MSFT"
+      },
+      "missing": [
+        "strategy_decisions"
+      ],
+      "account": {
+        "account_id": 1,
+        "assumptions": {
+          "automatic_trading": "separate opt-in SIMULATED strategy, default OFF",
+          "cost_allocation_rounding": "half-even micro-USD; final sale releases all residual basis",
+          "currency": "USD",
+          "execution_model": "manual reference price, immediate whole-order simulated fill",
+          "fees": "0",
+          "leverage": false,
+          "long_only": true,
+          "mode": "SIMULATED",
+          "money_unit": "0.000001 USD",
+          "pending_model": "no cash/share reservation; fixed creation reference price; revalidate on manual execution",
+          "slippage_bps": 0,
+          "whole_shares_only": true
+        },
+        "cash": "9440.000000",
+        "currency": "USD",
+        "equity": "9980.000000",
+        "market_value": "540.000000",
+        "mode": "SIMULATED",
+        "positions": [
+          {
+            "average_entry_price": "100.000000",
+            "cost_basis": "600.000000",
+            "current_price": "90.000000",
+            "manual_quantity": 6,
+            "mark": {
+              "data_mode": "simulated",
+              "data_source": "yahoo_finance",
+              "observation_id": 62,
+              "received_timestamp": "2026-01-06T15:54:00.000000Z",
+              "source_age_seconds": 28346806.104064,
+              "source_timestamp": "2026-01-06T15:53:59.000000Z"
+            },
+            "market_value": "540.000000",
+            "quantity": 6,
+            "strategy_quantity": 0,
+            "symbol": "MSFT",
+            "unrealized_pl": "-60.000000"
+          }
+        ],
+        "realized_pl": "40.000000",
+        "remaining_cost_basis": "600.000000",
+        "starting_cash": "10000.000000",
+        "unpriced_symbols": [],
+        "unrealized_pl": "-60.000000",
+        "valuation_complete": true,
+        "valuation_note": "Last saved source quotes, possibly delayed/stale; not live execution prices",
+        "valued_at": "2026-11-30T18:00:45.104064Z"
+      },
+      "last_backtest": {
+        "configuration": {
+          "candle_type": "constructed_candle",
+          "end": "2026-01-07T00:00:00.000000Z",
+          "fast_period": 20,
+          "interval": "1m",
+          "slow_period": 50,
+          "start": "2026-01-06T00:00:00.000000Z",
+          "starting_balance": "10000",
+          "symbol": "MSFT"
+        },
+        "created_timestamp": "2026-11-30T17:54:03.701860Z",
+        "id": 1,
+        "result": {
+          "assumptions": {
+            "allocation_percent": 20,
+            "availability": "max(candle end, recorded receipt timestamp)",
+            "execution": "Next eligible completed candle open after signal availability; never signal close",
+            "fees": "0",
+            "liquidity": "Whole order filled at recorded open; no spread, market impact or liquidity model",
+            "long_only": true,
+            "mode": "BACKTEST \u00b7 SIMULATED",
+            "revisions": "First completed revision only; later corrections excluded",
+            "slippage_bps": 0,
+            "whole_shares": true
+          },
+          "input_hash": "2d8ea7efcbd33d827e2fa97724fb710cd8de1d9ab8e8aa5c7bfa0252fbac8ea9",
+          "mode": "BACKTEST \u00b7 SIMULATED",
+          "quality": {
+            "completed_available_by_end": 54,
+            "incomplete_rows_excluded": 0,
+            "later_completed_versions_excluded": 0,
+            "missing_interval_slots": 0,
+            "warmup_before_start": false
+          },
+          "snapshot_max_id": 61,
+          "summary": {
+            "completed_trades": 1,
+            "ending_cash": "9440.000000",
+            "ending_equity": "9440.000000",
+            "fill_count": 2,
+            "max_drawdown_percent": "7.200",
+            "open_quantity": 0,
+            "realized_pl": "-560.000000",
+            "starting_equity": "10000.000000",
+            "total_return_percent": "-5.600",
+            "unrealized_pl": "0.000000",
+            "win_rate_percent": "0"
+          }
+        }
+      },
+      "answer_references": [
+        "account"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "conversation_id": "382998f6f8ff40b98a1355cbbad8ed29",
+    "request_id": "13bdd684-2cb9-4dc8-8a44-49b7966c1f40",
+    "role": "assistant",
+    "content": "1. SMA20 = 98.5 (simulated). 2. SMA50 = 99.4 (simulated). 3. Feed state = unavailable. 4. Latest simulated fill: SELL 4 MSFT @ 110 on 2026-11-30T17:54:41.933456Z. 5. Current simulated cash = 9,440.00 USD. 6. Last backtest ending equity = 9,440.00 USD. All market data and candles are synthetic (data_mode=simulated, source_observation_id=audit-synthetic-msft-*).",
+    "created_at": "2026-11-30T18:01:56.118624Z",
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "status": "complete",
+    "error": null,
+    "context_summary": {
+      "symbol": "MSFT",
+      "market": {
+        "data_mode": "simulated",
+        "data_source": "yahoo_finance",
+        "id": 62,
+        "price": 90,
+        "received_timestamp": "2026-01-06T15:54:00.000000Z",
+        "revision": 1,
+        "source_observation_id": "audit-synthetic-msft-mark",
+        "source_timestamp": "2026-01-06T15:53:59.000000Z"
+      },
+      "indicators": {
+        "candle_complete": true,
+        "candle_interval": "1m",
+        "candle_open_timestamp": "2026-01-06T15:53:00.000000Z",
+        "confirmed": true,
+        "data_mode": "simulated",
+        "data_source": "yahoo_finance",
+        "id": 61,
+        "observation_type": "constructed_candle",
+        "reason": "no_crossover",
+        "received_timestamp": "2026-01-06T15:54:00.000000Z",
+        "revision": 1,
+        "signal": "HOLD",
+        "signal_id": "b1f5e313c5bd633d1a909bbc24c26a5ece4cc64e73f8c785ba59a8f43c78642a",
+        "sma20": 98.5,
+        "sma50": 99.4,
+        "source_observation_id": "audit-synthetic-msft-53",
+        "source_timestamp": "2026-01-06T15:53:59.000000Z",
+        "symbol": "MSFT"
+      },
+      "missing": [
+        "strategy_decisions"
+      ],
+      "account": {
+        "account_id": 1,
+        "assumptions": {
+          "automatic_trading": "separate opt-in SIMULATED strategy, default OFF",
+          "cost_allocation_rounding": "half-even micro-USD; final sale releases all residual basis",
+          "currency": "USD",
+          "execution_model": "manual reference price, immediate whole-order simulated fill",
+          "fees": "0",
+          "leverage": false,
+          "long_only": true,
+          "mode": "SIMULATED",
+          "money_unit": "0.000001 USD",
+          "pending_model": "no cash/share reservation; fixed creation reference price; revalidate on manual execution",
+          "slippage_bps": 0,
+          "whole_shares_only": true
+        },
+        "cash": "9440.000000",
+        "currency": "USD",
+        "equity": "9980.000000",
+        "market_value": "540.000000",
+        "mode": "SIMULATED",
+        "positions": [
+          {
+            "average_entry_price": "100.000000",
+            "cost_basis": "600.000000",
+            "current_price": "90.000000",
+            "manual_quantity": 6,
+            "mark": {
+              "data_mode": "simulated",
+              "data_source": "yahoo_finance",
+              "observation_id": 62,
+              "received_timestamp": "2026-01-06T15:54:00.000000Z",
+              "source_age_seconds": 28346877.117396,
+              "source_timestamp": "2026-01-06T15:53:59.000000Z"
+            },
+            "market_value": "540.000000",
+            "quantity": 6,
+            "strategy_quantity": 0,
+            "symbol": "MSFT",
+            "unrealized_pl": "-60.000000"
+          }
+        ],
+        "realized_pl": "40.000000",
+        "remaining_cost_basis": "600.000000",
+        "starting_cash": "10000.000000",
+        "unpriced_symbols": [],
+        "unrealized_pl": "-60.000000",
+        "valuation_complete": true,
+        "valuation_note": "Last saved source quotes, possibly delayed/stale; not live execution prices",
+        "valued_at": "2026-11-30T18:01:56.117396Z"
+      },
+      "last_backtest": {
+        "configuration": {
+          "candle_type": "constructed_candle",
+          "end": "2026-01-07T00:00:00.000000Z",
+          "fast_period": 20,
+          "interval": "1m",
+          "slow_period": 50,
+          "start": "2026-01-06T00:00:00.000000Z",
+          "starting_balance": "10000",
+          "symbol": "MSFT"
+        },
+        "created_timestamp": "2026-11-30T17:54:03.701860Z",
+        "id": 1,
+        "result": {
+          "assumptions": {
+            "allocation_percent": 20,
+            "availability": "max(candle end, recorded receipt timestamp)",
+            "execution": "Next eligible completed candle open after signal availability; never signal close",
+            "fees": "0",
+            "liquidity": "Whole order filled at recorded open; no spread, market impact or liquidity model",
+            "long_only": true,
+            "mode": "BACKTEST \u00b7 SIMULATED",
+            "revisions": "First completed revision only; later corrections excluded",
+            "slippage_bps": 0,
+            "whole_shares": true
+          },
+          "input_hash": "2d8ea7efcbd33d827e2fa97724fb710cd8de1d9ab8e8aa5c7bfa0252fbac8ea9",
+          "mode": "BACKTEST \u00b7 SIMULATED",
+          "quality": {
+            "completed_available_by_end": 54,
+            "incomplete_rows_excluded": 0,
+            "later_completed_versions_excluded": 0,
+            "missing_interval_slots": 0,
+            "warmup_before_start": false
+          },
+          "snapshot_max_id": 61,
+          "summary": {
+            "completed_trades": 1,
+            "ending_cash": "9440.000000",
+            "ending_equity": "9440.000000",
+            "fill_count": 2,
+            "max_drawdown_percent": "7.200",
+            "open_quantity": 0,
+            "realized_pl": "-560.000000",
+            "starting_equity": "10000.000000",
+            "total_return_percent": "-5.600",
+            "unrealized_pl": "0.000000",
+            "win_rate_percent": "0"
+          }
+        }
+      },
+      "answer_references": [
+        "indicators",
+        "feed",
+        "fills",
+        "account",
+        "last_backtest",
+        "completed_candles"
+      ]
+    }
+  }
+]

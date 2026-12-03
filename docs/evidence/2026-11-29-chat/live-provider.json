@@ -1,0 +1,105 @@
+{
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "status": "complete",
+  "error": null,
+  "answer": "The simulated account records a cash balance of 10,000.000000 USD. No current AAPL price is available: the market feed is disconnected and the quote freshness check indicates no fresh quote (current_quote_fresh: false). The valuation note also states that any saved quotes are possibly delayed/stale and not live execution prices.",
+  "context": {
+    "account": {
+      "account_id": 1,
+      "assumptions": {
+        "automatic_trading": "separate opt-in SIMULATED strategy, default OFF",
+        "cost_allocation_rounding": "half-even micro-USD; final sale releases all residual basis",
+        "currency": "USD",
+        "execution_model": "manual reference price, immediate whole-order simulated fill",
+        "fees": "0",
+        "leverage": false,
+        "long_only": true,
+        "mode": "SIMULATED",
+        "money_unit": "0.000001 USD",
+        "pending_model": "no cash/share reservation; fixed creation reference price; revalidate on manual execution",
+        "slippage_bps": 0,
+        "whole_shares_only": true
+      },
+      "cash": "10000.000000",
+      "currency": "USD",
+      "equity": "10000.000000",
+      "market_value": "0.000000",
+      "mode": "SIMULATED",
+      "positions": [],
+      "realized_pl": "0.000000",
+      "remaining_cost_basis": "0.000000",
+      "starting_cash": "10000.000000",
+      "unpriced_symbols": [],
+      "unrealized_pl": "0.000000",
+      "valuation_complete": true,
+      "valuation_note": "Last saved source quotes, possibly delayed/stale; not live execution prices",
+      "valued_at": "2026-11-29T23:54:42.206183Z"
+    },
+    "ai_decisions": [],
+    "ai_reviews": [],
+    "ai_strategy": {
+      "enabled": 0,
+      "interval": "1m",
+      "symbol": "AAPL"
+    },
+    "answer_references": [
+      "account",
+      "feed",
+      "freshness"
+    ],
+    "captured_at": "2026-11-29T23:54:42.205770Z",
+    "completed_candles": [],
+    "feed": {
+      "market_session": "unknown",
+      "market_session_verified": false,
+      "state": "disconnected"
+    },
+    "fills": [],
+    "freshness": {
+      "current_quote_fresh": false,
+      "fresh_threshold_seconds": 15.0,
+      "stale_threshold_seconds": 120.0
+    },
+    "indicators": null,
+    "interval": "1m",
+    "last_backtest": null,
+    "latest_confirmed_crossover": null,
+    "market": null,
+    "missing": [
+      "market",
+      "indicators",
+      "orders",
+      "fills",
+      "ai_decisions",
+      "strategy_decisions",
+      "last_backtest",
+      "complete_SMA20_SMA50_history"
+    ],
+    "mode": "live",
+    "observations": [],
+    "orders": [],
+    "receipt_age_seconds": null,
+    "retrieval_limits": {
+      "backtests": 1,
+      "decisions": 10,
+      "fills": 20,
+      "history_messages": 12,
+      "observations": 10,
+      "orders": 20,
+      "replay": "Saved database snapshot, not the browser replay cursor.",
+      "scope": "Market/indicators/strategy: selected symbol and interval. Account/orders/fills/latest backtest: whole workstation."
+    },
+    "source_age_seconds": null,
+    "strategy": {
+      "enabled": 0,
+      "interval": "1m",
+      "runtime_error": null,
+      "state": "disabled",
+      "symbol": "AAPL"
+    },
+    "strategy_decisions": [],
+    "symbol": "AAPL"
+  },
+  "scope": "Actual provider request; disposable new simulated account, no Yahoo observations. No orders or main account changes."
+}

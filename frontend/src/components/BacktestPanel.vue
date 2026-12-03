@@ -2,13 +2,14 @@
 import {vRememberPanel} from '../services/panelPreferences.js'
 import CollapsiblePanel from './CollapsiblePanel.vue'
 import MarketChart from './MarketChart.vue'
-import {computed,onUnmounted,ref} from 'vue'
+import {computed,onUnmounted,ref,watch} from 'vue'
 const props=defineProps({symbol:{type:String,required:true},interval:{type:String,required:true}})
 const start=ref(''),end=ref(''),balance=ref('10000'),fast=ref(20),slow=ref(50),candleType=ref('constructed_candle')
 const busy=ref(false),error=ref(''),result=ref(null)
 const chartData=ref(null),chartError=ref(''),chartLoading=ref(false),chartSignals=ref(true),chartFills=ref(true)
 let chartController,chartVersion=0
 let controller,disposed=false
+watch(()=>[props.symbol,props.interval],()=>{error.value=''})
 const currency=value=>value==null?'Unavailable':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(value))
 const percent=value=>value==null?'N/A':Number(value).toFixed(2)+'%'
 const curve=computed(()=>result.value?.equity_curve ?? [])
@@ -20,6 +21,7 @@ const points=computed(()=>{
 })
 async function run(){
  if(busy.value)return
+ const selection=[props.symbol,props.interval]
  busy.value=true;error.value='';result.value=null;chartVersion++;chartController?.abort();chartData.value=null;chartError.value='';chartLoading.value=false
  controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),60000)
  try{
@@ -30,7 +32,7 @@ async function run(){
   if(!response.ok)throw new Error(typeof data.detail==='string'?data.detail:Array.isArray(data.detail)?data.detail.map(e=>e.msg).join('; '):'Backtest request failed')
   if(!data.summary || !Array.isArray(data.equity_curve))throw new Error('Invalid backtest response')
   if(!disposed)result.value=data
- }catch(e){if(!disposed)error.value=e.name==='AbortError'?'Backtest timed out; check saved runs via /api/backtests before retrying.':e.message}
+ }catch(e){if(!disposed&&selection[0]===props.symbol&&selection[1]===props.interval)error.value=e.name==='AbortError'?'Backtest timed out; check saved runs via /api/backtests before retrying.':e.message}
  finally{clearTimeout(timeout);if(!disposed)busy.value=false}
 }
 async function showChart(){

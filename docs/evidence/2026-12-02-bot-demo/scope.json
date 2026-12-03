@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-02",
+  "purpose": "On-demand presentation of AI agreement and simulated accounting without waiting for live crossovers",
+  "market_data": "synthetic",
+  "model_responses": "scripted; no real provider calls",
+  "main_account_behavior": "demo route has no main database access; live automation remains independently configured",
+  "runtime": "/private/tmp/marketpulse-demo-20261202",
+  "dependencies": "Reused locked audit venv and node_modules installed November 30; no dependency changes or new install this turn",
+  "report_or_git_actions": "No report edits, commit or push"
+}

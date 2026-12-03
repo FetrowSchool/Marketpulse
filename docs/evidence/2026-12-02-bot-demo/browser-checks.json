@@ -1,0 +1,31 @@
+{
+  "method": "Actual CUA browser checks",
+  "isolated_url": "http://127.0.0.1:5178/",
+  "deployed_url": "http://127.0.0.1:5173/",
+  "checks": {
+    "explicit_start": true,
+    "synthetic_scripted_labels": true,
+    "pause_held_step_8": true,
+    "resume_to_step_12": true,
+    "final_cash": "9440.000000",
+    "final_realized_pl": "-560.000000",
+    "orders": 2,
+    "fills": 2,
+    "restart_to_step_1_cash_10000": true,
+    "close": true,
+    "works_without_feed_or_provider_credentials": true,
+    "works_during_replay": true,
+    "mobile_width": 390,
+    "mobile_document_width": 390,
+    "focused_console_errors": [],
+    "production_demo_completed": true,
+    "main_bot_settings_preserved": true
+  },
+  "database_isolation_evidence": "browser-db-isolation.json",
+  "limitations": [
+    "Model replies scripted; no real provider inference",
+    "22-second animation outlasted an initial approximately 15-second driver wait; subsequent check observed completion",
+    "Demo does not alter the live trading policy"
+  ],
+  "report_unchanged": true
+}

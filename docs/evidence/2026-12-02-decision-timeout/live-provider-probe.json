@@ -1,0 +1,17 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "openrouter",
+  "source": "previously saved real workstation context; diagnostic only, not a fresh recommendation",
+  "source_attempt_id": 3,
+  "timeout_seconds": 20.0,
+  "reasoning": "off",
+  "original_context_chars": 29571,
+  "compact_context_chars": 17556,
+  "no_orders": true,
+  "provider_response": "complete",
+  "json_schema_valid": true,
+  "references_match": true,
+  "decision": "HOLD",
+  "freshness_verified": false,
+  "elapsed_seconds": 3.627
+}

@@ -1,0 +1,16 @@
+
+> marketpulse@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /private/tmp/marketpulse-ai-20261129/frontend
+
+
+ Test Files  15 passed (15)
+      Tests  61 passed (61)
+   Start at  17:30:04
+   Duration  1.23s (environment 67%, tests 20%, import 8%, transform 4%, worker 1%)
+
+    Isolate  15 workers spawned · ~476ms startup each (spawn + environment, per file)
+             at least ~317ms faster with isolate: false — reuses workers across files instead of one per file
+

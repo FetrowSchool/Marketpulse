@@ -1,0 +1,13 @@
+{
+  "environment": "disposable SQLite, fixed synthetic clock, mocked model, no external provider requests",
+  "checks": [
+    "accepted BUY with explanation and exact SMA/timestamp displayed",
+    "no simulated trade execution label",
+    "symbol switch clears prior recommendation",
+    "missing market data renders NO ACTION rejection",
+    "replay disables request button",
+    "return to live permits requests",
+    "panel padding and unavailable-age formatting corrected and visually rechecked"
+  ],
+  "live_model_verified": false
+}

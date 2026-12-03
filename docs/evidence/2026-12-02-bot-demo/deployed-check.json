@@ -1,0 +1,21 @@
+{
+  "health": {
+    "status": "ok",
+    "database": "connected",
+    "version": "0.1.0"
+  },
+  "demo_frame_count": 12,
+  "demo_final_cash": "9440.000000",
+  "live_enabled_preserved": true,
+  "live_configuration": {
+    "id": 1,
+    "enabled": 1,
+    "symbol": "AAPL",
+    "interval": "1m",
+    "updated_timestamp": "2026-12-02T19:10:19.565786Z",
+    "allocation_percent": 20,
+    "fast_period": 20,
+    "slow_period": 50
+  },
+  "live_cash": "7600.000000"
+}

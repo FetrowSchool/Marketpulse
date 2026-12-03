@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { createChartRenderer } from '../services/chartRenderer.js'
+import { captureChartImage } from '../services/chartScreenshot.js'
 import { reliableVolume } from '../services/candleBook.js'
 import {confirmedChartSignals,signalFills} from '../services/chartSignals.js'
 const props = defineProps({ candles: { type: Array, required: true }, symbol: { type: String, required: true },
@@ -49,7 +50,15 @@ watch(() => [props.candles, props.symbol, props.interval, props.loading, props.c
 watch(() => [props.visibleCandles, props.followLatest], () => renderer?.focus?.(props.visibleCandles, props.followLatest))
 watch(() => [props.indicators, props.showIndicators, props.strategyFills,props.showSignals,props.showFills], overlays)
 onUnmounted(() => { observer?.disconnect(); renderer?.remove() })
-defineExpose({ fit: () => renderer?.fit() })
+function capture(metadata){
+ if(!renderer||props.loading||props.error||chartError.value||!props.candles.length||!host.value?.clientWidth||!host.value?.clientHeight)throw Error('Display a loaded chart before analyzing it.')
+ const provenance=[...new Set(props.candles.map(row=>row.data_mode))]
+ // Workspace selection is not data provenance. Never label fixture/recorded bars live.
+ const mode=metadata.mode==='replay'?'replay':provenance.includes('simulated')?'simulated':provenance.includes('recorded')?'recorded':metadata.mode
+ const labels=`Provenance: ${provenance.join('/')} · SMA ${periods.value.fast}/${periods.value.slow}: ${props.showIndicators?'shown where available':'hidden'} · crossover markers: ${props.showSignals?'shown where available':'hidden'} · volume: ${availableVolumes.value?'reliable bars where available':'unavailable'}`
+ return captureChartImage(renderer.capture(),{...metadata,mode,symbol:props.symbol,interval:props.interval,labels})
+}
+defineExpose({ fit: () => renderer?.fit(),capture })
 </script>
 
 <template>

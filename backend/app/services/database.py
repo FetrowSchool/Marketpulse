@@ -67,6 +67,10 @@ class Database:
                 self._upgrade_fill_sources(conn, schema_dir.joinpath("paper_schema.sql").read_text())
                 self._execute_schema(conn, schema_dir.joinpath("strategy_schema.sql").read_text())
                 self._execute_schema(conn, schema_dir.joinpath("backtest_schema.sql").read_text())
+                self._execute_schema(conn, schema_dir.joinpath("ai_schema.sql").read_text())
+                self._execute_schema(conn, schema_dir.joinpath("ai_strategy_schema.sql").read_text())
+                self._execute_schema(conn, schema_dir.joinpath("chat_schema.sql").read_text())
+                self._execute_schema(conn, schema_dir.joinpath("voice_schema.sql").read_text())
                 conn.execute("INSERT OR IGNORE INTO strategy_config(id,enabled,symbol,interval,updated_timestamp) VALUES(1,0,'AAPL','1m',?)",
                              (utc_timestamp(datetime.now(timezone.utc)),))
                 conn.execute("""INSERT OR IGNORE INTO simulated_accounts

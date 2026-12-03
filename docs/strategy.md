@@ -74,3 +74,12 @@ An isolated event-driven historical runner is now implemented; the earlier timin
 helper remains separate from live execution. It uses the shared SMA/crossover/sizing
 functions with configurable periods, first-completion historical events and next-eligible
 open fills. It cannot change the live account. See [backtesting.md](backtesting.md).
+
+
+## Independent AI-assisted mode
+
+The [AI agreement bot](ai-trading.md) shares this strategy's signal and paper-execution
+implementation but has its own persisted configuration, signal scope and owned positions.
+Disabling SMA-only automation does not cancel AI decisions, or vice versa. Both may share
+the simulated account; account changes invalidate pending AI approval. Neither falls back
+to the other when disabled or unsuccessful.

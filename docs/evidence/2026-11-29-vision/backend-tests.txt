@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/marketpulse-ai-20261129/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collected 291 items
+
+tests/test_ai_decisions.py .............................                 [  9%]
+tests/test_ai_strategy.py ................                               [ 15%]
+tests/test_backtests.py .......................                          [ 23%]
+tests/test_chat.py .................                                     [ 29%]
+tests/test_database.py ...................                               [ 35%]
+tests/test_feed_reconnect.py ....                                        [ 37%]
+tests/test_health.py ....                                                [ 38%]
+tests/test_indicators.py ...........                                     [ 42%]
+tests/test_market_api.py .............                                   [ 46%]
+tests/test_market_processing.py .............................            [ 56%]
+tests/test_market_service.py ..................                          [ 62%]
+tests/test_market_socket.py ................                             [ 68%]
+tests/test_paper_account.py ............................                 [ 78%]
+tests/test_reference_verification.py .........                           [ 81%]
+tests/test_replay.py ....................                                [ 87%]
+tests/test_strategy.py ................                                  [ 93%]
+tests/test_verification_probe.py ..                                      [ 94%]
+tests/test_vision.py .................                                   [100%]
+
+=============================== warnings summary ===============================
+../../marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /private/tmp/marketpulse-ai-20261129-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 291 passed, 1 warning in 22.39s ========================

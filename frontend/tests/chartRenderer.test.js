@@ -121,3 +121,11 @@ it('selects signals on marker hover or candle click and removes handlers cleanly
  expect(h.onSignalSelect).toHaveBeenLastCalledWith(null)
  h.renderer.remove();expect(h.chart.unsubscribeClick).toHaveBeenCalled();expect(h.chart.unsubscribeCrosshairMove).toHaveBeenCalled()
 })
+
+it('captures current rendered panes including top-layer markers without changing zoom',()=>{
+ const h=harness(),canvas={width:800,height:500}
+ h.chart.takeScreenshot=vi.fn(()=>canvas)
+ expect(h.renderer.capture()).toEqual({canvas,range:{from:1,to:2}})
+ expect(h.chart.takeScreenshot).toHaveBeenCalledWith(true,false)
+ expect(h.scale.fitContent).not.toHaveBeenCalled()
+})

@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30",
+  "branch": "codex/experimental",
+  "head": "9d1d3d381062e1f74aa79706c82f3821ea9fdc28",
+  "backend": {
+    "passed": 309,
+    "failed": 0,
+    "warnings": 1,
+    "seconds": 23.41
+  },
+  "frontend": {
+    "passed": 87,
+    "failed": 0,
+    "files": 20,
+    "seconds": 1.38
+  },
+  "production_build": {
+    "passed": true,
+    "modules": 42,
+    "milliseconds": 555
+  },
+  "source_files_compared": 122,
+  "source_matches": true,
+  "report_unchanged": true,
+  "commit_or_push_performed": false,
+  "current_part_4_3_hosted_ci_run": false,
+  "required_verification_gaps": [
+    "Complete actual-market crossover plus real model agreement and automatic fill",
+    "Independent spoken-content/physical-mute verification beyond prior user-confirmed audible reply"
+  ],
+  "unresolved_dependency_advisories": {
+    "moderate": 4,
+    "scope": "transitive development dependencies"
+  }
+}

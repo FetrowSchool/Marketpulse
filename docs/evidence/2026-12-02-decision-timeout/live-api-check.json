@@ -1,0 +1,13 @@
+{
+  "id": 4,
+  "status": "rejected",
+  "decision": null,
+  "reason": "market_or_account_context_changed",
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "execution_enabled": false,
+  "requested_at": "2026-12-02T19:56:46.277816Z",
+  "provider_json_received": true,
+  "elapsed_seconds": 3.465,
+  "decision_reasoning": "off"
+}

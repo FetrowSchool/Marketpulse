@@ -1,0 +1,17 @@
+
+> marketpulse@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /private/tmp/marketpulse-ai-20261129/frontend
+
+
+ Test Files  20 passed (20)
+      Tests  81 passed (81)
+   Start at  23:46:32
+   Duration  2.19s (environment 63%, tests 20%, import 13%, transform 3%, worker 2%)
+
+Environment  jsdom was created 20 times · 9.47s total, 63% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

@@ -1,0 +1,24 @@
+{
+  "runs": 3,
+  "same_input_hash": true,
+  "same_result_at_same_snapshot": true,
+  "first_vs_second_same_performance": true,
+  "first_snapshot": 61,
+  "later_snapshot": 62,
+  "snapshot_difference_reason": "An explicitly synthetic valuation quote was added between browser runs; candles and performance did not change",
+  "summary": {
+    "completed_trades": 1,
+    "ending_cash": "9440.000000",
+    "ending_equity": "9440.000000",
+    "fill_count": 2,
+    "max_drawdown_percent": "7.200",
+    "open_quantity": 0,
+    "realized_pl": "-560.000000",
+    "starting_equity": "10000.000000",
+    "total_return_percent": "-5.600",
+    "unrealized_pl": "0.000000",
+    "win_rate_percent": "0"
+  },
+  "fill_count": 2,
+  "account_cash_units": 9440000000
+}

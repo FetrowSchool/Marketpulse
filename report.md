@@ -1,4 +1,4 @@
-# MarketPulse — Assignment 4, Part 4.2
+# MarketPulse — Assignment 4, Part 4.3
 
 ## Repository information
 
@@ -7,63 +7,88 @@ Project: MarketPulse — Live Market Workstation
 * Submitted Commit: [ae3f7422dfd63587040945438f9ef65aaeda4275](https://github.com/FetrowSchool/Marketpulse/commit/ae3f7422dfd63587040945438f9ef65aaeda4275)
 
 
-## Project overview
+## Configuration
 
-For part 2, I exapnded the app by adding technical indicators, simulated trading, and historical backtesting. The app still uses  ue 3, FastAPI, and SQLite while building on the market-data dashboard developed in Part 4.1. The goal of this part was to allow the application to interpret market trends, generate trading signals, and evaluate the results of a trading strategy.
+The app uses a Vue frontend, FastAPI backend, and SQLite database running locally. OpenRouter provides the text-based AI models used for market decisions and chatbot functionality, while OpenAI provides the audio integration. For startup instructions, database initialization, and configuration details, refer to the project’s README.
 
-## technical indicators
+For part 2, I exapnded the app by adding technical indicators, simulated trading, and historical backtesting. The app still uses ue 3, FastAPI, and SQLite while building on the market-data dashboard developed in Part 4.1. The goal of this part was to allow the application to interpret market trends, generate trading signals, and evaluate the results of a trading strategy.
 
-The app includes two simple moving averages:
+## Implementation
 
-* SMA(20), which calculates the average closing price of the previous 20 candles.
-* SMA(50), which calculates the average closing price of the previous 50 candles.
+1. AI Decision Support
 
-Both indicators are displayed on the candlestick chart.
-
-The application detects crossovers between the two moving averages to generate BUY and SELL signals. A BUY signal occurs when SMA(20) crosses above SMA(50), while a SELL signal occurs when SMA(20) crosses below SMA(50).
-
-## Simulated trading 
-
-MarketPulse includes a simulated trading account with a starting balance of $10,000.
-
-The application tracks:
-
-* Available cash
-* Open positions
-* Orders and fills
-* Average purchase price
-* Realized profit/loss
-* Unrealized profit/loss
-* Total account equity
-* Trading history
-
-The automated strategy uses confirmed SMA crossover signals to make simulated trading decisions.
-
-When a BUY signal occurs, the strategy uses up to 20% of available cash toward purchasing shares. When a SELL signal occurs, it attempts to sell based on expected profit margins.
+Implemented an AI decision feature that provides BUY, SELL, or HOLD recommendations. The backend supplies the model with, saved market prices and completed candles, short and long SMA values, market feed status and data freshness, simulated account balances and positions. Responses are validated before being displayed. The decision support panel provides an explanation alongside all recommendations.
 
 
-## Design Decisions
+2. Decision Audit Trail
 
-I separated market data processing from the frontend so the backend could manage external connections, database storage, and WebSocket communication independently. I also chose to preserve previous observation revisions rather than overwriting them. This helps show historical replay and provides a foundation for Part 4.2. 
+Added SQLite persistence for AI trading decisions and their validation results.
 
-## Historic backtesting
+The audit trail records:
+* AI decision attempts.
+* Model recommendations and explanations.
+* Validation results.
+* Agreement or disagreement with the SMA strategy.
+* Links to resulting simulated orders and fills.
 
-The application includes a backtesting system that evaluates the SMA crossover strategy using historical market data. The backtesting engine processes historical candles and generates simulated trades based on confirmed crossover signals.
+Persistent identifiers help prevent duplicate execution following reconnections or restarts. This makes it possible to review why a trade occurred or why the system decided not to trade.
 
-Backtesting results include:
+3. Workstation Chatbot
 
-* Starting and ending account equity
-* Total return
-* Number of trades
-* Win rate
-* Maximum drawdown
-* Trade history
-* Equity curve
+Implemented a chatbot that retrieves information from the existing workstation.
 
+Its available context includes:
+* Market information and saved observations.
+* SMA indicators and strategy decisions.
+* Simulated account balances and positions.
+* Trade history.
+* Backtesting summaries.
 
-## limitations
+Conversations are saved, and the interface displays retrieved context so users can understand what information supports an answer.
 
-The SMA crossover strategy relies on historical price trends and cannot guarantee profitable trading decisions. Backtesting performance also depend on the availability of historical market data. 
+4. Chart-Image Interpretation
+
+Added an Analyze Chart feature that captures the displayed chart and sends the actual image to a vision-capable AI model. The model interprets visible market patterns, SMA relationships, crossover markers, and trading volume. The app displays the captured image alongside the model’s interpretation. 
+
+5. Live Voice
+
+Implemented real-time voice interaction using OpenAI’s native audio capabilities through WebRTC.
+
+The feature supports:
+* Microphone input.
+* Real-time spoken responses.
+* Live conversational interaction.
+* Session limits and cleanup.
+* Read-only workstation context.
+
+Permanent API credentials remain on the backend. Voice interactions cannot execute trades.
+
+## MVC
+
+The app has separate responsibilities across its frontend, backend, and database.
+
+Model: FastAPI services handle market information, SMA calculations, AI requests, response validation, simulated trading, and database operations.
+
+View: The Vue frontend displays AI recommendations, automated trading status, audit history, chatbot conversations, chart interpretations, and voice controls.
+
+Controller: Backend API endpoints coordinate requests between the frontend, AI providers, trading services, and SQLite persistence.
+
+## AI Disclosure and Evidence Log
+
+AI tools were used throughout development to assist with implementation, debugging, testing, and documentation. The project includes AI-USE.md, which documents the coding agents, editors, and models used during development.
+
+One revised approach involved increasing the chatbot’s response window after seeing that longer responses could be cut off. The response window was adjusted without changing the limits used for trading decisions.
+
+Other corrections included improving screenshot labels for simulated and recorded data and clearing backtest errors when switching between symbols.
+
+## Limitations
+
+Part 4.3 completes the AI-assisted interaction portion of the MarketPulse workstation. The app now combines market data, SMA-based indicators, simulated trading, backtesting, AI decision support, automated trading safeguards, conversational assistance, chart-image interpretation, and live voice interaction.
+
+Several limitations remain:
+* Market-data availability depends on market hours.
+* AI recommendations depend on model availability and the quality of available market observations.
+* Historical backtesting does not guarantee future performance.
 
 ## Project Files and Documentation
 
@@ -83,18 +108,12 @@ The SMA crossover strategy relies on historical price trends and cannot guarante
 
 ### Verification evidence
 
-- [Test Summary](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/summary.json)
-- [Backend Test Output](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/backend.log)
-- [Frontend Test Output](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/frontend.log)
-- [Production Build Output](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/build.log)
-- [SMA Expected/Actual Reference Values](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/sma-reference.json)
-- [Browser Workflow Results and Revised Approaches](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/browser-checks.json)
-- [Crossover, Simulated Fill, and Account Screenshot](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/browser-chart-crossover.jpg)
-- [Backtest Results, Equity Curve, and Trade History Screenshot](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/browser-backtest-panel.jpg)
-- [Backtest Calculation and Trade Data](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/browser-backtest-result.json)
-- [Simulated Account, Orders, and Fills Evidence](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/browser-final-account.json)
-- [Local CI Configuration Check](https://github.com/FetrowSchool/Marketpulse/blob/codex/part-2/docs/evidence/2026-11-16/ci-local-validation.log)
+- **Latest automated checks (December 2, 2026; isolated source copy):** 344 backend tests passed with one Starlette/httpx deprecation warning; 130 frontend tests passed; the Vite production build succeeded. SHA-256 comparison found all 122 tested source/configuration files matched the workspace at verification time. See [backend output](docs/evidence/2026-12-02-advisory/backend-tests.txt), [frontend output](docs/evidence/2026-12-02-advisory/frontend-tests.txt), [production build output](docs/evidence/2026-12-02-advisory/frontend-build.txt), and [source hash comparison](docs/evidence/2026-12-02-advisory/source-hashes.json).
+- **Mocked browser workflow:** advisory fallback, timeout, and decision-only retry were exercised using actual saved Yahoo observations with mocked vision and decision responses. The temporary account remained at $10,000 with no orders, fills, or positions. See [browser verification summary](docs/evidence/2026-12-02-advisory/browser-verification.json), [request trace](docs/evidence/2026-12-02-advisory/browser-request-trace.json), [fallback screenshot](docs/evidence/2026-12-02-advisory/browser-fallback.jpg), and [stale-data advisory screenshot](docs/evidence/2026-12-02-advisory/browser-stale-advice.jpg).
+- **Real-provider browser observation:** a captured chart image was sent to OpenRouter vision and a subsequent advisory request returned an accepted model HOLD for saved AAPL data. The recorded result carries stale/delayed and feed-unavailable warnings; it was advisory only, not eligible for trading, and did not execute an order. See [real browser result](docs/evidence/2026-12-02-advisory/live-browser-result.json) and [browser screenshot](docs/evidence/2026-12-02-advisory/live-browser-advice.jpg).
+- **Earlier Part 4.2 reference checks:** [November 16 test summary](docs/evidence/2026-11-16/summary.json), [SMA reference values](docs/evidence/2026-11-16/sma-reference.json), [browser workflow results](docs/evidence/2026-11-16/browser-checks.json), [crossover and simulated fill screenshot](docs/evidence/2026-11-16/browser-chart-crossover.jpg), and [backtest results and equity curve](docs/evidence/2026-11-16/browser-backtest-panel.jpg).
+- **CI scope:** the local GitHub Actions workflow is configured, but no hosted GitHub Actions run for the uncommitted Part 4.3 changes is evidenced here. The last documented hosted run applies to the earlier committed Part 4.2 version.
 
 ## Demonstration Recording
 
-Link: https://drive.google.com/file/d/1mtA1E1iMbHI_tH8n0QIRpcC_Jrs9hAi0/view?usp=sharing
+Link: https://drive.google.com/file/d/1iWFVoMkykX7rrght4w5eaGj-XIMnlO5T/view?usp=sharing

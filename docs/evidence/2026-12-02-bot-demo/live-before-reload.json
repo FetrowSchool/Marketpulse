@@ -1,0 +1,55 @@
+{
+  "enabled": true,
+  "configuration": {
+    "id": 1,
+    "enabled": 1,
+    "symbol": "AAPL",
+    "interval": "1m",
+    "updated_timestamp": "2026-12-02T19:10:19.565786Z",
+    "allocation_percent": 20,
+    "fast_period": 20,
+    "slow_period": 50
+  },
+  "state": "enabled",
+  "error": null,
+  "last_decision": {
+    "id": 26,
+    "decision_key": "evaluation:sma20-50-ai-agreement-v1:AAPL:1m:101152",
+    "scope": "sma20-50-ai-agreement-v1:AAPL:1m",
+    "signal_id": null,
+    "candle_id": 101152,
+    "status": "revision_ignored",
+    "reason": "historical_revision_not_reexecuted",
+    "quantity": 0,
+    "execution_observation_id": null,
+    "order_id": null,
+    "fill_id": null,
+    "created_timestamp": "2026-12-02T19:26:01.234085Z",
+    "updated_timestamp": "2026-12-02T19:26:01.234085Z",
+    "execution_price": null,
+    "account_state": null
+  },
+  "latest_ai_review": null,
+  "cash": "7600.000000",
+  "positions": [
+    {
+      "strategy_quantity": 0,
+      "manual_quantity": 200,
+      "symbol": "AAPL",
+      "quantity": 200,
+      "average_entry_price": "12.000000",
+      "cost_basis": "2400.000000",
+      "current_price": "351.690000",
+      "market_value": "70338.000000",
+      "unrealized_pl": "67938.000000",
+      "mark": {
+        "observation_id": 101615,
+        "data_source": "yahoo_finance",
+        "data_mode": "delayed",
+        "source_timestamp": "2026-12-02T19:26:29.000000Z",
+        "received_timestamp": "2026-12-02T19:26:30.167426Z",
+        "source_age_seconds": 1.872677
+      }
+    }
+  ]
+}

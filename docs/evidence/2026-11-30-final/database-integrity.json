@@ -1,0 +1,30 @@
+{
+  "sqlite_backup": true,
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "all_tables_preserved_after_two_initializations": true,
+  "table_hashes": {
+    "accounting_schema_version": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+    "ai_decisions": "84fc5ecde2008cb245beb6dd38084a6313778b412ebcdf85d76d3e36d3cb95e0",
+    "ai_strategy_config": "f4ea255ead6edafcbbe6609e71ad26cb2d0e1da9e93d3fde070b5fde767f4ea0",
+    "ai_strategy_reviews": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "backtest_runs": "9194e85f8fda5fdb4681281350dfe2fd98de8c7962c4ce7a210e47d7635eac42",
+    "backtest_schema_version": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+    "chat_conversations": "d6110968cb2cf0a245617ccf8f14521c47d2bbebae7d8e36a971ab7094771fed",
+    "chat_messages": "95de629a11d76572052bce1e1ac5ba3f661ddbefe86dd9c298e5a7e0683f29ea",
+    "observations": "175df936b9e14626e617e1c9379777d23380ef948c039d86108a7dbe50a3020f",
+    "paper_fills": "72015b6b143c3b8decae821a77ec3e5469a3bb9e5ec445777adc53a7b9459336",
+    "paper_orders": "94ccf1d65173b71d26754456688932f7c9bd6d2cfe3a6206cbfc710d13fb68b8",
+    "paper_positions": "a26b2e72bbcb9d6e982cfaa662c0f9fbc82ace61f467604c9b2af71b82ee19be",
+    "schema_version": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+    "simulated_accounts": "b2efad6820ab464b2c19e0adc546053d3787313adce3fbc87341c69e3b518acd",
+    "strategy_config": "0517c0e023d44df8333ce8d3887533ae39a0572d84858aa7e37adc0b0a640f1f",
+    "strategy_decisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "strategy_order_links": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "strategy_positions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "strategy_schema_version": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+    "strategy_scopes": "0edd444bf24f34bbd365f3a9e549a05d2d891a593b22d1e4adc6e22b966a327a",
+    "strategy_signals": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "voice_sessions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fixture": "isolated new simulated account, no market observations",
+  "observed": [
+    "Live Voice panel rendered",
+    "Start Conversation reached microphone permission requesting",
+    "native Codex app UI unavailable to automation",
+    "source refresh reset pending permission state"
+  ],
+  "model_access_http_status": 200,
+  "native_webrtc_signaling_verified": false,
+  "microphone_to_model_verified": false,
+  "model_audio_to_browser_verified": false,
+  "remaining": "User/browser microphone authorization and actual spoken input/output verification"
+}

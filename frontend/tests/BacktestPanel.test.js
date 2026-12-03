@@ -24,6 +24,16 @@ it('shows loading then insufficient-data errors without affecting account endpoi
  expect(wrapper.get('[role="alert"]').text()).toContain('Insufficient')
  expect(wrapper.get('button').element.disabled).toBe(false)
  expect(fetch.mock.calls.every(([url])=>url==='/api/backtests')).toBe(true)
+ await wrapper.setProps({symbol:'MSFT'})
+ expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+})
+it('does not show an old selection failure under a newly selected symbol',async()=>{
+ let resolve;vi.stubGlobal('fetch',vi.fn(()=>new Promise(r=>resolve=r)))
+ await form();await wrapper.get('form').trigger('submit')
+ await wrapper.setProps({symbol:'MSFT',interval:'1m'})
+ resolve({ok:false,json:async()=>({detail:'Insufficient AAPL history'})});await flushPromises()
+ expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+ expect(wrapper.get('button').element.disabled).toBe(false)
 })
 it('renders actual completed trades separately from fills',async()=>{
  vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>({...result,summary:{...result.summary,completed_trades:1,fill_count:2},fills:[{side:'BUY',quantity:16,price:'125',timestamp:'2026-01-01',signal_candle_id:51,candle_id:52}],trades:[{quantity:16,entry_price:'125',exit_price:'90',entry_timestamp:'2026-01-01',exit_timestamp:'2026-01-02',realized_pl:'-560'}]})})))

@@ -1,0 +1,16 @@
+{
+  "mocked_browser_verification": true,
+  "vision_requests": 1,
+  "decision_requests": 2,
+  "fresh_retry_id_differs": true,
+  "image_preserved": true,
+  "timeout_message_and_retry_button_visible": true,
+  "retry_result": "stale_or_delayed_market_data",
+  "isolated_account_cash": "10000.000000",
+  "isolated_account_counts": {
+    "paper_orders": 0,
+    "paper_fills": 0,
+    "paper_positions": 0
+  },
+  "console_errors_observed": []
+}

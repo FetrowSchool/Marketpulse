@@ -1,0 +1,4 @@
+{
+  "git_diff_check": "Interrupted after stalled local Git-object read; no success claimed",
+  "direct_changed_source_trailing_whitespace": []
+}

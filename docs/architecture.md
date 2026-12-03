@@ -25,7 +25,7 @@ flowchart LR
 
 | Component | Responsibility |
 | --- | --- |
-| backend/app/main.py | Lifespan startup/shutdown for database, socket hub and market service |
+| backend/app/main.py | Lifespan database initialization, market/socket tasks, AI agreement worker and voice cleanup worker |
 | services/yahoo_stream.py | Pinned yfinance adapter and one upstream subscription set |
 | services/normalization.py | Preserve original provider fields, UTC times and fallback observation identity |
 | services/market_data.py | Shared transport/reconnects; independent per-symbol repositories and freshness |
@@ -56,8 +56,8 @@ this restores last-known values without pretending a new provider observation oc
 The selected request generation prevents queued old-symbol frames from mixing stocks.
 
 Protocol details, delivery guarantees, limits and close codes are in
-[websockets.md](websockets.md). Part4.2 indicators, simulated trading and backtesting are described below. AI/audio,
-automatic gap replay and a multi-process message broker remain unimplemented.
+[websockets.md](websockets.md). Part4.2 indicators/trading/backtesting and Part4.3 AI/voice
+paths are described below. Automatic gap replay and a multi-process broker remain unimplemented.
 
 
 The chart receives backend-constructed OHLC, not raw prices reaggregated in Vue.
@@ -251,3 +251,85 @@ production endpoints. See browser-test-cases.md and testing-2026-11-16.md.
 
 Mode-specific candle book → backend indicator records → exact-revision scoped marker adapter → Lightweight Charts markers and details. Backtest result → read-only /api/backtests/{id}/chart → separate recorded chart; live account and workspace remain isolated.
 See [marker behavior and verification](chart-signals.md).
+
+
+## Part 4.3 explicit AI recommendations
+
+VisionPanel → /api/ai/decision worker (advisory policy) → AIDecisions snapshot/reservation → OpenRouter HTTPS → reference validation and context warnings → ai_decisions audit → recommendation UI. The same service uses strict validation/context recheck when called by the automatic strategy. Manual advice never authorizes an order. Provider status is configuration only.
+See [AI decision contract](ai-decisions.md).
+
+
+## AI-assisted simulated execution
+
+Market commit → shared completed-candle SMA detector → AI-scoped persisted crossover →
+background AI decision request → strict context validation → persistent agreement review →
+later fresh observed quote → existing paper execution transaction → account and audit state.
+The market callback never waits on provider HTTP. `/api/ai-strategy/status` and `/config`
+are thin wrappers; the collapsible Vue AITradingPanel polls status and explicitly opts in.
+The decision-support API remains recommendation-only. SMA-only configuration and ownership
+remain independent. Replay/backtests do not call the AI worker. See [AI trading](ai-trading.md).
+
+## Grounded chat
+
+Vue ChatPanel → POST `/api/ai/chat` → Chat read snapshot → existing market/indicator/account
+services plus bounded SQLite history queries → shared OpenRouter text adapter → local JSON
+and reference validation → persisted assistant message → answer with transparent context.
+The model receives no action tools. Chat writes only conversation/message tables; it does
+not call either strategy's execution path. GET `/api/ai/chat/{id}` restores saved history.
+[Retrieval scopes, model boundaries and failure handling](chat.md).
+
+## Chart vision
+
+Main MarketChart → Lightweight Charts screenshot with marker primitives → bounded labeled
+PNG → VisionPanel preview → POST `/api/ai/vision` → streaming body-size guard → Pillow decode/
+validation/metadata stripping → catalog image-capability check → shared OpenRouter transport
+with actual image content → plain-text interpretation. No market/account lookup or writes,
+chat history or trading execution are in this path. [Design and limits](vision.md).
+
+## Live Voice
+
+VoicePanel → reusable liveVoice transport → getUserMedia/RTCPeerConnection → backend
+`/api/voice/sessions` → OpenAI `/v1/realtime/calls` → SDP answer → direct WebRTC audio.
+The oai-events data channel carries native speech events and one read-only tool. Tool requests
+call `/api/voice/context`, which retrieves the session's saved selection via existing snapshot
+services. `/sessions/heartbeat` and `/sessions/end` maintain lifecycle. Server expiry, shutdown
+and restart recovery call the documented provider hangup endpoint. No text-only audio fallback.
+[Credential boundary and verification gaps](voice.md).
+
+## Unified chart analysis and decision UI
+
+VisionPanel now owns the combined **Chart Analysis & Decision** workflow:
+capture → POST `/api/ai/vision` → complete image interpretation → POST `/api/ai/decision`
+→ separately displayed advisory recommendation, data warnings or application HOLD fallback. Both existing backend
+services remain independent. The second request reads a new market/account snapshot; it
+does not treat the vision response as verified data. Selection generation guards prevent
+late replies from advancing the wrong symbol/interval, and decision-only retry preserves
+idempotency without repeating image inference. Replay advice is explicitly saved-backend
+context, not cursor state; unmatched recorded/synthetic captures skip that stage. Manual
+requests use advisory policy; automatic strategy calls retain strict validation and reject
+any advisory result before order eligibility.
+The former standalone decision panel is removed from the dashboard. Neither endpoint
+executes orders; AI bot automation remains its separate opt-in pipeline.
+
+## Current integration boundaries
+
+The post-commit callback publishes market rows, then invokes the independent SMA-only
+and AI-agreement strategy listeners. Only the latter's worker calls the decision API's
+service; neither chatbot, vision nor voice can submit orders. Live/replay frontend books
+remain separate. Backtesting uses its own event/account state and result table.
+
+ChatProvider specializes the shared OpenRouter transport with a 6,000-token budget;
+OpenRouter decision requests retain 1,500. Both enforce configured timeouts and byte limits.
+MarketChart screenshot metadata now includes candle provenance and preserves simulated,
+recorded and replay labels even when the workspace selector is Live. Backtest selection
+changes clear obsolete errors without relabeling an existing saved result.
+[November 30 audit and evidence boundaries](part-4.3-review.md).
+
+## Isolated bot presentation
+
+AITradingPanel → AITradingDemo → POST `/api/ai-strategy/demo` → temporary SQLite and
+synthetic observations → existing candle/indicator/AI-validation/agreement/paper services
+with explicit demo-only policies → finite timeline response → animated independent chart
+and demo account. The model adapter supplies labeled scripted responses, with no network
+or credentials. This route never receives the main database or publishes market events.
+Live bot configuration, account and chart remain independent. See [demo rules](ai-trading.md#on-demand-bot-demo).

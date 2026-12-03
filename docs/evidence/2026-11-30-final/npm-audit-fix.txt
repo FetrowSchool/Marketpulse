@@ -1,0 +1,37 @@
+
+up to date, audited 149 packages in 894ms
+
+30 packages are looking for funding
+  run `npm fund` for details
+
+# npm audit report
+
+glob  9.0.0 - 13.0.7
+Severity: moderate
+Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+Depends on vulnerable versions of minimatch
+fix available via `npm audit fix`
+node_modules/glob
+  js-beautify  >=1.14.9
+  Depends on vulnerable versions of editorconfig
+  Depends on vulnerable versions of glob
+  node_modules/js-beautify
+
+minimatch  7.0.0 - 11.0.0
+Severity: moderate
+minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+fix available via `npm audit fix`
+node_modules/minimatch
+  editorconfig  1.0.3 - 3.0.2
+  Depends on vulnerable versions of minimatch
+  node_modules/editorconfig
+
+4 moderate severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.

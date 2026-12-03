@@ -1,0 +1,8 @@
+{
+  "tracked_prohibited_paths": [],
+  "configured_key_value_matches_in_nonignored_files": [],
+  "common_key_pattern_files": [],
+  "scope": "Current tracked and unignored files; exact configured keys plus common token patterns; not exhaustive historical content scan",
+  "report_sha256": "be6ab4f0d6665a42fabcf3db9a16e4b07b78864c06b1fec5ef0151430fe5cc79",
+  "workflow_matches_hosted_head": true
+}

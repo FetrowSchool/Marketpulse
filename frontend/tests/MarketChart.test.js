@@ -1,11 +1,28 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { candle } from './chartFixture.js'
-const mocks = vi.hoisted(() => ({ apply: vi.fn(), fit: vi.fn(), remove: vi.fn() }))
+const mocks = vi.hoisted(() => ({ apply: vi.fn(), fit: vi.fn(), remove: vi.fn(), capture:vi.fn(()=>({canvas:{}})), screenshot:vi.fn((shot,metadata)=>({image:'mock-image',metadata})) }))
 vi.mock('../src/services/chartRenderer.js', () => ({ createChartRenderer: () => mocks }))
+vi.mock('../src/services/chartScreenshot.js', () => ({captureChartImage:mocks.screenshot}))
 import MarketChart from '../src/components/MarketChart.vue'
 let wrapper
 afterEach(() => { wrapper?.unmount(); vi.clearAllMocks() })
+it.each([
+ ['live',['simulated'],'simulated'],
+ ['live',['recorded'],'recorded'],
+ ['live',['delayed'],'live'],
+ ['live',['live','simulated'],'simulated'],
+ ['replay',['simulated'],'replay'],
+])('captures %s workspace with %j provenance as %s', (workspace,modes,expected)=>{
+ wrapper=mount(MarketChart,{props:{symbol:'AAPL',interval:'1m',candles:modes.map(data_mode=>candle({data_mode}))}})
+ const host=wrapper.get('[data-testid="chart-canvas"]').element
+ Object.defineProperties(host,{clientWidth:{value:1000},clientHeight:{value:600}})
+ const shot=wrapper.vm.capture({mode:workspace,source:'yahoo_finance',feed_status:'unavailable'})
+ expect(shot.metadata.mode).toBe(expected)
+ expect(shot.metadata.labels).toContain(`Provenance: ${modes.join('/')}`)
+ expect(shot.metadata.feed_status).toBe('unavailable')
+ expect(mocks.capture).toHaveBeenCalledOnce()
+})
 describe('reusable chart component', () => {
   it('renders unavailable volume honestly and forwards revisions to the renderer', async () => {
     wrapper = mount(MarketChart, { props: { symbol: 'AAPL', interval: '1m', candles: [candle()] } })

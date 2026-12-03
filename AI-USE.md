@@ -280,3 +280,186 @@ installed Lightweight Charts5.2.1 typings were inspected. Existing locked depend
 no new AI APIs, editors, models or subagents. Tests used an isolated source copy and disposable
 fixture DB; no user-account test trades. Setup race/listener failures and final passing results
 are disclosed in docs/chart-signals.md. No report.md edit, commit/push or Part4.3 work.
+
+
+## November 29, 2026 — Part 4.3 recommendation API
+
+Codex desktop using GPT-6 Astra (model identified by this session) inspected the repository,
+implemented OpenRouter decision support, validation/persistence/UI and deterministic tests.
+Tools: shell/Python file edits, pytest, Vitest/Vite, official OpenRouter documentation via web
+search. No subagents or new runtime dependencies. The OpenAI key skill was inspected but
+excluded because the user specified OpenRouter; no OpenAI key setup was performed.
+OpenRouter application model/key remain unconfigured; no real model output is claimed.
+Fresh locked dependencies were installed in a disposable source/environment because prior
+temporary runtimes had expired and workspace Python reads stalled. Mocked-provider results
+are not live-provider evidence. No AI order execution, chatbot, vision or audio was added.
+
+November29 follow-up used CUA browser automation with a disposable mocked-provider fixture
+and visible synthetic-data banner. Corrected two observed presentation issues, reran full
+pytest/Vitest/build, and saved screenshots/checks. No real model request or user-account
+trade occurred. Same Codex/GPT-6 Astra agent; no additional model/provider was used.
+
+November29 credential follow-up: local OpenRouter configuration is now present in ignored
+backend/.env. Real requests to nvidia/nemotron-3-ultra-550b-a55b:free were attempted twice
+with explicitly synthetic test context; completion returned HTTP401 "User not found."
+Model-list/auth-key diagnostic GETs returned200. No successful model response or live-market
+recommendation is claimed. Sanitized evidence is in docs/evidence/2026-11-29-ai/live-provider-probe.json
+(relative to repository root). The tracked env example contains blank key/model placeholders.
+
+
+November29 — successful retry after user updated local credentials: one real OpenRouter
+request to nvidia/nemotron-3-ultra-550b-a55b:free returned HTTP200 and a HOLD response.
+The response passed the required structured JSON validation, with matching symbol,
+market timestamp and SMA values. Input was an explicitly labeled synthetic fixture;
+this verifies provider access and prompt-requested JSON for this request, not live-market
+recommendation quality or native JSON-schema support. No orders executed, secrets printed,
+commits/pushes or report changes. Latest sanitized result: docs/evidence/2026-11-29-ai/live-provider-probe.json
+(path relative to repository root). Previous401 failures remain documented above.
+
+
+November29 — automatic AI-assisted simulated trading: Codex with GPT-6 Astra implemented
+the agreement controller, audit schema, Vue panel, deterministic tests and documentation.
+Used local shell/Python tooling and pytest/Vitest/Vite in an isolated dependency environment.
+Model responses for this stage were mocked; no additional live provider call or automatic
+trade in the user's account was made. Prior OpenRouter contract-probe evidence remains
+separate. No chatbot, vision, audio, commit/push or report changes were made.
+
+November29 — grounded chatbot: Codex/GPT-6 Astra implemented the read-only chat service,
+shared provider transport, SQLite conversation schema, Vue panel, tests and documentation.
+Tools: shell/Python and pytest/Vitest/Vite in the source-matched isolated dependency copy.
+Deterministic model responses were mocked. One real OpenRouter chat response from
+nvidia/nemotron-3-ultra-550b-a55b:free was verified using a disposable new simulated account
+and no market observations. First sandboxed attempt returned provider_unavailable; a
+network-enabled retry succeeded. No main-account trades, browser verification, commits,
+pushes, report changes, vision or audio were performed for this stage.
+
+November29 — chart vision: Codex/GPT-6 Astra implemented image capture, image validation,
+OpenRouter vision configuration, UI and tests. Used official TradingView/OpenRouter web
+documentation, shell/Python, Pillow13.0.0, pytest/Vitest/Vite and CUA browser automation.
+Deterministic tests mocked models; separate real requests sent an actual browser-captured,
+explicitly synthetic chart to catalog-advertised image models. No private account context or
+credentials were sent in prompts or recorded in evidence. Failed/incomplete/rate-limited
+attempts are retained in docs/evidence/2026-11-29-vision. No audio or trading actions added.
+
+Final vision retry succeeded through OpenRouter/nvidia/nemotron-3.5-super-vl:free with an
+actual browser-captured synthetic chart image, HTTP200 and complete response. CUA observed
+the interpretation in the panel. Image hash/transmission/result records are in the vision
+evidence directory. This proves actual image transmission and one visual response, not
+mathematical correctness or performance of trading recommendations.
+
+November29 — Live Voice: Codex/GPT-6 Astra used the OpenAI credential setup skill, safe
+presence checks, official OpenAI Realtime documentation, shell/Python, pytest/Vitest/Vite
+and CUA browser automation. The user supplied/replaced their local OpenAI key and explicitly
+authorized using it; no key was created or disclosed. Implemented native WebRTC signaling,
+read-only context, lifecycle persistence and UI. Actual model lookup for gpt-realtime-2.1
+returned200. Real audio verification stopped at microphone permission; no bidirectional
+audio success is claimed. Deterministic tests mocked media/provider behavior. No account
+trades, audio recording, final-submission preparation, report edits or commits/pushes.
+
+November29 — microphone permission follow-up: Codex/GPT-6 Astra added a20second pending-
+permission timeout and late-grant cleanup coverage using shell tooling and mocked Vitest
+media. CUA attempts to control a regular browser were interrupted by user activity; no
+fixture page was opened by those attempts. The user opened the isolated fixture directly
+and reported a microphone prompt. Real gpt-realtime-2.1 audio SDP signaling and provider
+hangup succeeded. Asked to speak a simulated-cash question, the user subsequently reported
+“Connected and heard a reply.” This user-confirmed browser result is separate from backend
+signaling evidence; the spoken content and RTP diagnostics were not independently captured.
+Full checks passed308backend tests,81frontend tests and production build. All111tested
+source/configuration files match the workspace. No credentials or audio were recorded.
+
+## November 30, 2026 — integrated verification and corrections
+
+Agent/editor: Codex in the existing workspace. An exact coding-model identifier was not
+independently available for this audit; no new model switch is inferred. Earlier named
+agent/model disclosures remain dated history. Tools used: local shell/Python, pytest,
+Vitest, Vite, Fraction/pandas reference checks, CUA browser automation, and the connected
+GitHub tool for read-only hosted workflow status. No separate human editor use was observed.
+
+Generated changes corrected chart screenshot provenance, separated chat's 6,000-token
+budget from decisions' 1,500-token budget, scoped backtest errors to the selected market,
+updated the assignment footer, and added regression tests and verification documentation.
+The generated provenance code, actual failures and evidence-driven decisions appear in
+[the integrated review](docs/part-4.3-review.md). Source hashes identify the tested version.
+
+Real application inference used the existing OpenRouter text model
+`nvidia/nemotron-3-ultra-550b-a55b:free` and vision model
+`nvidia/nemotron-3.5-super-vl:free`. No provider/model change was made: the chat output
+budget changed after an incomplete response, and a later timeout remains documented.
+Real responses used visibly synthetic/disposable account and chart context. Actual Yahoo
+streaming was probed separately; recorded stale/insufficient context correctly produced
+no action. Deterministic agreement-trading tests used mocked models and synthetic quotes.
+
+Native OpenAI `gpt-realtime-2.1` voice evidence is the prior November 29 signaling/hangup
+result and the user's confirmed audible reply in a regular browser. This audit inspected
+the integrated voice panel and reran mocks; it did not conduct another microphone session
+or independently measure spoken content. No audio recording or credential values were
+saved in evidence. Fresh locked dependencies passed 309 backend and 87 frontend tests plus
+the production build. Four moderate development dependency advisories remain unresolved.
+No main-account orders, report edits, commits, pushes or submission video were made.
+
+## December 2, 2026 — on-demand bot demonstration
+
+Codex implemented a presentation walkthrough after the user asked for a more active way to
+show the AI bot. Parallel coding agents handled backend, frontend and independent review;
+the parent integrated, tested and inspected the browser. The exact coding-model variant
+was not independently established, so no new model name is asserted. Tools included local
+shell/Python, pytest, Vitest/Vite and CUA browser automation.
+
+The demo injects explicitly scripted model responses into a temporary account while reusing
+the application's actual normalization, SMA, validation, agreement and accounting code.
+It makes no real AI-provider request, uses no credentials and does not claim model or market
+performance. No provider or configured model was changed. Production trading policies stay
+unchanged; the separate UI explains demo provenance and keeps live automation independent.
+Verification results are recorded in the dated evidence log. No report, commit or push was
+authorized or performed for this change.
+
+## December 2, 2026 — combined chart interpretation and decision support
+
+Codex combined the two frontend panels at the user's request. Parallel agents implemented
+the UI/tests and reviewed race conditions, idempotency and data disclosures; the parent
+handled documentation, full checks and browser verification. Exact coding-model variant
+was not independently established. Tools: local shell/Python, pytest, Vitest/Vite and CUA.
+
+The generated workflow sequences existing vision and decision endpoints. Model/provider
+configuration, backend validation and trading rules were not changed. Vision receives the
+image/labels; a subsequent text request separately uses current backend market/account data.
+The image interpretation is never treated as a verified signal. Tests use mocked inference
+and disposable accounts. The browser fixture uses actual saved Yahoo observations, a
+mocked image response, intentional failures and the real decision service's stale-data
+rejection. No new successful real-provider inference is claimed from this verification.
+No credentials, report edits, commits or pushes were added.
+
+
+## December 2, 2026 — decision provider timeout recovery
+
+Codex investigated the user's decision timeouts, with a parallel agent reviewing the
+transport and implementing frontend recovery/tests. The exact coding-model variant was not
+independently established. Tools included local shell/Python, pytest, Vitest/Vite and official
+OpenRouter documentation/catalog inspection. No new editor, dependency or model was selected.
+
+The configured OpenRouter `nvidia/nemotron-3-ultra-550b-a55b:free` model remains in use.
+After checking its optional reasoning support, local structured decisions disabled reasoning;
+chat/vision behavior was preserved. Generated code compacts repeated candle keys while
+retaining all values, and adds explicit new-attempt recovery for terminal provider failures.
+Uncertain delivery still reuses its original identity. Validation and trade execution rules
+were not weakened; the 1,500-token budget and 20-second local deadline were retained.
+
+One real diagnostic model request used an existing recorded workstation context and returned
+schema-valid HOLD with exact timestamp/SMA references in 3.627 seconds. This is live-provider
+transport/output evidence only: it is not a fresh recommendation, a live bot trade, or evidence
+of investment performance. Automated tests used mocked traffic and disposable databases.
+Actual results and limitations are recorded in the evidence log. No credentials were exposed,
+no report was edited, and no Git commit or push was performed.
+
+## December 2, 2026 — manual advisory decisions despite stale indicators
+
+At the user's request, Codex separated manual advisory display from strict automatic trading
+validation. Parallel agents implemented backend and frontend changes/tests; the parent handled
+execution isolation, documentation, integration and verification. Exact coding-model variant
+was not independently established. Tools: local shell/Python, pytest, Vitest/Vite and CUA.
+
+Manual advice uses actual saved data with warnings for old/missing inputs. Provider and response
+validation failures produce an explicitly application-generated HOLD, not a fabricated model
+answer. The configured OpenRouter model and credentials are reused; automatic trading keeps
+strict validation. Actual mocked, browser and real-provider checks are recorded separately in
+the evidence log. No report, commit or push is authorized by this request.

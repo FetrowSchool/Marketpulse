@@ -8,6 +8,10 @@ import { INTERVALS, reliableVolume, createCandleBook } from './services/candleBo
 import { createIndicators } from './services/indicators.js'
 import StrategyPanel from './components/StrategyPanel.vue'
 import BacktestPanel from './components/BacktestPanel.vue'
+import VoicePanel from './components/VoicePanel.vue'
+import VisionPanel from './components/VisionPanel.vue'
+import ChatPanel from './components/ChatPanel.vue'
+import AITradingPanel from './components/AITradingPanel.vue'
 import PaperAccount from './components/PaperAccount.vue'
 import MarketChart from './components/MarketChart.vue'
 import { createReplaySocket } from './services/replaySocket.js'
@@ -28,6 +32,10 @@ const lastReceipts = reactive({})
 const chartRows = shallowRef([])
 const historyState = ref({ loading: true, error: '', invalid: false })
 const chart = ref(null)
+function captureChart(){
+ if(!chart.value?.capture)throw Error('Chart is not available.')
+ return chart.value.capture({mode:mode.value,source:[...new Set(chartRows.value.map(r=>r.data_source).filter(Boolean))].join(', ')||'Unknown',feed_status:mode.value==='replay'?'recorded replay':visibleFeedState.value,data_age_seconds:dataAge.value==null?null:Math.max(0,dataAge.value)})
+}
 const strategyFills = shallowRef([])
 const showSignals=ref(true),showFills=ref(true)
 const showIndicators = ref(true), indicatorData = shallowRef({points:[],signals:[],latest:null})
@@ -401,8 +409,12 @@ onUnmounted(() => {
         <p v-if="mode === 'replay'" class="replay-record" data-testid="replay-record">{{ replayRecord ? `Record #${replayRecord.id} · ${replayRecord.observation_type} · revision ${replayRecord.revision} · source ${replayRecord.source_timestamp} · receipt ${replayRecord.received_timestamp}` : 'As-of baseline loaded; no playback event emitted yet.' }}</p>
       </CollapsiblePanel>
       <StrategyPanel :symbol="selectedSymbol" :interval="selectedInterval" :replay="mode === 'replay'" @fills="value => strategyFills = value" />
+      <AITradingPanel :symbol="selectedSymbol" :interval="selectedInterval" :replay="mode === 'replay'" />
+      <VoicePanel :symbol="selectedSymbol" :interval="selectedInterval" :replay="mode === 'replay'" />
+      <VisionPanel :capture="captureChart" :selection="`${selectedSymbol}:${selectedInterval}:${mode}`" />
+      <ChatPanel :symbol="selectedSymbol" :interval="selectedInterval" :replay="mode === 'replay'" />
       <BacktestPanel :symbol="selectedSymbol" :interval="selectedInterval" />
-      <footer><span><i class="dot neutral"></i> MarketPulse · Assignment 4.2</span><span>Observation integrity first.</span></footer>
+      <footer><span><i class="dot neutral"></i> MarketPulse · Assignment 4.3</span><span>Observation integrity first.</span></footer>
     </main>
   </div>
 </template>
